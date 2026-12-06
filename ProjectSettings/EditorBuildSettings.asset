@@ -8,5 +8,17 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/JANBComplete/Scenes/JANB_Level1.unity
+    guid: eed664022c321fa4782004b3f51988a6
+  - enabled: 1
+    path: Assets/JANBComplete/Scenes/JANB_Level2.unity
+    guid: d6df37389b1ecc740b2dbb42e3aae00d
+  - enabled: 1
+    path: Assets/JANBComplete/Scenes/JANB_Level3.unity
+    guid: 18b2d1ef9a2da3d4d8abc31a134aa1eb
+  - enabled: 1
+    path: Assets/JANBComplete/Scenes/JANB_Level4.unity
+    guid: 2c4bb8ef67179bb49b32e28e286c9db5
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
