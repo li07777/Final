@@ -7,7 +7,7 @@ public sealed class JANBPlayer : MonoBehaviour {
  void Awake(){cc=GetComponent<CharacterController>(); if(!view)view=GetComponentInChildren<Camera>();}
  void Start(){SetCursor(true);}
  void Update(){
-  var game=JANBGame.Instance; if(game!=null && game.Done){SetCursor(false);return;}
+  var game=JANBGame.Instance; if(game!=null && !game.Playing) return;
   if(JANBInput.Escape()) SetCursor(false);
   if(Cursor.lockState!=CursorLockMode.Locked && JANBInput.Click()) SetCursor(true);
   if(Cursor.lockState!=CursorLockMode.Locked) return;

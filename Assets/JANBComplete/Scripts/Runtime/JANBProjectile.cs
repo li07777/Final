@@ -39,7 +39,7 @@ namespace JANBComplete
 
             private void HandleHit(Collider other)
             {
-                if (spent) return;
+                if (spent || other.GetComponentInParent<JANBInteractable>() || other.GetComponentInParent<JANBPlayer>()) return;
                 spent = true;
 
                 JANBCombat target = other.GetComponentInParent<JANBCombat>();

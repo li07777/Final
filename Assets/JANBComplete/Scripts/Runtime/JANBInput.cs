@@ -59,7 +59,7 @@ public static class JANBInput {
  }
  public static bool Restart(){
 #if ENABLE_INPUT_SYSTEM
-  return Keyboard.current!=null&&Keyboard.current.rKey.wasPressedThisFrame;
+  return (Keyboard.current!=null&&Keyboard.current.rKey.wasPressedThisFrame)||(Gamepad.current!=null&&Gamepad.current.buttonNorth.wasPressedThisFrame);
 #else
   return Input.GetKeyDown(KeyCode.R);
 #endif

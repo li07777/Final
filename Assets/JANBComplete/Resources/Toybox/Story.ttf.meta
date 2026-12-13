@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: 8ac9577f26d8dfa022192581e72df5c0
+TrueTypeFontImporter:
+  serializedVersion: 4
+  fontSize: 20
+  includeFontData: 1
+  fontNames:
+  - Toybox Story
+  fontRenderingMode: 0
+  characterSpacing: 0
+  characterPadding: 1
+  characterSet: 0

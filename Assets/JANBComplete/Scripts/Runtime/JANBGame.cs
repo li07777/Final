@@ -1,74 +1,185 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-namespace JANBComplete {
-public sealed class JANBGame : MonoBehaviour {
- public static JANBGame Instance {get;private set;}
- public int level=1;public Camera playerCamera;public GameObject projectilePrefab;public Transform muzzle;
- public int totalEnemies=3;public int totalTargets=5; public int bossHP=100;
- public bool Done {get;private set;} public bool HasBottle {get;private set;} public bool HasDiaper {get;private set;} public bool BabyFed {get;private set;}
- public bool DiaperChanged {get;private set;} public bool Walked {get;private set;} public bool HasSlingshot {get;private set;}
- public bool MilkUsed {get;private set;} public bool PacifierUsed {get;private set;}
- public int Score {get;private set;}public int Defeated {get;private set;} public int PlayerHP {get;private set;}=100;
- public float buffDuration=18f; public int powerBonus=2; public float projectileSpread=5f; public float accurateSpread=0.25f;
- float milkUntil, pacifierUntil; int milkPower; string prompt=""; string notice=""; float noticeUntil; GUIStyle textStyle, bigStyle, smallStyle;
- void Awake(){Instance=this;if(!playerCamera)playerCamera=Camera.main;}
- void Update(){if(JANBInput.Restart()){SceneManager.LoadScene(SceneManager.GetActiveScene().name);return;}
-  if(Done){if(JANBInput.Next()) LoadNext();return;}
-  TryInteract(); // Allow E/A interaction in all four levels, including Level 4.
-  if(level>=2 && HasSlingshot && JANBInput.Fire()&&Cursor.lockState==CursorLockMode.Locked) Shoot();
-  if(level==3||level==4){if(JANBInput.BuffMilk())UseMilkBuff();if(JANBInput.BuffPacifier())UsePacifierBuff();}
- }
- void TryInteract(){prompt="";if(!playerCamera)return;RaycastHit hit;
-  if(Physics.Raycast(playerCamera.transform.position,playerCamera.transform.forward,out hit,3f,~0,QueryTriggerInteraction.Collide)){
-   var item=hit.collider.GetComponentInParent<JANBInteractable>();if(item){prompt="E / A : "+item.Label;if(JANBInput.Use())item.Use();}}
- }
- public void Interact(JANBInteractable item){if(Done)return;
-  switch(item.type){
-   case JANBInteractable.Item.Bottle: if(level==1){HasBottle=true;Message("Milk bottle collected");item.gameObject.SetActive(false);}break;
-   case JANBInteractable.Item.Diaper:if(level==1){HasDiaper=true;Message("Diaper collected");item.gameObject.SetActive(false);}break;
-   case JANBInteractable.Item.Baby:if(level==1){if(HasBottle&&!BabyFed){BabyFed=true;Message("Baby fed!");}else if(BabyFed&&HasDiaper&&!DiaperChanged){DiaperChanged=true;Message("Diaper changed!");}else Message("Find milk bottle, then diaper");}break;
-   case JANBInteractable.Item.WalkMarker:if(level==1&&BabyFed&&DiaperChanged){Walked=true;Complete();}else Message("Complete feeding and diaper tasks first");break;
-   case JANBInteractable.Item.Slingshot:HasSlingshot=true;item.gameObject.SetActive(false);Message("Slingshot equipped! LMB / RT to fire");break;
-   case JANBInteractable.Item.MilkBuff:if(level>=3){milkPower=powerBonus;milkUntil=Time.time+buffDuration;MilkUsed=true;Message("Milk buff active: more power");item.gameObject.SetActive(false);CheckLevel3Completion();}break;
-   case JANBInteractable.Item.PacifierBuff:if(level>=3){pacifierUntil=Time.time+buffDuration;PacifierUsed=true;Message("Pacifier buff active: more accuracy");item.gameObject.SetActive(false);CheckLevel3Completion();}break;
-   case JANBInteractable.Item.Door:if(level==1&&Walked)Complete();else Message("Complete current tasks first");break;
-  }
- }
- void Shoot(){if(!projectilePrefab||!playerCamera)return;Vector3 origin=muzzle?muzzle.position:playerCamera.transform.position+playerCamera.transform.forward*0.8f;
-  Quaternion rot=playerCamera.transform.rotation;
-  float spread=(Time.time<pacifierUntil)?accurateSpread:projectileSpread;
-  rot*=Quaternion.Euler(Random.Range(-spread,spread),Random.Range(-spread,spread),0);
-  var projectile=Instantiate(projectilePrefab,origin,rot);var bullet=projectile.GetComponent<JANBProjectile>();if(bullet)bullet.damage=(Time.time<milkUntil)?powerBonus:1;
- }
- void UseMilkBuff(){if(!MilkUsed)Message("Find the milk buff item first"); else if(Time.time<milkUntil)Message("Milk buff: active");else Message("Milk buff expired");}
- void UsePacifierBuff(){if(!PacifierUsed)Message("Find the pacifier buff item first"); else if(Time.time<pacifierUntil)Message("Pacifier buff: active");else Message("Pacifier buff expired");}
- public void OnDefeated(JANBCombat target){if(Done)return;
-  if(level==2&&target.isTrainingTarget){Score++;Message("Target hit: "+Score+"/"+totalTargets);if(Score>=totalTargets)Complete();}
-  if(level==3&&target.isEnemy){Defeated++;Message("Robot disabled: "+Defeated+"/"+totalEnemies);CheckLevel3Completion();}
-  if(level==4&&target.isBoss){Complete();}
- }
- void CheckLevel3Completion(){if(level==3&&Defeated>=totalEnemies){if(MilkUsed&&PacifierUsed)Complete();else Message("Try BOTH buffs before finishing");}}
- public void Hurt(int amount){if(Done)return;PlayerHP=Mathf.Max(0,PlayerHP-amount);if(PlayerHP<=0){Message("Game over! Press R to retry");Done=true;}}
- void Complete(){Done=true;JANBPlayer.SetCursor(false);Message("LEVEL "+level+" COMPLETE");}
- void Message(string s){notice=s;noticeUntil=Time.time+3f;Debug.Log("[JANB] "+s);}
- void LoadNext(){if(level>=4)return;string path="JANB_Level"+(level+1);if(Application.CanStreamedLevelBeLoaded(path)) SceneManager.LoadScene(path);else Message("Add JANB scenes to Build Profiles Scene List");}
- string Objective(){switch(level){case 1:return !BabyFed?"Collect bottle and feed baby":!DiaperChanged?"Collect diaper and change baby":"Interact with glowing walk marker";
-  case 2:return !HasSlingshot?"Pick up slingshot":"Hit training targets: "+Score+"/"+totalTargets;
-  case 3:return "Use BOTH buffs and defeat robots: "+Defeated+"/"+totalEnemies;
-  default:return "Defeat MEGA TOY-X (100 HP)";}}
- void OnGUI(){if(textStyle==null){textStyle=new GUIStyle(GUI.skin.label){fontSize=17};textStyle.normal.textColor=Color.white;
-  smallStyle=new GUIStyle(textStyle){fontSize=14};bigStyle=new GUIStyle(textStyle){fontSize=29,fontStyle=FontStyle.Bold,alignment=TextAnchor.MiddleCenter};}
-  GUI.Box(new Rect(12,12,Mathf.Min(650,Screen.width-24),108),"");
-  GUI.Label(new Rect(24,18,580,28),"JUST A NORMAL BABY  |  LEVEL "+level,textStyle);
-  GUI.Label(new Rect(24,50,610,38),"TASK: "+Objective(),textStyle);
-  GUI.Label(new Rect(24,83,580,24),"HP: "+PlayerHP+"  |  Milk buff: "+(Time.time<milkUntil?"ON":"OFF")+"  |  Pacifier buff: "+(Time.time<pacifierUntil?"ON":"OFF"),smallStyle);
-  if(!Done){GUI.Label(new Rect(Screen.width/2f-8,Screen.height/2f-19,30,32),"+",bigStyle);
-   if(prompt.Length>0){GUI.Box(new Rect(Screen.width/2f-225,Screen.height-120,450,42),"");GUI.Label(new Rect(Screen.width/2f-215,Screen.height-114,430,30),prompt,textStyle);}
-   GUI.Label(new Rect(15,Screen.height-42,Screen.width-20,35),"WASD/Left stick move | Mouse/Right stick look | E/A use | LMB/RT shoot | 1/2 or LB/RB buffs | Esc unlock | R retry",smallStyle);
-  }else{GUI.Box(new Rect(Screen.width/2f-290,Screen.height/2f-95,580,190),"");
-   GUI.Label(new Rect(Screen.width/2f-270,Screen.height/2f-74,540,70),PlayerHP<=0?"GAME OVER":"LEVEL COMPLETE!",bigStyle);
-   GUI.Label(new Rect(Screen.width/2f-220,Screen.height/2f+12,500,36),level<4?"Press N / Start for next level | R retry":"Press R to replay",textStyle);}
-  if(Time.time<noticeUntil)GUI.Label(new Rect(30,130,650,40),notice,textStyle);
- }
-}
+using Item = JANBComplete.JANBInteractable.Item;
+
+namespace JANBComplete
+{
+    public sealed class JANBGame : MonoBehaviour
+    {
+        public static JANBGame Instance { get; private set; }
+        public int level=1, totalEnemies=3, totalTargets=5, bossHP=100;
+        public Camera playerCamera;
+        public GameObject projectilePrefab;
+        public Transform muzzle;
+        public float buffDuration=18, projectileSpread=5, accurateSpread=.25f;
+        public int powerBonus=2;
+        public bool Done { get; private set; }
+        public bool Intro { get; private set; } = true;
+        public bool HasSlingshot { get; private set; }
+        public bool Playing => !Intro && !Done && !Stage.Walking;
+        public int PlayerHP { get; private set; } = 100;
+        public JANBCombat Boss { get; set; }
+        public ToyStage Stage { get; private set; }
+        public int Progress { get; private set; }
+        public int Goal => level==1 ? 3 : level==2 ? totalTargets : level==3 ? totalEnemies+2 : bossHP;
+        public string Prompt { get; private set; } = "";
+        public string Notice => Time.time < until ? notice : "";
+        public string Objective => level switch
+        {
+            1 => Progress==0 ? (bottle?"回到嬰兒床餵奶":"拿起左前方桌上的奶瓶") :
+                Progress==1 ? (diaper?"幫寶寶換尿布":"到左側矮櫃拿尿布") : "靠近粉紅愛心，陪寶寶學走路",
+            _ when !HasSlingshot => "看向前方，拿起金色彈弓",
+            2 => "命中五座霓虹標靶",
+            3 when !milkUsed || !focusUsed => "使用兩種增益，擊敗三隻機器人",
+            3 => "擊敗剩下的機器人",
+            _ => "閃開魔法星雨，打敗泰迪國王"
+        };
+        public string Milk => BuffText("奶瓶",milk,milkUsed,milkEnd);
+        public string Focus => BuffText("奶嘴",focus,focusUsed,focusEnd);
+        public bool Accurate => Time.time<focusEnd;
+        bool bottle,diaper,milk,focus,milkUsed,focusUsed;
+        float milkEnd,focusEnd,until;
+        string notice="";
+        static readonly string[] Labels={"拿奶瓶","拿尿布","照顧寶寶","學走路","拿彈弓","收集力量奶瓶","收集專注奶嘴","開門"};
+
+        static string BuffText(string id,bool owned,bool used,float end)
+        {
+            if(!owned) return id+"  未取得";
+            if(end>Time.time) return id+"  "+Mathf.CeilToInt(end-Time.time)+" s";
+            return id+(used?"  可再用":"  可使用");
+        }
+
+        void Awake()
+        {
+            Instance=this;
+            if(!playerCamera) playerCamera=Camera.main;
+        }
+
+        void Start()
+        {
+            Stage=gameObject.AddComponent<ToyStage>();
+            Stage.Build(this);
+            gameObject.AddComponent<ToyHUD>().Build(this);
+            var cam=playerCamera.transform;
+            cam.localPosition=new Vector3(0,level==1?1.12f:.84f,level==1?2.5f:1.65f);
+            cam.localRotation=Quaternion.Euler(7,180,0);
+        }
+
+        void Update()
+        {
+            if(JANBInput.Restart()) { SceneManager.LoadScene(SceneManager.GetActiveScene().name); return; }
+            if(Intro)
+            {
+                if(JANBInput.Use() || JANBInput.Next() || JANBInput.Click())
+                {
+                    Intro=false;
+                    playerCamera.transform.SetLocalPositionAndRotation(new Vector3(0,level==1?1.52f:1.04f,0),Quaternion.identity);
+                    JANBPlayer.SetCursor(true);
+                }
+                return;
+            }
+            if(Done)
+            {
+                if(JANBInput.Next() || JANBInput.Use())
+                    SceneManager.LoadScene("JANB_Level"+(PlayerHP<=0 ? level : level%4+1));
+                return;
+            }
+            if(!Playing || Cursor.lockState!=CursorLockMode.Locked) return;
+            Prompt="";
+            var cam=playerCamera.transform;
+            if(Physics.Raycast(cam.position,cam.forward,out var hit,3f,~0,QueryTriggerInteraction.Collide)
+               || Physics.SphereCast(cam.position,.085f,cam.forward,out hit,3f,~0,QueryTriggerInteraction.Collide))
+            {
+                var item=hit.collider.GetComponentInParent<JANBInteractable>();
+                if(item)
+                {
+                    Prompt="E  /  A     "+Labels[(int)item.type];
+                    if(JANBInput.Use()) item.Use();
+                }
+            }
+            if(level>=3)
+            {
+                if(JANBInput.BuffMilk()) Activate(true);
+                if(JANBInput.BuffPacifier()) Activate(false);
+            }
+            if(HasSlingshot && JANBInput.Fire()) Shoot();
+        }
+
+        public void Interact(JANBInteractable item)
+        {
+            if(!Playing) return;
+            switch(item.type)
+            {
+                case Item.Bottle: bottle=true; break;
+                case Item.Diaper: diaper=true; break;
+                case Item.Baby:
+                    if(Progress==0 && bottle) { Progress++; Stage.Care("Milk"); Message("喝飽了！"); }
+                    else if(Progress==1 && diaper) { Progress++; Stage.Care("Nappy"); Message("乾爽又舒服！"); }
+                    else Message(Objective);
+                    return;
+                case Item.WalkMarker:
+                    if(Progress!=2) { Message(Objective); return; }
+                    StartCoroutine(Walk(item.transform.position));
+                    break;
+                case Item.Slingshot: HasSlingshot=true; break;
+                case Item.MilkBuff: milk=true; Message("按 1 或 LB 使用力量奶瓶"); break;
+                case Item.PacifierBuff: focus=true; Message("按 2 或 RB 使用專注奶嘴"); break;
+                default: return;
+            }
+            Stage.Pop();
+            Stage.Burst(item.transform.position);
+            item.gameObject.SetActive(false);
+            Prompt="";
+        }
+
+        IEnumerator Walk(Vector3 goal)
+        {
+            yield return Stage.FirstSteps(goal);
+            Progress++;
+            Complete();
+        }
+
+        void Activate(bool power)
+        {
+            if(power ? !milk : !focus) { Message(power?"先收集左側奶瓶":"先收集右側奶嘴"); return; }
+            if(power ? milkEnd>Time.time : Accurate) return;
+            bool first=power?!milkUsed:!focusUsed;
+            if(power) { milkUsed=true; milkEnd=Time.time+buffDuration; }
+            else { focusUsed=true; focusEnd=Time.time+buffDuration; }
+            Stage.Gesture(power?"Milk":"Soother",playerCamera.transform);
+            Message(power?"力量加倍！":"專注提升！");
+            if(level==3 && first && ++Progress==Goal) Complete();
+        }
+
+        void Shoot()
+        {
+            Stage.Pop();
+            var cam=playerCamera.transform;
+            float spread=Accurate?accurateSpread:projectileSpread;
+            var dir=cam.rotation*Quaternion.Euler(Random.Range(-spread,spread),Random.Range(-spread,spread),0);
+            var shot=Instantiate(projectilePrefab,cam.position+cam.forward*.55f,dir);
+            shot.GetComponent<JANBProjectile>().damage=(level==4?5:1)*(milkEnd>Time.time?powerBonus:1);
+        }
+
+        public void OnDefeated(JANBCombat target)
+        {
+            if(Done) return;
+            if(target.isBoss) Progress=Goal;
+            else Progress++;
+            if(Progress>=Goal) Complete();
+            else Message(target.isEnemy?"機器人休眠了！":"命中！");
+        }
+
+        public void Hurt(int amount)
+        {
+            if(!Playing) return;
+            PlayerHP=Mathf.Max(0,PlayerHP-amount);
+            if(PlayerHP==0) Complete();
+            else Message("小心星雨！");
+        }
+
+        void Complete() { Done=true; JANBPlayer.SetCursor(false); }
+        void Message(string text) { notice=text; until=Time.time+2; }
+    }
 }
