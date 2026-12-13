@@ -1,0 +1,88 @@
+#if UNITY_EDITOR
+using System;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.Build.Reporting;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+namespace Starlight.Editor
+{
+    public static class AdventureChecks
+    {
+        const string Folder="Assets/JANBAdvanced/Scenes/";
+        static readonly string[] Names={"JANB_MainMenu","JANB_Adv_Level1","JANB_Adv_Level2","JANB_Adv_Level3","JANB_Adv_Level4","JANB_Ending"};
+        static string[] Paths => Names.Select(n=>Folder+n+".unity").ToArray();
+
+        [MenuItem("Tools/Starlight/Open Main Menu")]
+        public static void Open()
+        {
+            if(EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+                EditorSceneManager.OpenScene(Paths[0]);
+        }
+
+        [MenuItem("Tools/Starlight/Validate Adventure")]
+        public static void Validate()
+        {
+            Require(EditorBuildSettings.scenes.Where(s=>s.enabled).Select(s=>s.path).Take(6).SequenceEqual(Paths),"Build Profiles");
+            Require(Resources.Load<Font>("AdventureTC"),"AdventureTC");
+            Require(Resources.Load<Texture2D>("Toybox/Storybook"),"Storybook");
+            for(int i=0;i<3;i++)
+            {
+                var config=Resources.Load<DifficultyConfig>("Mode"+i);
+                Require(config && config.Total==5*(i+1) && config.robots==6*(i+1),"Mode"+i);
+            }
+            for(int i=0;i<Paths.Length;i++)
+            {
+                var scene=EditorSceneManager.OpenPreviewScene(Paths[i]);
+                try
+                {
+                    var nodes=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<Transform>(true)).ToArray();
+                    foreach(var t in nodes)
+                    {
+                        Require(GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject)==0,scene.name+" / "+t.name);
+                        if(t.TryGetComponent<MeshFilter>(out var filter)) Require(filter.sharedMesh,t.name+" mesh");
+                        if(t.TryGetComponent<MeshRenderer>(out var render))
+                            Require(render.sharedMaterials.All(m=>m && m.shader && m.shader.name!="Hidden/InternalErrorShader"),t.name+" material");
+                    }
+                    var journey=nodes.Select(t=>t.GetComponent<Journey>()).Single(x=>x);
+                    Require(journey.level==i && journey.projectile.GetComponent<Comet>() && journey.projectile.GetComponent<Rigidbody>(),"Comet / "+i);
+                    Require(journey.starMaterial && journey.heartMaterial,"particle materials");
+                    Require(nodes.Count(t=>t.GetComponent<Camera>() && t.CompareTag("MainCamera"))==1,"MainCamera");
+                    Require(nodes.Count(t=>t.GetComponent<CharacterController>())==1,"Player");
+                    var points=nodes.Select(t=>t.GetComponent<Landmark>()).Where(x=>x).ToDictionary(x=>x.key);
+                    foreach(var point in points.Values)
+                    {
+                        var visual=point.transform.Find("Visual");
+                        Require(visual && visual.GetComponentInChildren<Renderer>(true) && point.GetComponent<BoxCollider>(),point.key+" / Visual");
+                    }
+                    if(i==2) Require(points.Values.Count(x=>x.kind=="target")==15 && points.ContainsKey("sling"),"Training");
+                    if(i==3) Require(points.Values.Count(x=>x.kind=="robot")==18 && points.ContainsKey("portal"),"Factory");
+                    if(i==4) Require(points.ContainsKey("king") && points.ContainsKey("sling") && points.ContainsKey("restore"),"Castle");
+                    Debug.Log($"Starlight {scene.name} checked {nodes.Length} transforms, {points.Count} landmarks");
+                }
+                finally { EditorSceneManager.ClosePreviewScene(scene); }
+            }
+            Debug.Log("Starlight: scene validation passed");
+        }
+
+        static void Require(bool ok,string context)
+        {
+            if(!ok) throw new InvalidOperationException("Starlight check failed: "+context);
+        }
+
+        [MenuItem("Tools/Starlight/Build Windows x64")]
+        public static void BuildWindows()
+        {
+            Validate();
+            if(!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone,BuildTarget.StandaloneWindows64))
+                throw new InvalidOperationException("Install Windows Build Support in Unity Hub first.");
+            if(!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            string destination=EditorUtility.SaveFilePanel("Windows x64", "", "JustANormalBaby", "exe");
+            if(string.IsNullOrEmpty(destination)) return;
+            var result=BuildPipeline.BuildPlayer(Paths,destination,BuildTarget.StandaloneWindows64,BuildOptions.None);
+            Require(result.summary.result==BuildResult.Succeeded,"Windows x64");
+        }
+    }
+}
+#endif

@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: ce865f15d6de2b907c43de9dd88d6927
+TrueTypeFontImporter:
+  serializedVersion: 4
+  fontSize: 20
+  includeFontData: 1
+  fontNames:
+  - Starlight TC
+  fontRenderingMode: 0
+  characterSpacing: 0
+  characterPadding: 1
+  characterSet: 0

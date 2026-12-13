@@ -1,35 +1,68 @@
-# Just a Normal Baby ｜ 星光冒險
+# Just a Normal Baby! ｜ 星光冒險・進階版
 
-![Blender 角色與場景模型合照](Assets/JANBComplete/Resources/Toybox/Storybook.png)
+在 Unity Hub 用 **Unity 6000.6.2f1** 開啟含有 Assets、Packages、ProjectSettings 的專案資料夾。等資產匯入後，選 **Tools → Starlight → Open Main Menu**，按 **Play**。也可以直接雙擊 [JANB_MainMenu.unity](Assets/JANBAdvanced/Scenes/JANB_MainMenu.unity)。
 
-## 開啟專案
+要在 Scene 視窗編輯住宅，請開啟 [JANB_Adv_Level1.unity](Assets/JANBAdvanced/Scenes/JANB_Adv_Level1.unity)。選取 Hierarchy 的 Environment 後按 F 可看全景。室內關卡可以暫時用 Hierarchy 的眼睛圖示隱藏 Ceiling。四關都能直接 Play，完整進度請從主選單開始。
 
-在 Unity Hub 使用 **6000.6.2f1** 開啟專案根目錄，等套件和資產匯入後，開啟 `Assets/JANBComplete/Scenes/JANB_Level1.unity`，按 Play。Build Settings 已將四關依序啟用。舊版 SampleScene 仍保留。
+> 原型 JANB_Level1 至 JANB_Level4 保留在 JANBComplete。舊的 Create ALL 4 Scenes 選單只適用原型，會重建原型場景。
 
-場景檔保留定位物件和碰撞體。進入 Play Mode 時，`ToyStage` 依定位物件載入 FBX 模型、配置材質和燈光，`ToyHUD` 建立繁中 Canvas。編輯模式看到的方塊是定位用的。舊版選單中的 Create ALL 會重建原始場景，遊玩不需要執行。
+![依場景座標繪製的四關配置與機關](Docs/Map.svg)
 
 ## 操作
 
-| 動作 | 鍵盤與滑鼠 | 手把 |
+| 功能 | 鍵盤滑鼠 | 手把 |
 | --- | --- | --- |
-| 開始、互動 | E | A |
+| 選單移動、調整難度與音量 | 上下、左右或滑鼠點選 | 方向鍵 |
+| 確認、略過開場、準星互動 | Enter（選單）或 E | A |
 | 移動、轉向 | WASD、滑鼠 | 左、右搖桿 |
 | 發射 | 滑鼠左鍵 | RT |
 | 力量、專注 | 1、2 | LB、RB |
-| 下一關 | N 或 E | Start 或 A |
-| 重試 | R | Y |
+| 暫停、繼續 | Esc | Menu |
+| 失敗重試 | R 或 E | Y 或 A |
 
-Esc 解除游標鎖定，按滑鼠左鍵恢復。靠近物件，將準星對準它才會顯示互動選項。
+操作提示出現在底部。失焦後點一下 Game 視窗可恢復游標鎖定。小地圖朝北，青色圓點顯示自己，旁邊的小點表示面向。金色點是目標，普通模式只在 24 公尺內顯示，困難模式隱藏。難度與音量可點擊循環切換。
 
-## 四關驗收
+## 流程與測試
 
-1. 在左前方拿奶瓶，回嬰兒床餵奶。從左側拿尿布，再回嬰兒床換尿布。與粉紅愛心互動，觀看寶寶走路。
-2. 拿起金色彈弓，依序命中五個不同的標靶。
-3. 收集兩邊的奶瓶和奶嘴，分別啟用並擊敗三隻機器人。增益結束後可以重新使用。
-4. 泰迪國王有 100 點生命。拿起彈弓後，留意光圈警告並移動躲避。勝利後可回第一關，生命歸零時按 A 或 E 重試。
+1. **溫馨的家**　面向嬰兒房門按 E。西北方廚房先開櫃再拿奶瓶，回嬰兒床餵奶。去東北浴室取尿布，回去換好。到客廳移開積木，與愛心互動，跟著寶寶到東南玩具室開箱。餐廳紙條、證件和搖鈴是支線。飽足或心情歸零只會提示照顧。
+2. **霓虹遊戲中心**　領彈弓，依序打完南側固定靶、西側移動靶。擊中走廊北牆的圓形開關，往東進入限時區。超時只重設該區。完成北側綜合試煉後靠近星星領證，停電轉場。走廊另有燈光秀按鈕。
+3. **失控玩具工廠**　沿用彈弓，拿取至少一種補給。東北組裝室清場拿 A，南側能源室清場並擊中兩個開關拿 B，西北倉庫擊中兩個開關拿 C。順序自由。護盾機器人可繞到側面或使用力量。西南暗門由附近走廊的隱藏開關解鎖。到東南控制台安裝水晶，再使用傳送門。
+4. **夢幻玩具城堡**　吊橋取回彈弓，庭院補給，兩座塔任選順序，擊中高處機關後拾取鑰匙。沿皇家長廊北上，進入王座大廳。國王剩餘生命 70% 時召喚兩隻機器人，30% 啟動護盾，擊中左右能源裝置後繼續攻擊。勝利後到王座後方啟動恢復裝置。
+5. 每關有兩枚徽章。通關得一星，剩餘生命至少一半、兩枚徽章全收集各再得一星。結局顯示總星數及收藏比例。新冒險會取代本機單一存檔。繼續進度讀取最近檢查點，重試回滿生命與照顧值，Boss 戰重開，限時區重新計時。
 
-## 美術與維護
+| 難度 | HP | 固定／移動／限時／綜合 | 計時 | 工廠敵人 | 國王 HP | 增益 | 一般事件存檔間隔 |
+| --- | ---: | --- | --- | ---: | ---: | ---: | ---: |
+| 簡單 | 150 | 2／1／1／1 | 無 | 6 | 100 | 30 秒 | 1 |
+| 普通 | 100 | 2／3／3／2 | 40 秒 | 12 | 200 | 18 秒 | 2 |
+| 困難 | 75 | 3／4／4／4 | 22 秒 | 18 | 350 | 10 秒 | 3 |
 
-- 模型、動畫控制器、字型與封面位於 `Assets/JANBComplete/Resources/Toybox`。封面用 Blender 渲染，並非 Unity 截圖。
-- 在專案根目錄執行 `blender -b -t 4 -P Tools/Toybox.py` 會重新產生 21 個 FBX 並覆寫同名檔案。修改模型時保留 FaceDirection 定位點與 Toy 加六位色碼的材質名稱。
-- Story.ttf 是 Noto Sans CJK TC Bold 的繁中子集。授權見 `Tools/Story-OFL.txt`。新增文字時也要確認字型有對應的字形。
+## 編輯與接線
+
+所有進階檔案位於 `Assets/JANBAdvanced`。主選單與 HUD 在執行時繪製。場景中已放置牆、家具、角色及不同難度的全部機關，Play 時依難度和進度調整啟用狀態。
+
+```text
+Adventure                         Journey
+Babysitter 或 Baby                CharacterController
+  Avatar / Visual                 開場第三人稱角色
+  Main Camera                     MainCamera、AudioListener
+    Equipped / Visual             第二關起的手持道具
+Environment
+  區域名稱
+    互動根物件                    Landmark、BoxCollider
+      Visual
+        模型 Prefab
+```
+
+- 換模型時保留功能根物件，只替換 Visual 內的模型，調整 Visual 的本地位置、旋轉、比例，校對根物件 Collider。自行匯入的角色可保留自己的 Animator。若要全場共用，在 Prefabs 編輯對應 Prefab。模型材質採用 URP。進階場景仍共用原型的輸入工具、封面、粒子模型及動畫控制器。
+- **Journey.cs** 負責切換、任務與存檔。每場限一個 Adventure，Level 依序 0 至 5，Projectile 指向 Comet.prefab，Star Material、Heart Material 指向進階材質。**Trials.cs、Guide.cs、StoryUI.cs** 是同一個 Journey 的部分類別，不需分別掛載。
+- **DifficultyConfig.cs** 的 Resources/Mode0 至 Mode2 可調整難度。Target Counts 的 XYZW 為四區靶數，上限 3、4、4、4，請使用正整數。Robots 使用不超過 18 的正偶數。Checkpoint Stride 至少 1。區域完成、水晶、鑰匙等重要事件另行存檔。
+- **Landmark.cs** 的 Key 是同場唯一 ID。保留已有 ID 和 Kind，Requires 對應任務旗標，Zone、Slot 從 0 起算，Travel 控制左右移動幅度。**Comet.cs** 掛在彈丸 Prefab，需 Rigidbody 與 SphereCollider。
+- 字型 AdventureTC.ttf 由 Noto Sans CJK TC Bold 轉換並取子集。授權見 [Story-OFL.txt](Tools/Story-OFL.txt)。加入新文字時需補齊字形。
+
+## 驗收與打包
+
+1. 原型仍可從 JANBComplete/Scenes 直接檢查第二、四關的彈弓領取和物理碰撞。原型檔案與 Git 版本 ba1e66b 一致。
+2. 用 **Tools → Starlight → Validate Adventure** 檢查六個場景、腳本、模型、設定及彈丸引用。若報錯，先在 Console 查看第一個例外。缺材質請確認 URP 與 Models 的 .meta 齊全。若無法切關，確認 Build Profiles 使用專案場景清單。
+3. 依上方流程檢查三個難度。另試只拿一把鑰匙、限時超時、死亡、暫停、關閉重開、通關後繼續。每關檢查一次搖桿和鍵盤。記錄實際時間與效能。
+4. Unity Hub 安裝 Windows Build Support，選 **Tools → Starlight → Build Windows x64**，指定空資料夾。此工具先驗收，再只建置六個進階場景。執行後須保留 exe 同層資料夾與 DLL。錄影可依序示範選難度、開櫃、移動靶、插入水晶、破盾和結局。
+5. 獨立靜態檢查可在專案根目錄執行 `python Tools/CheckAdventure.py`，需要 PyYAML、fontTools。它核對檔案引用、字形、難度、牆壁與門鎖的平面通路，不取代 Unity 的物理、Play Mode 或 Windows 測試。
