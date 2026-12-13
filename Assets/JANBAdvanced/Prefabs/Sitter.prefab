@@ -196,7 +196,7 @@ Transform:
   - {fileID: 10022}
   m_Father: {fileID: 10002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &10005
+--- !u!1001 &4001179376488800906
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -232,9 +232,9 @@ PrefabInstance:
 --- !u!4 &10006 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 19cea6746225f5a84320c9eda627dc7c, type: 3}
-  m_PrefabInstance: {fileID: 10005}
+  m_PrefabInstance: {fileID: 4001179376488800906}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &10009
+--- !u!1001 &7310637267162506901
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -270,9 +270,9 @@ PrefabInstance:
 --- !u!4 &10010 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3f2c7de881b496f9470e10d701c4bbb1, type: 3}
-  m_PrefabInstance: {fileID: 10009}
+  m_PrefabInstance: {fileID: 7310637267162506901}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &10013
+--- !u!1001 &2147300382794316340
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -308,9 +308,9 @@ PrefabInstance:
 --- !u!4 &10014 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0c1664abc01ec9b23303edba94745708, type: 3}
-  m_PrefabInstance: {fileID: 10013}
+  m_PrefabInstance: {fileID: 2147300382794316340}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &10017
+--- !u!1001 &7479608482176142432
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -346,9 +346,9 @@ PrefabInstance:
 --- !u!4 &10018 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3f2c7de881b496f9470e10d701c4bbb1, type: 3}
-  m_PrefabInstance: {fileID: 10017}
+  m_PrefabInstance: {fileID: 7479608482176142432}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &10021
+--- !u!1001 &8007102842509625115
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -384,5 +384,5 @@ PrefabInstance:
 --- !u!4 &10022 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0c1664abc01ec9b23303edba94745708, type: 3}
-  m_PrefabInstance: {fileID: 10021}
+  m_PrefabInstance: {fileID: 8007102842509625115}
   m_PrefabAsset: {fileID: 0}

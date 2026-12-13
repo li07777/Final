@@ -851,7 +851,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!1001 &10020
+--- !u!1001 &8230262072664734031
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -887,9 +887,9 @@ PrefabInstance:
 --- !u!4 &10021 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 10002, guid: db29b4c95d5a5ea633e490033f172f8c, type: 3}
-  m_PrefabInstance: {fileID: 10020}
+  m_PrefabInstance: {fileID: 8230262072664734031}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &10026
+--- !u!1001 &3436876921605641804
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -925,9 +925,9 @@ PrefabInstance:
 --- !u!4 &10027 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 10002, guid: d7d5d8e970207e333d954c1eae7cac64, type: 3}
-  m_PrefabInstance: {fileID: 10026}
+  m_PrefabInstance: {fileID: 3436876921605641804}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &10032
+--- !u!1001 &794567679415412083
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -963,9 +963,9 @@ PrefabInstance:
 --- !u!4 &10033 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 10002, guid: bd11daa0a27c29cb630cb27d6ca7f233, type: 3}
-  m_PrefabInstance: {fileID: 10032}
+  m_PrefabInstance: {fileID: 794567679415412083}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &10040
+--- !u!1001 &5368694075230588315
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -1001,7 +1001,7 @@ PrefabInstance:
 --- !u!4 &10041 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 070bc354676265061b3fb5df78aad0e4, type: 3}
-  m_PrefabInstance: {fileID: 10040}
+  m_PrefabInstance: {fileID: 5368694075230588315}
   m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

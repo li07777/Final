@@ -188,7 +188,7 @@ Transform:
   - {fileID: 10014}
   m_Father: {fileID: 10002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &10005
+--- !u!1001 &3920102935576257273
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -224,9 +224,9 @@ PrefabInstance:
 --- !u!4 &10006 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f11f274182df9800480b8527757639a7, type: 3}
-  m_PrefabInstance: {fileID: 10005}
+  m_PrefabInstance: {fileID: 3920102935576257273}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &10013
+--- !u!1001 &6999352719478620300
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -262,5 +262,5 @@ PrefabInstance:
 --- !u!4 &10014 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ca6de3549ff10048598729a373dbf52c, type: 3}
-  m_PrefabInstance: {fileID: 10013}
+  m_PrefabInstance: {fileID: 6999352719478620300}
   m_PrefabAsset: {fileID: 0}

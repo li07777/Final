@@ -1,5 +1,6 @@
 """Run from project root. Static checks require PyYAML and fontTools."""
 from collections import Counter, deque
+from functools import lru_cache
 from pathlib import Path
 import math
 import re
@@ -35,6 +36,41 @@ for path in root.rglob("*"):
     for g in re.findall(r"guid: (\w{32})",path.read_text()):
         assert g in guids or g.startswith("0000000000000000"),(path,g)
     if path.suffix==".prefab":parse(path)
+
+# Unity derives local IDs for instantiated children by XOR with the
+# PrefabInstance ID. Checking only the written YAML anchors misses collisions.
+
+@lru_cache(None)
+def expanded_ids(path):
+    content=path.read_text()
+    regular=set(map(int,re.findall(r"^--- !u!\d+ &(-?\d+)$",content,re.M)))
+    stripped={}
+    for fid,block in re.findall(r"^--- !u!\d+ &(-?\d+) stripped\n(.*?)(?=^--- |\Z)",content,re.S|re.M):
+        obj=next(iter(yaml.safe_load(block).values()))
+        owner=obj["m_PrefabInstance"]["fileID"]
+        source=obj["m_CorrespondingSourceObject"]
+        stripped.setdefault(owner,[]).append((int(fid),source))
+    for instance,block in re.findall(r"^--- !u!1001 &(\d+)\n(.*?)(?=^--- |\Z)",content,re.S|re.M):
+        owner=int(instance)
+        source=yaml.safe_load(block)["PrefabInstance"]["m_SourcePrefab"]
+        asset=guids[source["guid"]]
+        links=stripped.pop(owner,[])
+        assert links and all(link["guid"]==source["guid"] for _,link in links),(path,owner)
+        # FBX subassets are generated at import. Only referenced source
+        # transforms are available for these models outside the Editor.
+        referenced={link["fileID"] for _,link in links}
+        children=expanded_ids(asset) if asset.suffix==".prefab" else referenced
+        assert referenced <= children,(asset,referenced-children)
+        for child in sorted(children):
+            derived=(owner ^ child) & 0x7fffffffffffffff
+            assert derived and derived not in regular, (path,asset,owner,child,derived)
+            regular.add(derived)
+    assert not stripped,(path,stripped.keys())
+    return regular
+
+for asset in sorted([*root.rglob("*.unity"),*root.rglob("*.prefab")]):
+    expanded_ids(asset)
+print("Prefab instance ID expansion passed")
 
 font=TTFont(root/"Resources/AdventureTC.ttf").getBestCmap()
 for path in (root/"Scripts").glob("*.cs"):

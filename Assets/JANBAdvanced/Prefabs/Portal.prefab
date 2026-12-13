@@ -2248,7 +2248,7 @@ Transform:
   - {fileID: 10102}
   m_Father: {fileID: 10002}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &10101
+--- !u!1001 &1789643942486564278
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -2284,5 +2284,5 @@ PrefabInstance:
 --- !u!4 &10102 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ca6de3549ff10048598729a373dbf52c, type: 3}
-  m_PrefabInstance: {fileID: 10101}
+  m_PrefabInstance: {fileID: 1789643942486564278}
   m_PrefabAsset: {fileID: 0}
