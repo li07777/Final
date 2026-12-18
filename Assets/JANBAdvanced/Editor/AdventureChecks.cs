@@ -21,6 +21,34 @@ namespace Starlight.Editor
                 EditorSceneManager.OpenScene(Paths[0]);
         }
 
+        [MenuItem("Tools/Starlight/Use Selected Map Visuals")]
+        public static void UseSelectedMap()
+        {
+            var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            var selected=Selection.activeGameObject;
+            var roots=scene.GetRootGameObjects();
+            var original=roots.FirstOrDefault(g=>g.name=="Environment" && g.GetComponentInChildren<DistrictLayout>(true));
+            if(!original || !selected || selected.scene!=scene || selected.transform.parent ||
+                selected==original || !selected.activeSelf || !selected.GetComponentInChildren<Renderer>() ||
+                selected.GetComponentInChildren<Camera>(true) || selected.GetComponentInChildren<Journey>(true) ||
+                selected.GetComponentInChildren<Landmark>(true) || selected.GetComponentInChildren<Collider>(true) ||
+                selected.GetComponentInChildren<Light>(true))
+            {
+                EditorUtility.DisplayDialog("Map visuals","Select a separate active root model in an adventure level. Use a visual-only model with no colliders, cameras, lights or gameplay scripts.","OK");
+                return;
+            }
+            if(roots.Any(g=>g.GetComponentInChildren<MapVisualOverride>(true)))
+            {
+                EditorUtility.DisplayDialog("Map visuals","Remove the previous Map Visual Override component before choosing a different model.","OK");
+                return;
+            }
+            var replacement=Undo.AddComponent<MapVisualOverride>(selected);
+            Undo.RecordObject(replacement,"Bind map visuals");
+            replacement.Bind(original.transform);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(replacement);
+            EditorSceneManager.MarkSceneDirty(scene);
+        }
+
         [MenuItem("Tools/Starlight/Align District Models")]
         public static void AlignModels()
         {

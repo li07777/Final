@@ -33,6 +33,11 @@ namespace Starlight
         Camera view;
         Transform held;
         Light sun;
+        [Header("Movement")]
+        [Min(.1f)] public float walkSpeed=5f, sprintSpeed=8f;
+        [Range(.5f,1.5f)] public float jumpHeight=1.15f;
+        const float Gravity=20f;
+        float jumpRequestUntil=-1;
         float pitch, gravity, noticeEnd, fade, stepClock;
         string notice="", prompt="", story="";
         bool paused, failed, transition, walking, credits;
@@ -232,10 +237,39 @@ namespace Starlight
             root.Rotate(Vector3.up,look.x*.115f);
             pitch=Mathf.Clamp(pitch-look.y*.115f,-76,76);
             view.transform.localRotation=Quaternion.Euler(pitch,0,0);
-            Vector2 move=Controls.Move();
-            gravity=player.isGrounded?-2:gravity-20*Time.deltaTime;
-            player.Move(((root.right*move.x+root.forward*move.y)*5+Vector3.up*gravity)*Time.deltaTime);
-            if(move.sqrMagnitude>.1f && Time.time>stepClock){Sound(.38f,.08f);stepClock=Time.time+.37f;}
+            var keys=Keyboard.current;
+            var pad=Gamepad.current;
+            bool sprint=keys?.leftShiftKey.isPressed==true || keys?.rightShiftKey.isPressed==true ||
+                        pad?.leftStickButton.isPressed==true;
+            bool jump=keys?.spaceKey.wasPressedThisFrame==true || pad?.buttonWest.wasPressedThisFrame==true;
+            MoveBody(Controls.Move(),sprint,jump);
+        }
+
+        void MoveBody(Vector2 move,bool sprint,bool jump)
+        {
+            var root=player.transform;
+            if(jump) jumpRequestUntil=Time.time+.1f;
+            if(player.isGrounded && gravity<=0)
+            {
+                gravity=-2;
+                if(Time.time<=jumpRequestUntil)
+                {
+                    gravity=Mathf.Sqrt(2*Gravity*jumpHeight);
+                    jumpRequestUntil=-1;
+                }
+            }
+            float dt=Time.deltaTime;
+            float speed=sprint?sprintSpeed:walkSpeed;
+            var direction=root.right*move.x+root.forward*move.y;
+            var velocity=direction*speed+Vector3.up*(gravity-.5f*Gravity*dt);
+            var hits=player.Move(velocity*dt);
+            gravity=Mathf.Max(gravity-Gravity*dt,-40);
+            if((hits & CollisionFlags.Above)!=0 && gravity>0) gravity=0;
+            if(player.isGrounded && move.sqrMagnitude>.1f && Time.time>stepClock)
+            {
+                Sound(.38f,.08f);
+                stepClock=Time.time+(sprint?.23f:.37f);
+            }
         }
         void Refresh(bool initial=false)
         {

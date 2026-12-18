@@ -42,8 +42,12 @@ namespace Starlight
             foreach (var mesh in meshes)
             {
                 if (!(mesh is MeshRenderer || mesh is SkinnedMeshRenderer)) continue;
-                var source = mesh.localBounds;
-                var matrix = pivot.worldToLocalMatrix * mesh.localToWorldMatrix;
+                // Skin bounds may be in the root bone's space. Using the renderer
+                // matrix for these FBXs applies their unit conversion twice.
+                bool skinned = mesh is SkinnedMeshRenderer;
+                var source = skinned ? mesh.bounds : mesh.localBounds;
+                var matrix = pivot.worldToLocalMatrix;
+                if (!skinned) matrix *= mesh.localToWorldMatrix;
                 for (int i = 0; i < 8; i++)
                 {
                     var sign = new Vector3((i&1)==0 ? -1 : 1, (i&2)==0 ? -1 : 1, (i&4)==0 ? -1 : 1);
