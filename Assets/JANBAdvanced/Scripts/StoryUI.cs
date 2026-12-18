@@ -241,7 +241,7 @@ namespace Starlight
                 Plate(mid-225,651,450,48,ink);
                 Label(mid-225,661,450,"1 / LB   奶瓶x2  "+BuffTime("milk",milkUntil)+"      2 / RB   奶嘴護盾  "+BuffTime("focus",focusUntil),17,aqua,true);
             }
-            string msg=prompt!=""?prompt:Time.time<noticeEnd?notice:"WASD  移動    E / A  互動    Esc  暫停"+(Equipped?"    左鍵 / RT  發射":"");
+            string msg=prompt!=""?prompt:Time.time<noticeEnd?notice:"WASD 移動   Shift 跑   Space 跳   E 互動   Esc 暫停"+(Equipped?"    左鍵 / RT  發射":"");
             if(boss && Time.time>nextShot-.75f) msg="星彈來了！快躲到掩體後。";
             if(boss && blastRing && blastRing.enabled)
                 msg="核心暴走！快離開發光圓環！  "+(blastAt-Time.time).ToString("0.0")+" s";
