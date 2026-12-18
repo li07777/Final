@@ -34,7 +34,7 @@ namespace Starlight
         {
             home=transform.position;
             visual=transform.Find("Visual");
-            hp=slot%3==1?1:2;
+            hp=kind=="robot" && slot%3==2 ? 4 : slot%3==1 ? 1 : 2;
         }
 
         public void Open(bool immediate)

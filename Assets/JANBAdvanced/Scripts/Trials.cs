@@ -121,6 +121,19 @@ namespace Starlight
                 }
                 return;
             }
+            // Ranged units keep their firing distance. The sight ray above blocks shots through walls.
+            if(type==1 && distance<=10)
+            {
+                if(bot.cooldown==0) bot.cooldown=Time.time+1.1f;
+                if(Time.time>=bot.cooldown)
+                {
+                    var origin=bot.transform.position;
+                    Fire(origin,view.transform.position-origin,bot.GetComponent<Collider>(),true,8);
+                    bot.cooldown=Time.time+2.6f;
+                }
+                if(distance>=5) return;
+                toward=-toward;
+            }
             var dir=type==1?(toward+Vector3.Cross(Vector3.up,toward)*Mathf.Sin(Time.time*5)).normalized:toward;
             float step=(type==0?1.36f:type==1?2.8f:.8f)*Time.deltaTime;
             if(!Physics.SphereCast(bot.transform.position,.56f,dir,out _,step+.12f))
@@ -134,24 +147,23 @@ namespace Starlight
             else focusUntil=Time.time+rules.buffSeconds;
             Sound(power?.84f:1.44f);
             Spark(view.transform.position+view.transform.forward*1.1f,power);
-            Tell(power?"力量加倍，可以穿透機器人護盾。":"專注提升，準星收縮。");
+            Tell(power?"力量加倍，可以穿透機器人護盾。":"專注提升，護盾啟動！");
         }
         void Shoot()
         {
             if(Time.time<lastFire) return;
             lastFire=Time.time+.17f;
             var cam=view.transform;
-            var scatter=Random.insideUnitCircle*(level==2?.002f:focusUntil>Time.time?.001f:.023f);
-            Vector3 dir=cam.forward+cam.right*scatter.x+cam.up*scatter.y;
-            Fire(cam.position,dir,player,false);
+            var ray=view.ViewportPointToRay(new Vector3(.5f,.5f,0));
+            Fire(cam.position,ray.direction,player,false);
             Sound(.62f,.21f);
             if(held) StartCoroutine(Bounce(held));
         }
-        void Fire(Vector3 origin,Vector3 direction,Collider owner,bool hostile)
+        void Fire(Vector3 origin,Vector3 direction,Collider owner,bool hostile,int enemyDamage=16)
         {
             var ball=Instantiate(projectile,origin,Quaternion.LookRotation(direction));
             if(hostile) ball.transform.localScale=Vector3.one*.47f;
-            int damage=hostile?16:milkUntil>Time.time?2:1;
+            int damage=hostile?enemyDamage:milkUntil>Time.time?2:1;
             ball.GetComponent<Comet>().Launch(this,owner,direction,hostile?5+phase:shotSpeed,damage,hostile);
         }
         public void Impact(Collider other,Vector3 position,bool hostile,int power)
@@ -231,13 +243,22 @@ namespace Starlight
             }
             if(Time.time<nextShot) return;
             Vector3 from=core.position;
-            Fire(from,view.transform.position-from,boss.GetComponent<Collider>(),true);
+            var aim=view.transform.position-from;
+            var source=boss.GetComponent<Collider>();
+            Fire(from,aim,source,true);
+            if(phase>=2)
+            {
+                float spread=phase==2?20:14;
+                for(int side=-1;side<=1;side+=2)
+                    Fire(from,Quaternion.AngleAxis(side*spread,Vector3.up)*aim,source,true);
+            }
             nextShot=Time.time+bossInterval/(phase==1?1:phase==2?1.55f:1.89f);
         }
         void Hurt(int damage)
         {
             if(!Active || Time.time<hurtUntil) return;
             hurtUntil=Time.time+.85f;
+            if(Time.time<focusUntil) damage=Mathf.CeilToInt(damage*.5f);
             state.hp=Mathf.Max(0,state.hp-damage);
             Sound(.31f);
             if(state.hp>0) return;
