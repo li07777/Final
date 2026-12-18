@@ -12,10 +12,7 @@ namespace Starlight
                 if(!Has("cupboard")) return "cupboard";
                 if(!Has("bottle")) return "bottle";
                 if(!Has("fed")) return "baby";
-                if(!Has("diaper")) return "diaper";
-                if(!Has("changed")) return "baby";
-                if(!Has("clear")) return "clear";
-                return !Has("walk")?"walk":"box";
+                return walking ? "walk" : "box";
             }
             if(!Equipped) return "sling";
             if(level==2)
@@ -74,7 +71,7 @@ namespace Starlight
         }
         string Status()
         {
-            if(level==1) return $"飽足 {state.hunger:0}    心情 {state.mood:0}    "+(Has("bottle")?"奶瓶  ":"")+(Has("diaper")?"尿布":"");
+            if(level==1) return $"飽足 {state.hunger:0}    心情 {state.mood:0}    "+(Has("fed")?"喝飽了  ":Has("bottle")?"奶瓶  ":"")+(Has("diaper")?"尿布":"");
             if(level==2) return $"認證  {state.flags.Count(x=>x.StartsWith("target"))} / {rules.Total}    "+(trial>=0?$"倒數  {trial:0.0} s":Has("zone3")?"挑戰完成":"四區試煉");
             if(level==3) return $"水晶  {Gems} / 3     剩餘機器人  {points.Values.Count(x=>x.kind=="robot" && x.gameObject.activeSelf)}";
             return "星星鑰匙  "+(Has("starKey")?"已取得":"未取得")+"    月亮鑰匙  "+(Has("moonKey")?"已取得":"未取得");

@@ -3,7 +3,17 @@ guid: 6f3e3579591597e488f08bec98f5e8a7
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Black
+    second: {fileID: 2100000, guid: 8bed63882e490c503f5b8dae4db2c34e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Couch_Blue
+    second: {fileID: 2100000, guid: 65d6a863dba3c7b5b2b0074e30ec1598, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

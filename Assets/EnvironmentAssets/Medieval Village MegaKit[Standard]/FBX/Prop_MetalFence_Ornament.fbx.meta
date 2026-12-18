@@ -3,7 +3,12 @@ guid: 0e81cbc07a5b1a9429d7af44d0db6145
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_MetalOrnaments
+    second: {fileID: 2100000, guid: c9efdd575fd9f793a2d83eac2e35c687, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

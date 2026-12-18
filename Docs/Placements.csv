@@ -1,0 +1,510 @@
+Level,FBX,X,BaseY,Z,Yaw,Width,Height,Depth,Collider
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Bed_Bunk.fbx,-18,0,-8,0,2.039,2.849,3.758,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Bookshelf.fbx,-8.5,0,-19,180,2.04,3.906,0.665,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Couch_Small1.fbx,-9,0,-7,180,2.597,1.719,1.983,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Bed_Single.fbx,-9,0,-14,0,1.88,1.287,3.743,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Houseplant_7.fbx,-18.4,0,-13,0,1.808,1.367,1.891,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Kitchen_Sink.fbx,-18.7,0,10,90,1.395,2.656,1.546,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Kitchen_Oven_Large.fbx,-18.7,0,11.52,90,1.569,2.134,1.434,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Kitchen_3Drawers.fbx,-18.7,0,8.55,90,1.365,2.193,1.513,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Kitchen_Fridge.fbx,-18.55,0,6.6,90,1.505,3.838,1.51,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Shelf_Large.fbx,-7.25,0,11,270,3.043,3.994,0.68,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Table_RoundLarge.fbx,-12,0,7,0,3.342,1.009,1.747,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Chair_3.fbx,-14.3,0,7,90,0.762,1.694,0.838,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Chair_3.fbx,-9.7,0,7,270,0.762,1.694,0.838,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Bathroom_Shower1.fbx,18,0,18,180,2.275,4.258,2.271,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Bathroom_Toilet.fbx,9,0,18,180,1.316,2.091,1.861,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Bathroom_Sink.fbx,11,0,18.7,180,1.737,1.808,1.019,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Bathroom_WashingMachine.fbx,18.5,0,7,270,1.615,1.838,1.655,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Bathroom_WashingMachine.fbx,18.5,0,8.7,270,1.615,1.838,1.655,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Bookshelf.fbx,7.3,0,8,90,1.855,3.55,0.605,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Fireplace.fbx,0,0,18.9,180,4.225,3.33,1.505,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Couch_Large3.fbx,0,0,6.25,0,6.022,0.925,2.568,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Bookshelf.fbx,-5.75,0,15,90,1.901,3.639,0.62,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Bookshelf.fbx,5.75,0,15,270,1.901,3.639,0.62,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Couch_Small1.fbx,0,0,-18,0,2.655,1.757,2.027,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Shelf_Large.fbx,18.95,0,-8,270,3.043,3.994,0.68,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Couch_Small1.fbx,9,0,-6,180,2.077,1.375,1.587,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Houseplant_2.fbx,-9,0,-17,0,1.153,1.77,1.153,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Houseplant_2.fbx,-17,0,5,0,1.153,1.77,1.153,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Houseplant_2.fbx,8,0,16,0,1.153,1.77,1.153,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Houseplant_2.fbx,17,0,-5,0,1.153,1.77,1.153,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Houseplant_2.fbx,-4.5,0,5,0,1.153,1.77,1.153,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Houseplant_2.fbx,4.5,0,5,0,1.153,1.77,1.153,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Houseplant_2.fbx,4.7,0,-18,0,1.153,1.77,1.153,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Houseplant_2.fbx,-4.7,0,-18,0,1.153,1.77,1.153,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Houseplant_2.fbx,-18,0,0,0,1.153,1.77,1.153,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Houseplant_2.fbx,18,0,0,0,1.153,1.77,1.153,1
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Light_Chandelier.fbx,-13,4.07,-8,0,1.382,0.882,1.382,0
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Light_Chandelier.fbx,13,4.07,-8,0,1.382,0.882,1.382,0
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Light_Chandelier.fbx,0,4.07,12,0,1.382,0.882,1.382,0
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Light_Chandelier.fbx,0,4.07,-12,0,1.382,0.882,1.382,0
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Light_Chandelier.fbx,-13,4.07,11,0,1.382,0.882,1.382,0
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Light_Chandelier.fbx,13,4.07,11,0,1.382,0.882,1.382,0
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Carpet_Round.fbx,-10,0.025,-10,0,4.487,0.028,4.556,0
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Carpet_Round.fbx,13,0.025,-11,0,4.487,0.028,4.556,0
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Carpet_Round.fbx,0,0.025,12,0,4.487,0.028,4.556,0
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Carpet_Round.fbx,0,0.025,-14,0,4.487,0.028,4.556,0
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Window_Large2.fbx,-13,1.84,-19.55,0,2.455,2.276,0.189,0
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Window_Large2.fbx,-2.3,1.84,-19.55,0,2.455,2.276,0.189,0
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Window_Large2.fbx,2.3,1.84,-19.55,0,2.455,2.276,0.189,0
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Window_Large2.fbx,12,1.84,-19.55,0,2.455,2.276,0.189,0
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Window_Large2.fbx,15,1.84,-19.55,0,2.455,2.276,0.189,0
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Window_Round1.fbx,-14,2.32,19.54,180,1.341,2.294,0.167,0
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Window_Round1.fbx,-11,2.32,19.54,180,1.341,2.294,0.167,0
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Window_Round1.fbx,-3.8,2.32,19.54,180,1.341,2.294,0.167,0
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Window_Round1.fbx,3.8,2.32,19.54,180,1.341,2.294,0.167,0
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Window_Small3.fbx,19.54,2.32,12,270,1.346,1.795,0.205,0
+1,Assets/EnvironmentAssets/FBX-20261218T161217Z-1-001/FBX/Window_Small3.fbx,19.54,2.32,14,270,1.346,1.795,0.205,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Platforms/Door_Frame_Square.fbx,0,0,-7,0,4.63,4.96,0.63,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Platforms/Door_Frame_Square.fbx,-6,0,0,90,4.63,4.96,0.63,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Platforms/Door_Frame_Square.fbx,6,0,0,90,4.63,4.96,0.63,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Platforms/Door_Frame_Square.fbx,0,0,7,180,4.63,4.96,0.63,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,-24.55,0,-18,0,0.28,4.8,4,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,-24.55,0,-12,0,0.28,4.8,4,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,-24.55,0,-5,0,0.28,4.8,4,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,-24.55,0,5,0,0.28,4.8,4,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,-24.55,0,12,0,0.28,4.8,4,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,-24.55,0,18,0,0.28,4.8,4,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Round.fbx,-10,0,-20.7,0,0.97,4.85,0.97,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Round.fbx,-10,0,-8.25,0,0.97,4.85,0.97,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Round.fbx,-10,0,8.25,0,0.97,4.85,0.97,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Round.fbx,-10,0,20.7,0,0.97,4.85,0.97,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Computer.fbx,-8.1,0,-19,90,1.204,2.58,0.911,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Computer.fbx,-8.1,0,-16,90,1.204,2.58,0.911,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Computer.fbx,-8.1,0,-13,90,1.204,2.58,0.911,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Computer.fbx,-8.1,0,-10,90,1.204,2.58,0.911,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallAstra_Straight.fbx,-7,0,-21.82,270,0.65,4.94,3.98,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallAstra_Straight.fbx,-7,0,21.82,90,0.65,4.94,3.98,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallAstra_Straight.fbx,-11,0,-21.82,270,0.65,4.94,3.98,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallAstra_Straight.fbx,-11,0,21.82,90,0.65,4.94,3.98,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallAstra_Straight.fbx,-15,0,-21.82,270,0.65,4.94,3.98,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallAstra_Straight.fbx,-15,0,21.82,90,0.65,4.94,3.98,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallAstra_Straight.fbx,-19,0,-21.82,270,0.65,4.94,3.98,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallAstra_Straight.fbx,-19,0,21.82,90,0.65,4.94,3.98,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallAstra_Straight.fbx,-23,0,-21.82,270,0.65,4.94,3.98,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallAstra_Straight.fbx,-23,0,21.82,90,0.65,4.94,3.98,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,-9,3.85,-6.52,0,3.353,0.231,0.566,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,-9,3.85,6.52,180,3.353,0.231,0.566,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,-13,3.85,-6.52,0,3.353,0.231,0.566,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,-13,3.85,6.52,180,3.353,0.231,0.566,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,-17,3.85,-6.52,0,3.353,0.231,0.566,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,-17,3.85,6.52,180,3.353,0.231,0.566,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,-21,3.85,-6.52,0,3.353,0.231,0.566,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,-21,3.85,6.52,180,3.353,0.231,0.566,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Chest.fbx,-21,0,-15,90,1.833,1.254,1.689,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Chest.fbx,-21,0,15,90,1.833,1.254,1.689,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Computer.fbx,-10,0,-5.9,0,0.892,1.911,0.675,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Computer.fbx,-13,0,-5.9,0,0.892,1.911,0.675,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Computer.fbx,-16,0,-5.9,0,0.892,1.911,0.675,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Computer.fbx,-19,0,-5.9,0,0.892,1.911,0.675,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Computer.fbx,-22,0,-5.9,0,0.892,1.911,0.675,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Fan_Small.fbx,-12,4.25,0,0,2.515,0.664,2.515,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Fan_Small.fbx,-15,4.25,0,0,2.515,0.664,2.515,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Fan_Small.fbx,-18,4.25,0,0,2.515,0.664,2.515,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Fan_Small.fbx,-21,4.25,0,0,2.515,0.664,2.515,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-12,0,11,0,1.793,1.793,1.793,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-13.5,0,11,0,1.121,1.121,1.121,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Computer.fbx,-3,0,20.9,180,1.115,2.389,0.844,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,24.55,0,-18,180,0.28,4.8,4,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,24.55,0,-12,180,0.28,4.8,4,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,24.55,0,-5,180,0.28,4.8,4,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,24.55,0,5,180,0.28,4.8,4,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,24.55,0,12,180,0.28,4.8,4,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,24.55,0,18,180,0.28,4.8,4,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Round.fbx,10,0,-20.7,0,0.97,4.85,0.97,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Round.fbx,10,0,-8.25,0,0.97,4.85,0.97,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Round.fbx,10,0,8.25,0,0.97,4.85,0.97,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Round.fbx,10,0,20.7,0,0.97,4.85,0.97,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Computer.fbx,8.1,0,-19,-90,1.204,2.58,0.911,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Computer.fbx,8.1,0,-16,-90,1.204,2.58,0.911,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Computer.fbx,8.1,0,-13,-90,1.204,2.58,0.911,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Computer.fbx,8.1,0,-10,-90,1.204,2.58,0.911,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallAstra_Straight.fbx,7,0,-21.82,270,0.65,4.94,3.98,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallAstra_Straight.fbx,7,0,21.82,90,0.65,4.94,3.98,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallAstra_Straight.fbx,11,0,-21.82,270,0.65,4.94,3.98,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallAstra_Straight.fbx,11,0,21.82,90,0.65,4.94,3.98,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallAstra_Straight.fbx,15,0,-21.82,270,0.65,4.94,3.98,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallAstra_Straight.fbx,15,0,21.82,90,0.65,4.94,3.98,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallAstra_Straight.fbx,19,0,-21.82,270,0.65,4.94,3.98,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallAstra_Straight.fbx,19,0,21.82,90,0.65,4.94,3.98,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallAstra_Straight.fbx,23,0,-21.82,270,0.65,4.94,3.98,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallAstra_Straight.fbx,23,0,21.82,90,0.65,4.94,3.98,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,9,3.85,-6.52,0,3.353,0.231,0.566,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,9,3.85,6.52,180,3.353,0.231,0.566,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,13,3.85,-6.52,0,3.353,0.231,0.566,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,13,3.85,6.52,180,3.353,0.231,0.566,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,17,3.85,-6.52,0,3.353,0.231,0.566,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,17,3.85,6.52,180,3.353,0.231,0.566,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,21,3.85,-6.52,0,3.353,0.231,0.566,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,21,3.85,6.52,180,3.353,0.231,0.566,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Chest.fbx,21,0,-15,-90,1.833,1.254,1.689,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Chest.fbx,21,0,15,-90,1.833,1.254,1.689,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Computer.fbx,10,0,-5.9,0,0.892,1.911,0.675,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Computer.fbx,13,0,-5.9,0,0.892,1.911,0.675,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Computer.fbx,16,0,-5.9,0,0.892,1.911,0.675,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Computer.fbx,19,0,-5.9,0,0.892,1.911,0.675,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Computer.fbx,22,0,-5.9,0,0.892,1.911,0.675,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Fan_Small.fbx,12,4.25,0,0,2.515,0.664,2.515,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Fan_Small.fbx,15,4.25,0,0,2.515,0.664,2.515,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Fan_Small.fbx,18,4.25,0,0,2.515,0.664,2.515,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Fan_Small.fbx,21,4.25,0,0,2.515,0.664,2.515,0
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,12,0,11,0,1.793,1.793,1.793,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,13.5,0,11,0,1.121,1.121,1.121,1
+2,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Computer.fbx,3,0,20.9,180,1.115,2.389,0.844,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Platforms/Door_Frame_A.fbx,-20,0,-4,0,4.72,4.95,0.9,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Platforms/Door_Frame_A.fbx,-20,0,4,0,4.72,4.95,0.9,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Platforms/Door_Frame_A.fbx,0,0,-4,0,4.72,4.95,0.9,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Platforms/Door_Frame_A.fbx,0,0,4,0,4.72,4.95,0.9,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Platforms/Door_Frame_A.fbx,20,0,-4,0,4.72,4.95,0.9,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Platforms/Door_Frame_A.fbx,20,0,4,0,4.72,4.95,0.9,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Platforms/Door_Frame_A.fbx,-10,0,0,90,4.72,4.95,0.9,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Platforms/Door_Frame_A.fbx,10,0,0,90,4.72,4.95,0.9,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,-26,0,-28,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,-26,0,-6,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,-26,0,6,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,-26,0,28,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,-14,0,-28,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,-14,0,-6,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,-14,0,6,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,-14,0,28,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,-6,0,-28,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,-6,0,-6,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,-6,0,6,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,-6,0,28,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,6,0,-28,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,6,0,-6,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,6,0,6,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,6,0,28,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,14,0,-28,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,14,0,-6,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,14,0,6,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,14,0,28,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,26,0,-28,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,26,0,-6,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,26,0,6,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Columns/Column_Pipes.fbx,26,0,28,0,0.857,4.9,0.857,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,-29.53,0,-23,0,0.27,4.8,4.9,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,-29.53,0,-17,0,0.27,4.8,4.9,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,-29.53,0,-11,0,0.27,4.8,4.9,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,-29.53,0,11,0,0.27,4.8,4.9,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,-29.53,0,17,0,0.27,4.8,4.9,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,-29.53,0,23,0,0.27,4.8,4.9,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,-3,4.6,0,0,3.433,0.236,0.579,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,-7,4.6,0,0,3.433,0.236,0.579,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,-13,4.6,0,0,3.433,0.236,0.579,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,-17,4.6,0,0,3.433,0.236,0.579,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,-23,4.6,0,0,3.433,0.236,0.579,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,-27,4.6,0,0,3.433,0.236,0.579,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/pipe-large.fbx,-6,4,-25,90,3,0.66,0.66,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/pipe-large.fbx,-6,4,-22,90,3,0.66,0.66,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/pipe-large.fbx,-6,4,-19,90,3,0.66,0.66,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/pipe-large-valve.fbx,-6,4,-16,90,3,0.66,0.66,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/pipe-large.fbx,-6,4,-13,90,3,0.66,0.66,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/pipe-large.fbx,-6,4,-10,90,3,0.66,0.66,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/pipe-large.fbx,-6,4,-7,90,3,0.66,0.66,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/hopper-high-round.fbx,-7.6,0,-16,0,2.617,3.51,2.617,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/machine-fortified.fbx,-7,0,-25,180,1.656,1.864,2.208,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/screen-panel-wide.fbx,16,0,-15,180,2.16,1.784,1.183,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Computer.fbx,17,0,-26,180,1.264,2.708,0.956,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,29.53,0,-23,180,0.27,4.8,4.9,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,29.53,0,-17,180,0.27,4.8,4.9,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,29.53,0,-11,180,0.27,4.8,4.9,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,29.53,0,11,180,0.27,4.8,4.9,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,29.53,0,17,180,0.27,4.8,4.9,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Walls/WallBand_Straight.fbx,29.53,0,23,180,0.27,4.8,4.9,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,3,4.6,0,0,3.433,0.236,0.579,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,7,4.6,0,0,3.433,0.236,0.579,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,13,4.6,0,0,3.433,0.236,0.579,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,17,4.6,0,0,3.433,0.236,0.579,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,23,4.6,0,0,3.433,0.236,0.579,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Light_Wide.fbx,27,4.6,0,0,3.433,0.236,0.579,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/pipe-large.fbx,6,4,-25,90,3,0.66,0.66,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/pipe-large.fbx,6,4,-22,90,3,0.66,0.66,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/pipe-large.fbx,6,4,-19,90,3,0.66,0.66,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/pipe-large-valve.fbx,6,4,-16,90,3,0.66,0.66,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/pipe-large.fbx,6,4,-13,90,3,0.66,0.66,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/pipe-large.fbx,6,4,-10,90,3,0.66,0.66,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/pipe-large.fbx,6,4,-7,90,3,0.66,0.66,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/hopper-high-round.fbx,7.6,0,-16,0,2.617,3.51,2.617,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/machine-fortified.fbx,7,0,-25,180,1.656,1.864,2.208,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/screen-panel-wide.fbx,24,0,-15,180,2.16,1.784,1.183,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Computer.fbx,23,0,-26,180,1.264,2.708,0.956,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/conveyor-long-stripe.fbx,12.8,0,9,90,3,1,1.2,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/conveyor-long-stripe.fbx,12.8,0,12,90,3,1,1.2,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/conveyor-long-stripe.fbx,12.8,0,15,90,3,1,1.2,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/conveyor-long-stripe.fbx,12.8,0,18,90,3,1,1.2,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/conveyor-long-stripe.fbx,12.8,0,21,90,3,1,1.2,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/conveyor-long-stripe.fbx,12.8,0,24,90,3,1,1.2,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/box-large.fbx,12.8,1,9,0,1.122,0.561,1.02,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/box-large.fbx,12.8,1,15,0,1.122,0.561,1.02,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/box-large.fbx,12.8,1,21,0,1.122,0.561,1.02,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/robot-arm-b.fbx,11.360000000000001,0,12,90,1.35,4.05,1.35,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/robot-arm-b.fbx,11.360000000000001,0,16.5,90,1.35,4.05,1.35,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/robot-arm-b.fbx,11.360000000000001,0,22.5,90,1.35,4.05,1.35,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/conveyor-long-stripe.fbx,27.2,0,9,90,3,1,1.2,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/conveyor-long-stripe.fbx,27.2,0,12,90,3,1,1.2,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/conveyor-long-stripe.fbx,27.2,0,15,90,3,1,1.2,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/conveyor-long-stripe.fbx,27.2,0,18,90,3,1,1.2,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/conveyor-long-stripe.fbx,27.2,0,21,90,3,1,1.2,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/conveyor-long-stripe.fbx,27.2,0,24,90,3,1,1.2,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/box-large.fbx,27.2,1,9,0,1.122,0.561,1.02,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/box-large.fbx,27.2,1,15,0,1.122,0.561,1.02,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/box-large.fbx,27.2,1,21,0,1.122,0.561,1.02,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/robot-arm-b.fbx,28.64,0,12,270,1.35,4.05,1.35,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/robot-arm-b.fbx,28.64,0,16.5,270,1.35,4.05,1.35,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/robot-arm-b.fbx,28.64,0,22.5,270,1.35,4.05,1.35,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-28,0.0,15,0,1.48,1.42,1.48,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-28,1.42,15,0,1.48,1.42,1.48,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-28,0.0,17,0,1.48,1.42,1.48,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-28,1.42,17,0,1.48,1.42,1.48,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-28,2.84,17,0,1.48,1.42,1.48,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-28,0.0,19,0,1.48,1.42,1.48,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-23,0.0,15,0,1.48,1.42,1.48,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-23,1.42,15,0,1.48,1.42,1.48,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-23,2.84,15,0,1.48,1.42,1.48,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-23,0.0,17,0,1.48,1.42,1.48,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-23,0.0,19,0,1.48,1.42,1.48,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-23,1.42,19,0,1.48,1.42,1.48,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-17,0.0,15,0,1.48,1.42,1.48,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-17,1.42,15,0,1.48,1.42,1.48,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-17,2.84,15,0,1.48,1.42,1.48,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-17,0.0,17,0,1.48,1.42,1.48,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-17,0.0,19,0,1.48,1.42,1.48,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-17,1.42,19,0,1.48,1.42,1.48,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-12,0.0,15,0,1.48,1.42,1.48,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-12,0.0,17,0,1.48,1.42,1.48,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-12,1.42,17,0,1.48,1.42,1.48,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-12,0.0,19,0,1.48,1.42,1.48,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-12,1.42,19,0,1.48,1.42,1.48,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Crate4.fbx,-12,2.84,19,0,1.48,1.42,1.48,0
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/machine.fbx,-26,0,-18,0,2.4,2.6,3.0,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Chest.fbx,-26,0,-11,0,2.014,1.378,1.855,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/machine.fbx,-14,0,-18,0,2.4,2.6,3.0,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Chest.fbx,-14,0,-11,0,2.014,1.378,1.855,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Barrel_Large.fbx,1.2,0,21,0,0.914,1.985,0.958,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/machine.fbx,1.2,0,27,180,2.1,2.275,2.625,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Barrel_Large.fbx,3.6,0,21,0,0.914,1.985,0.958,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/machine.fbx,3.6,0,27,180,2.1,2.275,2.625,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Barrel_Large.fbx,7.9,0,21,0,0.914,1.985,0.958,1
+3,Assets/EnvironmentAssets/kenney_factory-kit_3.0/Models/FBX format/machine.fbx,7.9,0,27,180,2.1,2.275,2.625,1
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Fan_Small.fbx,-5,4,16,0,3.354,0.885,3.354,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Fan_Small.fbx,0,4,16,0,3.354,0.885,3.354,0
+3,Assets/EnvironmentAssets/Modular SciFi MegaKit[Standard]/Modular SciFi MegaKit[Standard]/FBX (Unity)/Props/Prop_Fan_Small.fbx,5,4,16,0,3.354,0.885,3.354,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-base.fbx,-5.4,0,-14,0,2.6,2.626,2.6,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-mid-windows.fbx,-5.4,2.5860000000000003,-14,0,2.418,2.626,2.418,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-top-roof-high.fbx,-5.4,5.172000000000001,-14,0,2.6,3.51,2.6,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-wide.fbx,-5.4,8.222000000000001,-14,90,0.221,1.8,1.137,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-base.fbx,-36,0,2,0,4.5,6.55,3.897,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-mid.fbx,-36,6.510000000000001,2,0,4.762,2.3,4.124,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-mid.fbx,-36,8.770000000000001,2,0,4.762,2.3,4.124,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-roof.fbx,-36,11.030000000000001,2,0,4.882,4.15,4.228,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-wide.fbx,-36,14.72,2,90,0.426,3.462,2.187,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-base.fbx,-19,0,8,0,4.1,4.141,4.1,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-mid-windows.fbx,-19,4.101,8,0,3.813,4.141,3.813,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-top-roof-high.fbx,-19,8.202,8,0,4.1,5.535,4.1,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-wide.fbx,-19,13.277,8,90,0.349,2.839,1.794,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-base.fbx,-10,0,18,0,4.5,6.55,3.897,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-mid.fbx,-10,6.510000000000001,18,0,4.762,2.3,4.124,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-mid.fbx,-10,8.770000000000001,18,0,4.762,2.3,4.124,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-roof.fbx,-10,11.030000000000001,18,0,4.882,4.15,4.228,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-wide.fbx,-10,14.72,18,90,0.426,3.462,2.187,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-base.fbx,-17,0,35,0,7.7,7.777,7.7,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-mid-windows.fbx,-17,7.737,35,0,7.161,7.777,7.161,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-top-roof-high.fbx,-17,15.474,35,0,7.7,10.395,7.7,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-wide.fbx,-17,25.409,35,90,0.655,5.332,3.368,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-base.fbx,-34,0,32,0,5.4,7.86,4.676,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-mid.fbx,-34,7.82,32,0,5.714,2.76,4.949,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-mid.fbx,-34,10.540000000000001,32,0,5.714,2.76,4.949,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-roof.fbx,-34,13.260000000000002,32,0,5.858,4.98,5.074,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-wide.fbx,-34,17.78,32,90,0.511,4.155,2.625,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-base.fbx,-33,0,-31,0,6.0,6.06,6.0,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-mid-windows.fbx,-33,6.0200000000000005,-31,0,5.58,6.06,5.58,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-top-roof-high.fbx,-33,12.040000000000001,-31,0,6.0,8.1,6.0,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-wide.fbx,-33,19.68,-31,90,0.511,4.155,2.625,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-4,0,-12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-4,0,12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-4,0,21,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-8,0,-12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-8,0,12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-8,0,21,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-12,0,-12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-12,0,12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-12,0,21,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-16,0,-12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-16,0,12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-16,0,21,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-20,0,-12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-20,0,12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-20,0,21,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-24,0,-12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-24,0,12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-24,0,21,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-28,0,-12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-28,0,12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-28,0,21,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-32,0,-12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-32,0,12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-32,0,21,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-36,0,-12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-36,0,12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-36,0,21,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-banner-long.fbx,-3.4,1.8,-12.64,90,0.072,3.906,1.134,0
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_MetalFence_Ornament.fbx,-6,1.32,-12.6,0,2.343,3.423,0.187,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-banner-long.fbx,-3.4,1.8,11.36,90,0.072,3.906,1.134,0
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_MetalFence_Ornament.fbx,-6,1.32,11.4,0,2.343,3.423,0.187,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-banner-long.fbx,-3.4,1.8,20.36,90,0.072,3.906,1.134,0
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_MetalFence_Ornament.fbx,-6,1.32,20.4,0,2.343,3.423,0.187,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-large.fbx,-15,0,-35,0,2.399,4.993,2.402,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/rocks-large.fbx,-20,0,-35,0,2.642,1.1,2.966,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-large.fbx,-15,0,-30,0,2.399,4.993,2.402,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/rocks-large.fbx,-20,0,-30,0,2.642,1.1,2.966,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-large.fbx,-15,0,-25,0,2.399,4.993,2.402,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/rocks-large.fbx,-20,0,-25,0,2.642,1.1,2.966,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-large.fbx,-15,0,-20,0,2.399,4.993,2.402,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/rocks-large.fbx,-20,0,-20,0,2.642,1.1,2.966,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-small.fbx,-17,0,-7,0,2.066,3.778,2.016,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-small.fbx,-22,0,-8,0,2.066,3.778,2.016,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-small.fbx,-32,0,-8,0,2.066,3.778,2.016,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-small.fbx,-37,0,-4,0,2.066,3.778,2.016,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-small.fbx,-15,0,27,0,2.066,3.778,2.016,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-small.fbx,-22.6,0,30,0,2.066,3.778,2.016,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-small.fbx,-25,0,27,0,2.066,3.778,2.016,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-small.fbx,-27,0,35,0,2.066,3.778,2.016,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-small.fbx,-26,0,-19,0,2.066,3.778,2.016,1
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_Vine1.fbx,-17,1.1,11.35,180,2.227,3.774,0.318,0
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_Vine1.fbx,-22,1.1,11.35,180,2.227,3.774,0.318,0
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_Vine1.fbx,-31,1.1,11.35,180,2.227,3.774,0.318,0
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_Vine1.fbx,-36,1.1,11.35,180,2.227,3.774,0.318,0
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_MetalFence_Ornament.fbx,-5.66,1.05,14,90,2.577,3.765,0.206,0
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_MetalFence_Ornament.fbx,-5.66,1.05,17,90,2.577,3.765,0.206,0
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_MetalFence_Ornament.fbx,-5.66,1.05,20,90,2.577,3.765,0.206,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall-pillar.fbx,-10.5,0,27,0,3.35,4.389,3.35,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-banner-long.fbx,-8.75,1.45,27,0,0.066,3.602,1.046,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall-pillar.fbx,-10.5,0,31,0,3.35,4.389,3.35,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-banner-long.fbx,-8.75,1.45,31,0,0.066,3.602,1.046,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall-pillar.fbx,-10.5,0,35,0,3.35,4.389,3.35,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-banner-long.fbx,-8.75,1.45,35,0,0.066,3.602,1.046,0
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_Wagon.fbx,-20,0,-2,-90,2.459,1.927,5.07,1
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_Crate.fbx,-23.7,0,-3,0,1.246,1.218,1.246,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/siege-catapult.fbx,-26,0,-25,-90,3.73,2.859,2.601,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-base.fbx,5.4,0,-14,0,2.6,2.626,2.6,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-mid-windows.fbx,5.4,2.5860000000000003,-14,0,2.418,2.626,2.418,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-top-roof-high.fbx,5.4,5.172000000000001,-14,0,2.6,3.51,2.6,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-wide.fbx,5.4,8.222000000000001,-14,90,0.221,1.8,1.137,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-base.fbx,36,0,2,0,4.5,6.55,3.897,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-mid.fbx,36,6.510000000000001,2,0,4.762,2.3,4.124,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-mid.fbx,36,8.770000000000001,2,0,4.762,2.3,4.124,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-roof.fbx,36,11.030000000000001,2,0,4.882,4.15,4.228,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-wide.fbx,36,14.72,2,90,0.426,3.462,2.187,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-base.fbx,19,0,8,0,4.1,4.141,4.1,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-mid-windows.fbx,19,4.101,8,0,3.813,4.141,3.813,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-top-roof-high.fbx,19,8.202,8,0,4.1,5.535,4.1,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-wide.fbx,19,13.277,8,90,0.349,2.839,1.794,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-base.fbx,10,0,18,0,4.5,6.55,3.897,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-mid.fbx,10,6.510000000000001,18,0,4.762,2.3,4.124,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-mid.fbx,10,8.770000000000001,18,0,4.762,2.3,4.124,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-roof.fbx,10,11.030000000000001,18,0,4.882,4.15,4.228,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-wide.fbx,10,14.72,18,90,0.426,3.462,2.187,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-base.fbx,17,0,35,0,7.7,7.777,7.7,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-mid-windows.fbx,17,7.737,35,0,7.161,7.777,7.161,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-top-roof-high.fbx,17,15.474,35,0,7.7,10.395,7.7,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-wide.fbx,17,25.409,35,90,0.655,5.332,3.368,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-base.fbx,34,0,32,0,5.4,7.86,4.676,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-mid.fbx,34,7.82,32,0,5.714,2.76,4.949,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-mid.fbx,34,10.540000000000001,32,0,5.714,2.76,4.949,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-hexagon-roof.fbx,34,13.260000000000002,32,0,5.858,4.98,5.074,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-wide.fbx,34,17.78,32,90,0.511,4.155,2.625,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-base.fbx,33,0,-31,0,6.0,6.06,6.0,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-mid-windows.fbx,33,6.0200000000000005,-31,0,5.58,6.06,5.58,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tower-square-top-roof-high.fbx,33,12.040000000000001,-31,0,6.0,8.1,6.0,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-wide.fbx,33,19.68,-31,90,0.511,4.155,2.625,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,4,0,-12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,4,0,12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,4,0,21,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,8,0,-12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,8,0,12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,8,0,21,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,12,0,-12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,12,0,12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,12,0,21,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,16,0,-12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,16,0,12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,16,0,21,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,20,0,-12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,20,0,12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,20,0,21,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,24,0,-12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,24,0,12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,24,0,21,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,28,0,-12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,28,0,12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,28,0,21,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,32,0,-12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,32,0,12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,32,0,21,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,36,0,-12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,36,0,12,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,36,0,21,0,4,5.8,0.92,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-banner-long.fbx,3.4,1.8,-12.64,90,0.072,3.906,1.134,0
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_MetalFence_Ornament.fbx,6,1.32,-12.6,0,2.343,3.423,0.187,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-banner-long.fbx,3.4,1.8,11.36,90,0.072,3.906,1.134,0
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_MetalFence_Ornament.fbx,6,1.32,11.4,0,2.343,3.423,0.187,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-banner-long.fbx,3.4,1.8,20.36,90,0.072,3.906,1.134,0
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_MetalFence_Ornament.fbx,6,1.32,20.4,0,2.343,3.423,0.187,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-large.fbx,15,0,-35,0,2.399,4.993,2.402,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/rocks-large.fbx,20,0,-35,0,2.642,1.1,2.966,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-large.fbx,15,0,-30,0,2.399,4.993,2.402,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/rocks-large.fbx,20,0,-30,0,2.642,1.1,2.966,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-large.fbx,15,0,-25,0,2.399,4.993,2.402,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/rocks-large.fbx,20,0,-25,0,2.642,1.1,2.966,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-large.fbx,15,0,-20,0,2.399,4.993,2.402,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/rocks-large.fbx,20,0,-20,0,2.642,1.1,2.966,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-small.fbx,17,0,-7,0,2.066,3.778,2.016,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-small.fbx,22,0,-8,0,2.066,3.778,2.016,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-small.fbx,32,0,-8,0,2.066,3.778,2.016,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-small.fbx,37,0,-4,0,2.066,3.778,2.016,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-small.fbx,15,0,27,0,2.066,3.778,2.016,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-small.fbx,22.6,0,30,0,2.066,3.778,2.016,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-small.fbx,25,0,27,0,2.066,3.778,2.016,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-small.fbx,27,0,35,0,2.066,3.778,2.016,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/tree-small.fbx,26,0,-19,0,2.066,3.778,2.016,1
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_Vine1.fbx,17,1.1,11.35,180,2.227,3.774,0.318,0
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_Vine1.fbx,22,1.1,11.35,180,2.227,3.774,0.318,0
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_Vine1.fbx,31,1.1,11.35,180,2.227,3.774,0.318,0
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_Vine1.fbx,36,1.1,11.35,180,2.227,3.774,0.318,0
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_MetalFence_Ornament.fbx,5.66,1.05,14,90,2.577,3.765,0.206,0
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_MetalFence_Ornament.fbx,5.66,1.05,17,90,2.577,3.765,0.206,0
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_MetalFence_Ornament.fbx,5.66,1.05,20,90,2.577,3.765,0.206,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall-pillar.fbx,10.5,0,27,0,3.35,4.389,3.35,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-banner-long.fbx,8.75,1.45,27,0,0.066,3.602,1.046,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall-pillar.fbx,10.5,0,31,0,3.35,4.389,3.35,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-banner-long.fbx,8.75,1.45,31,0,0.066,3.602,1.046,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall-pillar.fbx,10.5,0,35,0,3.35,4.389,3.35,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-banner-long.fbx,8.75,1.45,35,0,0.066,3.602,1.046,0
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_Wagon.fbx,20,0,-2,90,2.459,1.927,5.07,1
+4,Assets/EnvironmentAssets/Medieval Village MegaKit[Standard]/FBX/Prop_Crate.fbx,23.7,0,-3,0,1.246,1.218,1.246,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/siege-catapult.fbx,26,0,-25,90,3.73,2.859,2.601,1
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-36,0,39.36,0,4,8,1.1,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-32,0,39.36,0,4,8,1.1,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-28,0,39.36,0,4,8,1.1,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-24,0,39.36,0,4,8,1.1,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-20,0,39.36,0,4,8,1.1,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-16,0,39.36,0,4,8,1.1,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-12,0,39.36,0,4,8,1.1,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-8,0,39.36,0,4,8,1.1,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,-4,0,39.36,0,4,8,1.1,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,0,0,39.36,0,4,8,1.1,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,4,0,39.36,0,4,8,1.1,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,8,0,39.36,0,4,8,1.1,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,12,0,39.36,0,4,8,1.1,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,16,0,39.36,0,4,8,1.1,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,20,0,39.36,0,4,8,1.1,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,24,0,39.36,0,4,8,1.1,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,28,0,39.36,0,4,8,1.1,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,32,0,39.36,0,4,8,1.1,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/wall.fbx,36,0,39.36,0,4,8,1.1,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-banner-long.fbx,-6,2,38.55,90,0.102,5.512,1.6,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-banner-long.fbx,-3,2,38.55,90,0.102,5.512,1.6,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-banner-long.fbx,3,2,38.55,90,0.102,5.512,1.6,0
+4,Assets/EnvironmentAssets/kenney_castle-kit/Models/FBX format/flag-banner-long.fbx,6,2,38.55,90,0.102,5.512,1.6,0

@@ -12,6 +12,44 @@
 <text x="76.0" y="127.0" font-family="Noto Sans CJK TC,Microsoft JhengHei,sans-serif" font-size="22" font-weight="bold" fill="#ffafbb" text-anchor="start">01    溫馨的家</text>
 <text x="545.0" y="127.0" font-family="Noto Sans CJK TC,Microsoft JhengHei,sans-serif" font-size="17" font-weight="bold" fill="#ffafbb" text-anchor="middle">40 × 40</text>
 <rect x="76.5" y="159.5" width="515.0" height="515.0" rx="0" fill="#38345c"/>
+<g fill="#ffafbb" fill-opacity=".4" stroke="#ffafbb" stroke-width=".6">
+<rect x="89.1" y="495.8" width="26.3" height="48.4" rx="1.4" transform="rotate(0 102.2 520.0)"><title>Bed_Bunk</title></rect>
+<rect x="211.4" y="657.3" width="26.3" height="8.6" rx="1.4" transform="rotate(180 224.6 661.6)"><title>Bookshelf</title></rect>
+<rect x="201.4" y="494.4" width="33.4" height="25.5" rx="1.4" transform="rotate(180 218.1 507.1)"><title>Couch_Small1</title></rect>
+<rect x="206.0" y="573.2" width="24.2" height="48.2" rx="1.4" transform="rotate(0 218.1 597.2)"><title>Bed_Single</title></rect>
+<ellipse cx="97.1" cy="584.4" rx="11.6" ry="12.2"><title>Houseplant_7</title></ellipse>
+<rect x="84.3" y="278.3" width="18.0" height="19.9" rx="1.4" transform="rotate(90 93.2 288.2)"><title>Kitchen_Sink</title></rect>
+<rect x="83.1" y="259.4" width="20.2" height="18.5" rx="1.4" transform="rotate(90 93.2 268.7)"><title>Kitchen_Oven_Large</title></rect>
+<rect x="84.5" y="297.2" width="17.6" height="19.5" rx="1.4" transform="rotate(90 93.2 306.9)"><title>Kitchen_3Drawers</title></rect>
+<rect x="85.5" y="322.3" width="19.4" height="19.4" rx="1.4" transform="rotate(90 95.2 332.0)"><title>Kitchen_Fridge</title></rect>
+<rect x="221.1" y="271.0" width="39.2" height="8.8" rx="1.4" transform="rotate(270 240.7 275.4)"><title>Shelf_Large</title></rect>
+<rect x="158.0" y="315.6" width="43.0" height="22.5" rx="1.4" transform="rotate(0 179.5 326.9)"><title>Table_RoundLarge</title></rect>
+<rect x="145.0" y="321.5" width="9.8" height="10.8" rx="1.4" transform="rotate(90 149.9 326.9)"><title>Chair_3</title></rect>
+<rect x="204.2" y="321.5" width="9.8" height="10.8" rx="1.4" transform="rotate(270 209.1 326.9)"><title>Chair_3</title></rect>
+<rect x="551.1" y="170.6" width="29.3" height="29.2" rx="1.4" transform="rotate(180 565.8 185.2)"><title>Bathroom_Shower1</title></rect>
+<rect x="441.4" y="173.3" width="16.9" height="24.0" rx="1.4" transform="rotate(180 449.9 185.2)"><title>Bathroom_Toilet</title></rect>
+<rect x="464.4" y="169.7" width="22.4" height="13.1" rx="1.4" transform="rotate(180 475.6 176.2)"><title>Bathroom_Sink</title></rect>
+<rect x="561.8" y="316.2" width="20.8" height="21.3" rx="1.4" transform="rotate(270 572.2 326.9)"><title>Bathroom_WashingMachine</title></rect>
+<rect x="561.8" y="294.3" width="20.8" height="21.3" rx="1.4" transform="rotate(270 572.2 305.0)"><title>Bathroom_WashingMachine</title></rect>
+<rect x="416.0" y="310.1" width="23.9" height="7.8" rx="1.4" transform="rotate(90 428.0 314.0)"><title>Bookshelf</title></rect>
+<rect x="306.8" y="164.0" width="54.4" height="19.4" rx="1.4" transform="rotate(180 334.0 173.7)"><title>Fireplace</title></rect>
+<rect x="295.2" y="320.0" width="77.5" height="33.1" rx="1.4" transform="rotate(0 334.0 336.5)"><title>Couch_Large3</title></rect>
+<rect x="247.7" y="219.9" width="24.5" height="8.0" rx="1.4" transform="rotate(90 260.0 223.9)"><title>Bookshelf</title></rect>
+<rect x="395.8" y="219.9" width="24.5" height="8.0" rx="1.4" transform="rotate(270 408.0 223.9)"><title>Bookshelf</title></rect>
+<rect x="316.9" y="635.7" width="34.2" height="26.1" rx="1.4" transform="rotate(0 334.0 648.8)"><title>Couch_Small1</title></rect>
+<rect x="558.4" y="515.6" width="39.2" height="8.8" rx="1.4" transform="rotate(270 578.0 520.0)"><title>Shelf_Large</title></rect>
+<rect x="436.5" y="484.0" width="26.7" height="20.4" rx="1.4" transform="rotate(180 449.9 494.2)"><title>Couch_Small1</title></rect>
+<ellipse cx="218.1" cy="635.9" rx="7.4" ry="7.4"><title>Houseplant_2</title></ellipse>
+<ellipse cx="115.1" cy="352.6" rx="7.4" ry="7.4"><title>Houseplant_2</title></ellipse>
+<ellipse cx="437.0" cy="211.0" rx="7.4" ry="7.4"><title>Houseplant_2</title></ellipse>
+<ellipse cx="552.9" cy="481.4" rx="7.4" ry="7.4"><title>Houseplant_2</title></ellipse>
+<ellipse cx="276.1" cy="352.6" rx="7.4" ry="7.4"><title>Houseplant_2</title></ellipse>
+<ellipse cx="391.9" cy="352.6" rx="7.4" ry="7.4"><title>Houseplant_2</title></ellipse>
+<ellipse cx="394.5" cy="648.8" rx="7.4" ry="7.4"><title>Houseplant_2</title></ellipse>
+<ellipse cx="273.5" cy="648.8" rx="7.4" ry="7.4"><title>Houseplant_2</title></ellipse>
+<ellipse cx="102.2" cy="417.0" rx="7.4" ry="7.4"><title>Houseplant_2</title></ellipse>
+<ellipse cx="565.8" cy="417.0" rx="7.4" ry="7.4"><title>Houseplant_2</title></ellipse>
+</g>
 <circle cx="166.6" cy="610.1" r="7" fill="#58e4da"/>
 <rect x="76.5" y="159.5" width="3.6" height="515.0" rx="1" fill="#bbbada"/>
 <rect x="76.5" y="670.9" width="515.0" height="3.6" rx="1" fill="#bbbada"/>
@@ -74,6 +112,44 @@
 <text x="688.0" y="127.0" font-family="Noto Sans CJK TC,Microsoft JhengHei,sans-serif" font-size="22" font-weight="bold" fill="#58e4da" text-anchor="start">02    霓虹遊戲中心</text>
 <text x="1157.0" y="127.0" font-family="Noto Sans CJK TC,Microsoft JhengHei,sans-serif" font-size="17" font-weight="bold" fill="#58e4da" text-anchor="middle">50 × 45</text>
 <rect x="688.5" y="185.2" width="515.0" height="463.5" rx="0" fill="#38345c"/>
+<g fill="#58e4da" fill-opacity=".4" stroke="#58e4da" stroke-width=".6">
+<ellipse cx="843.0" cy="630.2" rx="5.0" ry="5.0"><title>Column_Round</title></ellipse>
+<ellipse cx="843.0" cy="502.0" rx="5.0" ry="5.0"><title>Column_Round</title></ellipse>
+<ellipse cx="843.0" cy="332.0" rx="5.0" ry="5.0"><title>Column_Round</title></ellipse>
+<ellipse cx="843.0" cy="203.8" rx="5.0" ry="5.0"><title>Column_Round</title></ellipse>
+<rect x="856.4" y="608.0" width="12.4" height="9.4" rx="1.4" transform="rotate(90 862.6 612.7)"><title>Prop_Computer</title></rect>
+<rect x="856.4" y="577.1" width="12.4" height="9.4" rx="1.4" transform="rotate(90 862.6 581.8)"><title>Prop_Computer</title></rect>
+<rect x="856.4" y="546.2" width="12.4" height="9.4" rx="1.4" transform="rotate(90 862.6 550.9)"><title>Prop_Computer</title></rect>
+<rect x="856.4" y="515.3" width="12.4" height="9.4" rx="1.4" transform="rotate(90 862.6 520.0)"><title>Prop_Computer</title></rect>
+<rect x="720.3" y="562.8" width="18.9" height="17.4" rx="1.4" transform="rotate(90 729.7 571.5)"><title>Prop_Chest</title></rect>
+<rect x="720.3" y="253.8" width="18.9" height="17.4" rx="1.4" transform="rotate(90 729.7 262.5)"><title>Prop_Chest</title></rect>
+<rect x="838.4" y="474.3" width="9.2" height="7.0" rx="1.4" transform="rotate(0 843.0 477.8)"><title>Prop_Computer</title></rect>
+<rect x="807.5" y="474.3" width="9.2" height="7.0" rx="1.4" transform="rotate(0 812.1 477.8)"><title>Prop_Computer</title></rect>
+<rect x="776.6" y="474.3" width="9.2" height="7.0" rx="1.4" transform="rotate(0 781.2 477.8)"><title>Prop_Computer</title></rect>
+<rect x="745.7" y="474.3" width="9.2" height="7.0" rx="1.4" transform="rotate(0 750.3 477.8)"><title>Prop_Computer</title></rect>
+<rect x="714.8" y="474.3" width="9.2" height="7.0" rx="1.4" transform="rotate(0 719.4 477.8)"><title>Prop_Computer</title></rect>
+<rect x="813.2" y="294.5" width="18.5" height="18.5" rx="1.4" transform="rotate(0 822.4 303.7)"><title>Prop_Crate4</title></rect>
+<rect x="801.2" y="297.9" width="11.5" height="11.5" rx="1.4" transform="rotate(0 807.0 303.7)"><title>Prop_Crate4</title></rect>
+<rect x="909.4" y="197.4" width="11.5" height="8.7" rx="1.4" transform="rotate(180 915.1 201.7)"><title>Prop_Computer</title></rect>
+<ellipse cx="1049.0" cy="630.2" rx="5.0" ry="5.0"><title>Column_Round</title></ellipse>
+<ellipse cx="1049.0" cy="502.0" rx="5.0" ry="5.0"><title>Column_Round</title></ellipse>
+<ellipse cx="1049.0" cy="332.0" rx="5.0" ry="5.0"><title>Column_Round</title></ellipse>
+<ellipse cx="1049.0" cy="203.8" rx="5.0" ry="5.0"><title>Column_Round</title></ellipse>
+<rect x="1023.2" y="608.0" width="12.4" height="9.4" rx="1.4" transform="rotate(-90 1029.4 612.7)"><title>Prop_Computer</title></rect>
+<rect x="1023.2" y="577.1" width="12.4" height="9.4" rx="1.4" transform="rotate(-90 1029.4 581.8)"><title>Prop_Computer</title></rect>
+<rect x="1023.2" y="546.2" width="12.4" height="9.4" rx="1.4" transform="rotate(-90 1029.4 550.9)"><title>Prop_Computer</title></rect>
+<rect x="1023.2" y="515.3" width="12.4" height="9.4" rx="1.4" transform="rotate(-90 1029.4 520.0)"><title>Prop_Computer</title></rect>
+<rect x="1152.9" y="562.8" width="18.9" height="17.4" rx="1.4" transform="rotate(-90 1162.3 571.5)"><title>Prop_Chest</title></rect>
+<rect x="1152.9" y="253.8" width="18.9" height="17.4" rx="1.4" transform="rotate(-90 1162.3 262.5)"><title>Prop_Chest</title></rect>
+<rect x="1044.4" y="474.3" width="9.2" height="7.0" rx="1.4" transform="rotate(0 1049.0 477.8)"><title>Prop_Computer</title></rect>
+<rect x="1075.3" y="474.3" width="9.2" height="7.0" rx="1.4" transform="rotate(0 1079.9 477.8)"><title>Prop_Computer</title></rect>
+<rect x="1106.2" y="474.3" width="9.2" height="7.0" rx="1.4" transform="rotate(0 1110.8 477.8)"><title>Prop_Computer</title></rect>
+<rect x="1137.1" y="474.3" width="9.2" height="7.0" rx="1.4" transform="rotate(0 1141.7 477.8)"><title>Prop_Computer</title></rect>
+<rect x="1168.0" y="474.3" width="9.2" height="7.0" rx="1.4" transform="rotate(0 1172.6 477.8)"><title>Prop_Computer</title></rect>
+<rect x="1060.4" y="294.5" width="18.5" height="18.5" rx="1.4" transform="rotate(0 1069.6 303.7)"><title>Prop_Crate4</title></rect>
+<rect x="1079.3" y="297.9" width="11.5" height="11.5" rx="1.4" transform="rotate(0 1085.0 303.7)"><title>Prop_Crate4</title></rect>
+<rect x="971.2" y="197.4" width="11.5" height="8.7" rx="1.4" transform="rotate(180 976.9 201.7)"><title>Prop_Computer</title></rect>
+</g>
 <circle cx="946.0" cy="612.7" r="7" fill="#58e4da"/>
 <rect x="688.4" y="185.2" width="3.0" height="463.5" rx="1" fill="#bbbada"/>
 <rect x="688.5" y="645.8" width="515.0" height="3.0" rx="1" fill="#bbbada"/>
@@ -153,6 +229,80 @@
 <text x="76.0" y="743.0" font-family="Noto Sans CJK TC,Microsoft JhengHei,sans-serif" font-size="22" font-weight="bold" fill="#fb8fce" text-anchor="start">03    失控玩具工廠</text>
 <text x="545.0" y="743.0" font-family="Noto Sans CJK TC,Microsoft JhengHei,sans-serif" font-size="17" font-weight="bold" fill="#fb8fce" text-anchor="middle">60 × 60</text>
 <rect x="76.5" y="775.5" width="515.0" height="515.0" rx="0" fill="#38345c"/>
+<g fill="#fb8fce" fill-opacity=".4" stroke="#fb8fce" stroke-width=".6">
+<ellipse cx="110.8" cy="1273.3" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="110.8" cy="1084.5" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="110.8" cy="981.5" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="110.8" cy="792.7" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="213.8" cy="1273.3" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="213.8" cy="1084.5" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="213.8" cy="981.5" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="213.8" cy="792.7" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="282.5" cy="1273.3" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="282.5" cy="1084.5" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="282.5" cy="981.5" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="282.5" cy="792.7" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="385.5" cy="1273.3" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="385.5" cy="1084.5" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="385.5" cy="981.5" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="385.5" cy="792.7" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="454.2" cy="1273.3" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="454.2" cy="1084.5" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="454.2" cy="981.5" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="454.2" cy="792.7" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="557.2" cy="1273.3" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="557.2" cy="1084.5" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="557.2" cy="981.5" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="557.2" cy="792.7" rx="3.7" ry="3.7"><title>Column_Pipes</title></ellipse>
+<ellipse cx="268.8" cy="1170.3" rx="11.2" ry="11.2"><title>hopper-high-round</title></ellipse>
+<rect x="266.8" y="1238.1" width="14.2" height="19.0" rx="1.4" transform="rotate(180 273.9 1247.6)"><title>machine-fortified</title></rect>
+<rect x="462.1" y="1156.7" width="18.5" height="10.2" rx="1.4" transform="rotate(180 471.3 1161.8)"><title>screen-panel-wide</title></rect>
+<rect x="474.5" y="1252.1" width="10.8" height="8.2" rx="1.4" transform="rotate(180 479.9 1256.2)"><title>Prop_Computer</title></rect>
+<ellipse cx="399.2" cy="1170.3" rx="11.2" ry="11.2"><title>hopper-high-round</title></ellipse>
+<rect x="387.0" y="1238.1" width="14.2" height="19.0" rx="1.4" transform="rotate(180 394.1 1247.6)"><title>machine-fortified</title></rect>
+<rect x="530.7" y="1156.7" width="18.5" height="10.2" rx="1.4" transform="rotate(180 540.0 1161.8)"><title>screen-panel-wide</title></rect>
+<rect x="526.0" y="1252.1" width="10.8" height="8.2" rx="1.4" transform="rotate(180 531.4 1256.2)"><title>Prop_Computer</title></rect>
+<rect x="431.0" y="950.6" width="25.8" height="10.3" rx="1.4" transform="rotate(90 443.9 955.8)"><title>conveyor-long-stripe</title></rect>
+<rect x="431.0" y="924.9" width="25.8" height="10.3" rx="1.4" transform="rotate(90 443.9 930.0)"><title>conveyor-long-stripe</title></rect>
+<rect x="431.0" y="899.1" width="25.8" height="10.3" rx="1.4" transform="rotate(90 443.9 904.2)"><title>conveyor-long-stripe</title></rect>
+<rect x="431.0" y="873.4" width="25.8" height="10.3" rx="1.4" transform="rotate(90 443.9 878.5)"><title>conveyor-long-stripe</title></rect>
+<rect x="431.0" y="847.6" width="25.8" height="10.3" rx="1.4" transform="rotate(90 443.9 852.8)"><title>conveyor-long-stripe</title></rect>
+<rect x="431.0" y="821.9" width="25.8" height="10.3" rx="1.4" transform="rotate(90 443.9 827.0)"><title>conveyor-long-stripe</title></rect>
+<rect x="425.7" y="924.2" width="11.6" height="11.6" rx="1.4" transform="rotate(90 431.5 930.0)"><title>robot-arm-b</title></rect>
+<rect x="425.7" y="885.6" width="11.6" height="11.6" rx="1.4" transform="rotate(90 431.5 891.4)"><title>robot-arm-b</title></rect>
+<rect x="425.7" y="834.1" width="11.6" height="11.6" rx="1.4" transform="rotate(90 431.5 839.9)"><title>robot-arm-b</title></rect>
+<rect x="554.6" y="950.6" width="25.8" height="10.3" rx="1.4" transform="rotate(90 567.5 955.8)"><title>conveyor-long-stripe</title></rect>
+<rect x="554.6" y="924.9" width="25.8" height="10.3" rx="1.4" transform="rotate(90 567.5 930.0)"><title>conveyor-long-stripe</title></rect>
+<rect x="554.6" y="899.1" width="25.8" height="10.3" rx="1.4" transform="rotate(90 567.5 904.2)"><title>conveyor-long-stripe</title></rect>
+<rect x="554.6" y="873.4" width="25.8" height="10.3" rx="1.4" transform="rotate(90 567.5 878.5)"><title>conveyor-long-stripe</title></rect>
+<rect x="554.6" y="847.6" width="25.8" height="10.3" rx="1.4" transform="rotate(90 567.5 852.8)"><title>conveyor-long-stripe</title></rect>
+<rect x="554.6" y="821.9" width="25.8" height="10.3" rx="1.4" transform="rotate(90 567.5 827.0)"><title>conveyor-long-stripe</title></rect>
+<rect x="574.0" y="924.2" width="11.6" height="11.6" rx="1.4" transform="rotate(270 579.8 930.0)"><title>robot-arm-b</title></rect>
+<rect x="574.0" y="885.6" width="11.6" height="11.6" rx="1.4" transform="rotate(270 579.8 891.4)"><title>robot-arm-b</title></rect>
+<rect x="574.0" y="834.1" width="11.6" height="11.6" rx="1.4" transform="rotate(270 579.8 839.9)"><title>robot-arm-b</title></rect>
+<rect x="87.3" y="897.9" width="12.7" height="12.7" rx="1.4" transform="rotate(0 93.7 904.2)"><title>Prop_Crate4</title></rect>
+<rect x="87.3" y="880.7" width="12.7" height="12.7" rx="1.4" transform="rotate(0 93.7 887.1)"><title>Prop_Crate4</title></rect>
+<rect x="87.3" y="863.6" width="12.7" height="12.7" rx="1.4" transform="rotate(0 93.7 869.9)"><title>Prop_Crate4</title></rect>
+<rect x="130.2" y="897.9" width="12.7" height="12.7" rx="1.4" transform="rotate(0 136.6 904.2)"><title>Prop_Crate4</title></rect>
+<rect x="130.2" y="880.7" width="12.7" height="12.7" rx="1.4" transform="rotate(0 136.6 887.1)"><title>Prop_Crate4</title></rect>
+<rect x="130.2" y="863.6" width="12.7" height="12.7" rx="1.4" transform="rotate(0 136.6 869.9)"><title>Prop_Crate4</title></rect>
+<rect x="181.7" y="897.9" width="12.7" height="12.7" rx="1.4" transform="rotate(0 188.1 904.2)"><title>Prop_Crate4</title></rect>
+<rect x="181.7" y="880.7" width="12.7" height="12.7" rx="1.4" transform="rotate(0 188.1 887.1)"><title>Prop_Crate4</title></rect>
+<rect x="181.7" y="863.6" width="12.7" height="12.7" rx="1.4" transform="rotate(0 188.1 869.9)"><title>Prop_Crate4</title></rect>
+<rect x="224.6" y="897.9" width="12.7" height="12.7" rx="1.4" transform="rotate(0 231.0 904.2)"><title>Prop_Crate4</title></rect>
+<rect x="224.6" y="880.7" width="12.7" height="12.7" rx="1.4" transform="rotate(0 231.0 887.1)"><title>Prop_Crate4</title></rect>
+<rect x="224.6" y="863.6" width="12.7" height="12.7" rx="1.4" transform="rotate(0 231.0 869.9)"><title>Prop_Crate4</title></rect>
+<rect x="100.5" y="1174.6" width="20.6" height="25.8" rx="1.4" transform="rotate(0 110.8 1187.5)"><title>machine</title></rect>
+<rect x="102.2" y="1119.5" width="17.3" height="15.9" rx="1.4" transform="rotate(0 110.8 1127.4)"><title>Prop_Chest</title></rect>
+<rect x="203.5" y="1174.6" width="20.6" height="25.8" rx="1.4" transform="rotate(0 213.8 1187.5)"><title>machine</title></rect>
+<rect x="205.2" y="1119.5" width="17.3" height="15.9" rx="1.4" transform="rotate(0 213.8 1127.4)"><title>Prop_Chest</title></rect>
+<ellipse cx="344.3" cy="852.8" rx="3.9" ry="4.1"><title>Prop_Barrel_Large</title></ellipse>
+<rect x="335.3" y="790.0" width="18.0" height="22.5" rx="1.4" transform="rotate(180 344.3 801.2)"><title>machine</title></rect>
+<ellipse cx="364.9" cy="852.8" rx="3.9" ry="4.1"><title>Prop_Barrel_Large</title></ellipse>
+<rect x="355.9" y="790.0" width="18.0" height="22.5" rx="1.4" transform="rotate(180 364.9 801.2)"><title>machine</title></rect>
+<ellipse cx="401.8" cy="852.8" rx="3.9" ry="4.1"><title>Prop_Barrel_Large</title></ellipse>
+<rect x="392.8" y="790.0" width="18.0" height="22.5" rx="1.4" transform="rotate(180 401.8 801.2)"><title>machine</title></rect>
+</g>
 <circle cx="162.3" cy="964.3" r="7" fill="#58e4da"/>
 <rect x="76.2" y="775.5" width="3.0" height="515.0" rx="1" fill="#bbbada"/>
 <rect x="76.5" y="1287.8" width="515.0" height="3.0" rx="1" fill="#bbbada"/>
@@ -264,6 +414,68 @@
 <text x="688.0" y="743.0" font-family="Noto Sans CJK TC,Microsoft JhengHei,sans-serif" font-size="22" font-weight="bold" fill="#ffcd62" text-anchor="start">04    夢幻玩具城堡</text>
 <text x="1157.0" y="743.0" font-family="Noto Sans CJK TC,Microsoft JhengHei,sans-serif" font-size="17" font-weight="bold" fill="#ffcd62" text-anchor="middle">80 × 80</text>
 <rect x="688.5" y="775.5" width="515.0" height="515.0" rx="0" fill="#38345c"/>
+<g fill="#ffcd62" fill-opacity=".4" stroke="#ffcd62" stroke-width=".6">
+<rect x="902.9" y="1114.8" width="16.7" height="16.7" rx="1.4" transform="rotate(0 911.2 1123.1)"><title>tower-square-base</title></rect>
+<ellipse cx="714.2" cy="1020.1" rx="14.5" ry="12.5"><title>tower-hexagon-base</title></ellipse>
+<rect x="810.5" y="968.3" width="26.4" height="26.4" rx="1.4" transform="rotate(0 823.7 981.5)"><title>tower-square-base</title></rect>
+<ellipse cx="881.6" cy="917.1" rx="14.5" ry="12.5"><title>tower-hexagon-base</title></ellipse>
+<rect x="811.8" y="782.9" width="49.6" height="49.6" rx="1.4" transform="rotate(0 836.6 807.7)"><title>tower-square-base</title></rect>
+<ellipse cx="727.1" cy="827.0" rx="17.4" ry="15.1"><title>tower-hexagon-base</title></ellipse>
+<rect x="714.2" y="1213.2" width="38.6" height="38.6" rx="1.4" transform="rotate(0 733.6 1232.6)"><title>tower-square-base</title></rect>
+<ellipse cx="849.4" cy="1258.3" rx="7.7" ry="7.7"><title>tree-large</title></ellipse>
+<rect x="808.7" y="1248.8" width="17.0" height="19.1" rx="1.4" transform="rotate(0 817.2 1258.3)"><title>rocks-large</title></rect>
+<ellipse cx="849.4" cy="1226.1" rx="7.7" ry="7.7"><title>tree-large</title></ellipse>
+<rect x="808.7" y="1216.6" width="17.0" height="19.1" rx="1.4" transform="rotate(0 817.2 1226.1)"><title>rocks-large</title></rect>
+<ellipse cx="849.4" cy="1193.9" rx="7.7" ry="7.7"><title>tree-large</title></ellipse>
+<rect x="808.7" y="1184.4" width="17.0" height="19.1" rx="1.4" transform="rotate(0 817.2 1193.9)"><title>rocks-large</title></rect>
+<ellipse cx="849.4" cy="1161.8" rx="7.7" ry="7.7"><title>tree-large</title></ellipse>
+<rect x="808.7" y="1152.2" width="17.0" height="19.1" rx="1.4" transform="rotate(0 817.2 1161.8)"><title>rocks-large</title></rect>
+<ellipse cx="836.6" cy="1078.1" rx="6.6" ry="6.5"><title>tree-small</title></ellipse>
+<ellipse cx="804.4" cy="1084.5" rx="6.6" ry="6.5"><title>tree-small</title></ellipse>
+<ellipse cx="740.0" cy="1084.5" rx="6.6" ry="6.5"><title>tree-small</title></ellipse>
+<ellipse cx="707.8" cy="1058.8" rx="6.6" ry="6.5"><title>tree-small</title></ellipse>
+<ellipse cx="849.4" cy="859.2" rx="6.6" ry="6.5"><title>tree-small</title></ellipse>
+<ellipse cx="800.5" cy="839.9" rx="6.6" ry="6.5"><title>tree-small</title></ellipse>
+<ellipse cx="785.1" cy="859.2" rx="6.6" ry="6.5"><title>tree-small</title></ellipse>
+<ellipse cx="772.2" cy="807.7" rx="6.6" ry="6.5"><title>tree-small</title></ellipse>
+<ellipse cx="778.6" cy="1155.3" rx="6.6" ry="6.5"><title>tree-small</title></ellipse>
+<rect x="867.6" y="848.4" width="21.6" height="21.6" rx="1.4" transform="rotate(0 878.4 859.2)"><title>wall-pillar</title></rect>
+<rect x="867.6" y="822.7" width="21.6" height="21.6" rx="1.4" transform="rotate(0 878.4 833.4)"><title>wall-pillar</title></rect>
+<rect x="867.6" y="796.9" width="21.6" height="21.6" rx="1.4" transform="rotate(0 878.4 807.7)"><title>wall-pillar</title></rect>
+<rect x="809.3" y="1029.6" width="15.8" height="32.6" rx="1.4" transform="rotate(-90 817.2 1045.9)"><title>Prop_Wagon</title></rect>
+<rect x="789.4" y="1048.3" width="8.0" height="8.0" rx="1.4" transform="rotate(0 793.4 1052.3)"><title>Prop_Crate</title></rect>
+<rect x="766.6" y="1185.6" width="24.0" height="16.7" rx="1.4" transform="rotate(-90 778.6 1193.9)"><title>siege-catapult</title></rect>
+<rect x="972.4" y="1114.8" width="16.7" height="16.7" rx="1.4" transform="rotate(0 980.8 1123.1)"><title>tower-square-base</title></rect>
+<ellipse cx="1177.8" cy="1020.1" rx="14.5" ry="12.5"><title>tower-hexagon-base</title></ellipse>
+<rect x="1055.1" y="968.3" width="26.4" height="26.4" rx="1.4" transform="rotate(0 1068.3 981.5)"><title>tower-square-base</title></rect>
+<ellipse cx="1010.4" cy="917.1" rx="14.5" ry="12.5"><title>tower-hexagon-base</title></ellipse>
+<rect x="1030.7" y="782.9" width="49.6" height="49.6" rx="1.4" transform="rotate(0 1055.4 807.7)"><title>tower-square-base</title></rect>
+<ellipse cx="1164.9" cy="827.0" rx="17.4" ry="15.1"><title>tower-hexagon-base</title></ellipse>
+<rect x="1139.1" y="1213.2" width="38.6" height="38.6" rx="1.4" transform="rotate(0 1158.4 1232.6)"><title>tower-square-base</title></rect>
+<ellipse cx="1042.6" cy="1258.3" rx="7.7" ry="7.7"><title>tree-large</title></ellipse>
+<rect x="1066.2" y="1248.8" width="17.0" height="19.1" rx="1.4" transform="rotate(0 1074.8 1258.3)"><title>rocks-large</title></rect>
+<ellipse cx="1042.6" cy="1226.1" rx="7.7" ry="7.7"><title>tree-large</title></ellipse>
+<rect x="1066.2" y="1216.6" width="17.0" height="19.1" rx="1.4" transform="rotate(0 1074.8 1226.1)"><title>rocks-large</title></rect>
+<ellipse cx="1042.6" cy="1193.9" rx="7.7" ry="7.7"><title>tree-large</title></ellipse>
+<rect x="1066.2" y="1184.4" width="17.0" height="19.1" rx="1.4" transform="rotate(0 1074.8 1193.9)"><title>rocks-large</title></rect>
+<ellipse cx="1042.6" cy="1161.8" rx="7.7" ry="7.7"><title>tree-large</title></ellipse>
+<rect x="1066.2" y="1152.2" width="17.0" height="19.1" rx="1.4" transform="rotate(0 1074.8 1161.8)"><title>rocks-large</title></rect>
+<ellipse cx="1055.4" cy="1078.1" rx="6.6" ry="6.5"><title>tree-small</title></ellipse>
+<ellipse cx="1087.6" cy="1084.5" rx="6.6" ry="6.5"><title>tree-small</title></ellipse>
+<ellipse cx="1152.0" cy="1084.5" rx="6.6" ry="6.5"><title>tree-small</title></ellipse>
+<ellipse cx="1184.2" cy="1058.8" rx="6.6" ry="6.5"><title>tree-small</title></ellipse>
+<ellipse cx="1042.6" cy="859.2" rx="6.6" ry="6.5"><title>tree-small</title></ellipse>
+<ellipse cx="1091.5" cy="839.9" rx="6.6" ry="6.5"><title>tree-small</title></ellipse>
+<ellipse cx="1106.9" cy="859.2" rx="6.6" ry="6.5"><title>tree-small</title></ellipse>
+<ellipse cx="1119.8" cy="807.7" rx="6.6" ry="6.5"><title>tree-small</title></ellipse>
+<ellipse cx="1113.4" cy="1155.3" rx="6.6" ry="6.5"><title>tree-small</title></ellipse>
+<rect x="1002.8" y="848.4" width="21.6" height="21.6" rx="1.4" transform="rotate(0 1013.6 859.2)"><title>wall-pillar</title></rect>
+<rect x="1002.8" y="822.7" width="21.6" height="21.6" rx="1.4" transform="rotate(0 1013.6 833.4)"><title>wall-pillar</title></rect>
+<rect x="1002.8" y="796.9" width="21.6" height="21.6" rx="1.4" transform="rotate(0 1013.6 807.7)"><title>wall-pillar</title></rect>
+<rect x="1066.8" y="1029.6" width="15.8" height="32.6" rx="1.4" transform="rotate(90 1074.8 1045.9)"><title>Prop_Wagon</title></rect>
+<rect x="1094.6" y="1048.3" width="8.0" height="8.0" rx="1.4" transform="rotate(0 1098.6 1052.3)"><title>Prop_Crate</title></rect>
+<rect x="1101.4" y="1185.6" width="24.0" height="16.7" rx="1.4" transform="rotate(90 1113.4 1193.9)"><title>siege-catapult</title></rect>
+</g>
 <circle cx="946.0" cy="1264.8" r="7" fill="#58e4da"/>
 <rect x="687.9" y="775.5" width="3.0" height="515.0" rx="1" fill="#bbbada"/>
 <rect x="688.5" y="1288.1" width="515.0" height="3.0" rx="1" fill="#bbbada"/>

@@ -243,6 +243,8 @@ namespace Starlight
             }
             string msg=prompt!=""?prompt:Time.time<noticeEnd?notice:"WASD  移動    E / A  互動    Esc  暫停"+(Equipped?"    左鍵 / RT  發射":"");
             if(boss && Time.time>nextShot-.75f) msg="星彈來了！快躲到掩體後。";
+            if(boss && blastRing && blastRing.enabled)
+                msg="核心暴走！快離開發光圓環！  "+(blastAt-Time.time).ToString("0.0")+" s";
             Plate(mid-315,577,630,52,ink);
             Label(mid-315,587,630,msg,19,Color.white,true);
             float offset=focusUntil>Time.time?6:12;

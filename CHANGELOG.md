@@ -1,5 +1,13 @@
 # JANBAdvanced 變更紀錄
 
+## 四關環境整合（以 372de94 上傳的資產為基礎）
+
+- 四個 JANB_Adv_Level 場景直接連結 63 種 FBX，依房間整理 509 個實例。保留原場景的遊戲區域大小、任務、玩家、攝影機、UI、敵人及原型場景。沒有建立新 Prefab 或複製 FBX。
+- 38 個共用 URP/Lit 材質，調整使用中的 FBX 材質對應和兩張 Kenney 色盤的取樣設定。從 Unity 實際讀取 MeshRenderer、SkinnedMeshRenderer 的外框，校正模型軸心與縮放。
+- 第一關餵奶即可開啟玩具室，換尿布與學步改為支線。工廠輸送線反向運貨，第四關國王會移動，後兩階段加入預警圈與範圍傷害。
+- 更新地圖、素材與配置清單、授權說明、靜態檢查及 Unity 的 Validate Adventure 和 Align District Models 工具。
+- Unity 6000.6.2f1 無畫面批次驗證通過，詳見 [測試摘要](Docs/Verification.md)。仍需在目標電腦確認畫面、音效、完整通關和 Windows 建置。
+
 ## 以 2631e05 為基準的戰鬥與素材檢查
 
 - PC_RPAsset 作為 Graphics 預設管線，保留 PC、Mobile 各自設定。原始設定可從 2631e05 的 ProjectSettings/GraphicsSettings.asset 取回。

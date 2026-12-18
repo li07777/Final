@@ -109,6 +109,35 @@ for path in sorted((root/"Scenes").glob("*.unity")):
     assert len([x for x in docs.values() if x.get("m_TagString")=="MainCamera"])==1
     if level not in range(1,5): continue
     w,d=info["mapSize"].values()
+    # A real imported model must be linked beneath each placement pivot.
+    district=next(o for o in docs.values() if o.get("m_Name")=="Districts")
+    def children_of(t):
+        return [docs[item["fileID"]] for item in t["m_Children"]]
+    district_transform=docs[district["m_Component"][0]["component"]["fileID"]]
+    expected=Counter()
+    import csv
+    with open("Docs/Placements.csv") as f:
+        for row in csv.DictReader(f):
+            if int(row["Level"])==level:expected[row["FBX"]]+=1
+    actual=Counter()
+    for room in children_of(district_transform):
+        for slot in children_of(room):
+            pivot,=children_of(slot)
+            link,=children_of(pivot)
+            asset=guids[link["m_CorrespondingSourceObject"]["guid"]]
+            assert asset.name.endswith(".fbx.meta"),asset
+            actual[str(asset.with_suffix(""))]+=1
+            if actual[str(asset.with_suffix(""))]>1:continue
+            importer=yaml.safe_load(asset.read_text())["ModelImporter"]
+            assert importer["externalObjects"],asset
+            for remap in importer["externalObjects"]:
+                mat=guids[remap["second"]["guid"]]
+                body=mat.read_text()
+                assert "guid: 933532a4fcc9baf4fa0491de14d08ed7" in body,mat
+                for texture in re.findall(r"m_Texture: \{fileID: 2800000, guid: (\w+)",body):
+                    assert guids[texture].with_suffix("").is_file(),mat
+    assert expected==actual and actual,(level,expected-actual,actual-expected)
+    print(" ",sum(actual.values()),"linked environment models")
     coords={}
     boxes=[]
     totals=Counter()
@@ -133,6 +162,10 @@ for path in sorted((root/"Scenes").glob("*.unity")):
             a,b=size[0]/2,size[2]/2
             if abs(t["m_LocalRotation"]["y"])>.6 and abs(t["m_LocalRotation"]["w"])>.6:a,b=b,a
             boxes.append((x,z,a,b,gate))
+    if level==1:
+        requirements={o["key"]:o["requires"] for o in docs.values() if "key" in o}
+        assert requirements["box"]==requirements["toys"]=="fed"
+        assert requirements["bottle"]=="cupboard"
     assert "badge1" in coords and "badge2" in coords
     if level==2:assert [totals["target",g] for g in range(4)]==[3,4,4,4]
     if level==3:assert totals["robot",0]==totals["robot",1]==9

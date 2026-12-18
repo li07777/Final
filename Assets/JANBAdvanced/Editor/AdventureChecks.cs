@@ -21,6 +21,45 @@ namespace Starlight.Editor
                 EditorSceneManager.OpenScene(Paths[0]);
         }
 
+        [MenuItem("Tools/Starlight/Align District Models")]
+        public static void AlignModels()
+        {
+            var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            var layout=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<DistrictLayout>(true)).SingleOrDefault();
+            if(!layout) { Debug.LogWarning("Open a JANB_Adv_Level scene first."); return; }
+            foreach(Transform room in layout.transform)
+                foreach(Transform slot in room)
+                {
+                    var pivot=slot.Find("Model pivot");
+                    if(!pivot) continue;
+                    Undo.RecordObject(pivot,"Align district models");
+                    Require(DistrictLayout.Fit(pivot),room.name+" / "+slot.name);
+                }
+            EditorSceneManager.MarkSceneDirty(scene);
+        }
+
+        static void ValidateDistrict(DistrictLayout district)
+        {
+            int count=0;
+            foreach(Transform room in district.transform)
+                foreach(Transform slot in room)
+                {
+                    string context=room.name+" / "+slot.name;
+                    var pivot=slot.Find("Model pivot");
+                    Require(pivot && pivot.childCount==1,context+" FBX");
+                    Require(DistrictLayout.Fit(pivot),context+" mesh bounds");
+                    var renderers=pivot.GetComponentsInChildren<Renderer>(true);
+                    Require(renderers.Length>0 && renderers.All(r=>r.sharedMaterials.Length>0 &&
+                        r.sharedMaterials.All(m=>m && m.shader && m.shader.name=="Universal Render Pipeline/Lit")),context+" URP");
+                    foreach(var material in renderers.SelectMany(r=>r.sharedMaterials))
+                        if(material.name.EndsWith("_colormap") || material.name.Contains("MI_Trim_"))
+                            Require(material.GetTexture("_BaseMap"),context+" texture");
+                    count++;
+                }
+            Require(count>0,"Missing district models");
+            Debug.Log($"Starlight {district.gameObject.scene.name} checked {count} environment models");
+        }
+
         [MenuItem("Tools/Starlight/Validate Adventure")]
         public static void Validate()
         {
@@ -50,6 +89,8 @@ namespace Starlight.Editor
                         if(t.TryGetComponent<MeshRenderer>(out var render))
                             Require(render.sharedMaterials.All(m=>m && m.shader && m.shader.name!="Hidden/InternalErrorShader"),t.name+" material");
                     }
+                    if(i>=1 && i<=4)
+                        ValidateDistrict(nodes.Select(t=>t.GetComponent<DistrictLayout>()).Single(x=>x));
                     var journey=nodes.Select(t=>t.GetComponent<Journey>()).Single(x=>x);
                     Require(journey.level==i && journey.projectile.GetComponent<Comet>() && journey.projectile.GetComponent<Rigidbody>(),"Comet / "+i);
                     var ball=journey.projectile;

@@ -81,7 +81,13 @@ namespace Starlight
                     Tell("國王被控制了，瞄準胸前的星星！");
                     Checkpoint(true);
                 }
-                if(arena) BossTick(points["king"]);
+                if(arena)
+                {
+                    var king=points["king"];
+                    king.transform.position=king.home+Vector3.right*(1.25f*Mathf.Sin(Time.time*(.55f+.15f*phase)));
+                    BossTick(king);
+                    GroundAttack(pos);
+                }
             }
             foreach(var p in points.Values)
             {
@@ -201,6 +207,7 @@ namespace Starlight
                 Spark(position);
                 Sound(.82f);
                 if(p.hp>0){p.Animate("Hit");StartCoroutine(Bounce(p.visual));return;}
+                if(blastRing) blastRing.enabled=false;
                 p.Animate("Die");
                 StartCoroutine(Fall(p));
                 Tell("國王醒了！啟動王座後的恢復裝置。",5);
@@ -220,6 +227,44 @@ namespace Starlight
                 yield return null;
             }
         }
+        LineRenderer blastRing;
+        float blastAt, nextBlast, blastRadius;
+
+        void GroundAttack(Vector3 target)
+        {
+            if(phase<2 || Time.time<nextBlast) return;
+            if(!blastRing)
+            {
+                blastRing=new GameObject("Royal shockwave").AddComponent<LineRenderer>();
+                blastRing.sharedMaterial=heartMaterial;
+                blastRing.useWorldSpace=false;
+                blastRing.loop=true;
+                blastRing.positionCount=48;
+                blastRing.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
+            if(!blastRing.enabled || blastAt==0)
+            {
+                blastRing.transform.position=new Vector3(target.x,.13f,target.z);
+                blastRadius=phase==2?2.1f:2.85f;
+                for(int n=0;n<blastRing.positionCount;n++)
+                {
+                    float a=2*Mathf.PI*n/blastRing.positionCount;
+                    blastRing.SetPosition(n,new Vector3(Mathf.Cos(a),0,Mathf.Sin(a))*blastRadius);
+                }
+                blastRing.enabled=true;
+                blastAt=Time.time+1.65f;
+                Sound(.56f);
+            }
+            blastRing.widthMultiplier=.12f+.12f*Mathf.PingPong(Time.time*5,1);
+            if(Time.time<blastAt) return;
+            var offset=target-blastRing.transform.position;
+            offset.y=0;
+            blastRing.enabled=false;
+            nextBlast=Time.time+(phase==2?5f:3f);
+            Spark(blastRing.transform.position);
+            if(offset.sqrMagnitude<=blastRadius*blastRadius) Hurt(phase==2?12:18);
+        }
+
         void BossTick(Landmark boss)
         {
             int hp=boss.hp*100;

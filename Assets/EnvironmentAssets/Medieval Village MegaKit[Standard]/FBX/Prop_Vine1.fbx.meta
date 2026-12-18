@@ -3,7 +3,12 @@ guid: 2f1cb98c7d914f2439b54a9f868a5fb9
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Vine
+    second: {fileID: 2100000, guid: 281412bf39c2fed7a73393a20058a222, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

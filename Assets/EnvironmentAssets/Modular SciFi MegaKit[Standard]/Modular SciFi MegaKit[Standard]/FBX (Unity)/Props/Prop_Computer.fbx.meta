@@ -3,7 +3,22 @@ guid: 17273a67bb29cec40abad7aae4ad3bc7
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Black
+    second: {fileID: 2100000, guid: 9273b5f790e282facf7dbd511f0dcc47, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Decal_Screen
+    second: {fileID: 2100000, guid: 95db8ad7336d901bda9f8a5ebc3a5502, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_Trim_01
+    second: {fileID: 2100000, guid: 5eb193df5408e7f0b3388e31803dddb7, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

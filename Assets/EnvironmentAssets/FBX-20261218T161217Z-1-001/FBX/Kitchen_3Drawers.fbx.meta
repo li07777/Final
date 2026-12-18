@@ -3,7 +3,22 @@ guid: 4bccc19c518df8444aef413c33bc22a9
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Kitchen
+    second: {fileID: 2100000, guid: 2bcb755d547faf84606a9f50d56af10e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KitchenTop
+    second: {fileID: 2100000, guid: a3557f34590611840a56e39f41dd87cb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: White
+    second: {fileID: 2100000, guid: 97a4db4a429ecb95aa05afe85b43c953, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

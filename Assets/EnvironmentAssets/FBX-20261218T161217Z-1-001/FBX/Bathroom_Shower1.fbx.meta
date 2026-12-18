@@ -3,7 +3,27 @@ guid: 04d4a71dd8a2e15429cd4ec9742808fa
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Couch_Blue
+    second: {fileID: 2100000, guid: 65d6a863dba3c7b5b2b0074e30ec1598, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Grey
+    second: {fileID: 2100000, guid: ebd6b6d1d7e41841b121353b2d01d25f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LightMetal
+    second: {fileID: 2100000, guid: c07b9624fd3f8c7d0859d7f53a675813, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Metal
+    second: {fileID: 2100000, guid: 22649d15e28e065d460a422e8735a0fa, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

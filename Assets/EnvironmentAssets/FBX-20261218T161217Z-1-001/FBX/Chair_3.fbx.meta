@@ -3,7 +3,17 @@ guid: a53cd528980a9e04e898c010b8825527
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cushin
+    second: {fileID: 2100000, guid: 0f7a7986551790b660fe4e6531434116, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wood_Dark
+    second: {fileID: 2100000, guid: 94286c73a4a6be607f3ca84b2198dc30, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -3,7 +3,12 @@ guid: d7dbb6e0bee2c724195993f827e1db14
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MI_WoodTrim_Wear
+    second: {fileID: 2100000, guid: 4896d202d1e9fc0fdb17b4aad5e8c65e, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -282,7 +282,7 @@ namespace Starlight
             if(!Controls.Use()) return;
             if(p.key=="baby")
             {
-                if(!Has("fed") && Has("bottle")) {Mark("fed");state.hunger=100;Tell("喝飽了！去浴室找尿布。");}
+                if(!Has("fed") && Has("bottle")) {Mark("fed");state.hunger=100;Tell("喝飽了！到玩具室打開神祕箱子。");}
                 else if(Has("fed") && Has("diaper") && !Has("changed")) {Mark("changed");state.mood=100;Tell("換好尿布，準備學步！");}
                 else {Tell(Objective());return;}
                 p.Animate(Has("changed")?"Change":"Drink");
@@ -297,7 +297,7 @@ namespace Starlight
             }
             else if(p.kind=="exit")
             {
-                if(p.key=="box" && Vector3.Distance(points["baby"].transform.position,p.transform.position)>3) return;
+                if(p.key=="box" && (!Has("fed") || walking)) return;
                 StartCoroutine(Finish(p));
                 return;
             }
@@ -324,7 +324,7 @@ namespace Starlight
         }
         void Award(Landmark p)
         {
-            bool milestone=false;
+            bool milestone=p.key=="baby" && Has("fed");
             if(level==2)
                 for(int i=0;i<4;i++)
                 {
