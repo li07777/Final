@@ -27,10 +27,15 @@ namespace Starlight.Editor
             Require(EditorBuildSettings.scenes.Where(s=>s.enabled).Select(s=>s.path).Take(6).SequenceEqual(Paths),"Build Profiles");
             Require(Resources.Load<Font>("AdventureTC"),"AdventureTC");
             Require(Resources.Load<Texture2D>("Toybox/Storybook"),"Storybook");
+            var expectedHealth=new[]{150,100,75};
+            var expectedBoss=new[]{100,200,350};
+            var expectedBuff=new[]{30,18,10};
             for(int i=0;i<3;i++)
             {
                 var config=Resources.Load<DifficultyConfig>("Mode"+i);
                 Require(config && config.Total==5*(i+1) && config.robots==6*(i+1),"Mode"+i);
+                Require(config.health==expectedHealth[i] && config.bossHealth==expectedBoss[i]
+                    && Mathf.Approximately(config.buffSeconds,expectedBuff[i]),"HP or buff / Mode"+i);
             }
             for(int i=0;i<Paths.Length;i++)
             {
@@ -47,6 +52,13 @@ namespace Starlight.Editor
                     }
                     var journey=nodes.Select(t=>t.GetComponent<Journey>()).Single(x=>x);
                     Require(journey.level==i && journey.projectile.GetComponent<Comet>() && journey.projectile.GetComponent<Rigidbody>(),"Comet / "+i);
+                    var ball=journey.projectile;
+                    var body=ball.GetComponent<Rigidbody>();
+                    var shell=ball.GetComponent<Collider>();
+                    Require(shell && shell.enabled && !shell.isTrigger && !body.isKinematic &&
+                        !body.useGravity && body.detectCollisions && journey.shotSpeed>0,"Projectile physics / "+scene.name);
+                    foreach(var part in ball.GetComponentsInChildren<Transform>(true))
+                        Require(GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(part.gameObject)==0,"Projectile / "+part.name);
                     Require(journey.starMaterial && journey.heartMaterial,"particle materials");
                     Require(nodes.Count(t=>t.GetComponent<Camera>() && t.CompareTag("MainCamera"))==1,"MainCamera");
                     Require(nodes.Count(t=>t.GetComponent<CharacterController>())==1,"Player");

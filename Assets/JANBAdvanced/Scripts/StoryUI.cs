@@ -232,14 +232,14 @@ namespace Starlight
             if(boss)
             {
                 Plate(mid-169,200,338,66,ink);
-                Label(mid-169,205,338,"泰迪熊國王   /   "+(Shield?"護盾啟動":phase==1?"星彈":phase==2?"增援":"核心暴走")+"   "+points["king"].hp,18,gold,true);
+                Label(mid-169,205,338,"MEGA TOY-X   /   "+(Shield?"護盾啟動":phase==1?"星彈":phase==2?"增援":"核心暴走")+"   "+points["king"].hp,18,gold,true);
                 RectFill(mid-149,245,298f*points["king"].hp/rules.bossHealth,7,Shield?aqua:gold);
             }
             if(level>=3)
             {
                 string BuffTime(string key,float end)=>!Has(key)?"未取得":end<=Time.time?"就緒":Mathf.CeilToInt(end-Time.time)+" s";
                 Plate(mid-225,651,450,48,ink);
-                Label(mid-225,661,450,"1 / LB   奶瓶  "+BuffTime("milk",milkUntil)+"      2 / RB   奶嘴  "+BuffTime("focus",focusUntil),17,aqua,true);
+                Label(mid-225,661,450,"1 / LB   奶瓶x2  "+BuffTime("milk",milkUntil)+"      2 / RB   奶嘴護盾  "+BuffTime("focus",focusUntil),17,aqua,true);
             }
             string msg=prompt!=""?prompt:Time.time<noticeEnd?notice:"WASD  移動    E / A  互動    Esc  暫停"+(Equipped?"    左鍵 / RT  發射":"");
             if(boss && Time.time>nextShot-.75f) msg="星彈來了！快躲到掩體後。";

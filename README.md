@@ -66,3 +66,12 @@ Environment
 3. 依上方流程檢查三個難度。另試只拿一把鑰匙、限時超時、死亡、暫停、關閉重開、通關後繼續。每關檢查一次搖桿和鍵盤。記錄實際時間與效能。
 4. Unity Hub 安裝 Windows Build Support，選 **Tools → Starlight → Build Windows x64**，指定空資料夾。此工具先驗收，再只建置六個進階場景。執行後須保留 exe 同層資料夾與 DLL。錄影可依序示範選難度、開櫃、移動靶、插入水晶、破盾和結局。
 5. 獨立靜態檢查可在專案根目錄執行 `python Tools/CheckAdventure.py`，需要 PyYAML、fontTools。它核對檔案引用、字形、難度、牆壁與門鎖的平面通路，不取代 Unity 的物理、Play Mode 或 Windows 測試。
+
+## 素材盤點與戰鬥驗收
+
+[素材表](Docs/AssetAudit.csv) 以 2631e05 為基準，列出 137 個資產。關卡欄沿場景 GUID 遞迴追蹤，包含間接依賴，不含程式動態載入。尺寸以 Blender 4.3 讀取來源包圍盒，Z 軸向上，實際大小仍受 Unity 匯入設定和場景縮放影響。Shader 欄限獨立材質。詳見 [授權狀態](ASSET_LICENSES.md) 及 [測試紀錄](CHANGELOG.md)。
+
+1. 用 Unity 6000.6.2f1 開啟 Final，執行 Tools → Starlight → Validate Adventure。Console 應出現六個場景的檢查結果及 scene validation passed。
+2. 從主選單依序選擇三種難度，確認初始 HP 為 150、100、75。第二關拿到彈弓後，左鍵對準靜止與移動標靶射擊，每靶只計一次，總數應為 5、10、15。
+3. 第三關觀察輪式機器人是否隔牆停火。正常命中扣 8 HP，奶嘴啟用時扣 4 HP。重型機器人正面擋普通彈，側面四發或奶瓶強化兩發可擊倒。
+4. 第四關把國王 HP 降到 70% 和 30%，確認三發星彈分開飛行，左右機關仍可解除護盾，勝利後可進入結局。切換場景留意 Console 的 Assertion 與 Missing Script。
