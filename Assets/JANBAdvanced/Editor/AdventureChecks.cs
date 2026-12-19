@@ -92,7 +92,7 @@ namespace Starlight.Editor
         public static void Validate()
         {
             Require(EditorBuildSettings.scenes.Where(s=>s.enabled).Select(s=>s.path).Take(6).SequenceEqual(Paths),"Build Profiles");
-            Require(Resources.Load<Font>("AdventureTC"),"AdventureTC");
+            Require(Resources.Load<TextAsset>("StarlightGlyphs"),"StarlightGlyphs");
             Require(Resources.Load<Texture2D>("Toybox/Storybook"),"Storybook");
             var expectedHealth=new[]{150,100,75};
             var expectedBoss=new[]{100,200,350};
@@ -144,7 +144,8 @@ namespace Starlight.Editor
                         var site=nodes.Single(t=>t.name==sites[i]+" district");
                         Require(site.gameObject.activeSelf && site.GetComponentsInChildren<MeshRenderer>(true).Length>0,
                                 scene.name+" missing vertical environment");
-                        Require(points.ContainsKey("inbound") && points.ContainsKey("outbound"),scene.name+" return route");
+                        if(i==3) Require(nodes.Any(t=>t.name=="Loading apron") && nodes.Any(t=>t.name=="Harbour foundation"),"Street connection");
+                        else Require(points.ContainsKey("inbound") && points.ContainsKey("outbound"),scene.name+" return route");
                         foreach(var passage in points.Values.Where(p=>p.kind=="passage"))
                         {
                             Require(passage.landing!=Vector3.zero && !string.IsNullOrWhiteSpace(passage.label),passage.key+" destination");

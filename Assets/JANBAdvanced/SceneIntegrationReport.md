@@ -1,3 +1,11 @@
+# 繁中顯示及第三關動線修正
+
+本節取代下方舊版第三關的地圖、畫面及傳送說明。舊圖留作比較。
+
+- 第三關從工業街道沿黃色斑馬線穿過廠門，直接步行進入組裝廠。補上連續地基、入口地坪和邊界護欄。貨運樓梯轉向沿街排列，樓梯下方補碰撞，平台仍可搭乘貨梯。舊第三關街道或地底存檔重設位置，保留任務進度。
+- 主選單和遊戲介面使用內建 466 個字元的繁中字圖。[字圖樣本](Documentation~/GlyphProof.png) 直接以字圖輸出，未擷取遊戲視窗。新增文案後可從專案根目錄執行 `python Assets/JANBAdvanced/Documentation~/BakeGlyphs.py`，需安裝 Pillow 和 Noto Sans CJK Bold，亦可用第一個參數指定 TTC 檔案。
+- [Unity 批次 Play Mode 紀錄](Documentation~/StreetPlayMode.txt)。角色走廊及樓梯測試由指定位置開始，連續呼叫 CharacterController.Move。任務測試以程式定位、觸發互動及命中，部分計時與 Boss 階段直接設定狀態。未涵蓋手動完整通關、所有角落或獨立執行檔。雲端圖形編輯器停在條款提示，仍需在本機確認實機字距、畫面及音效。
+
 # 多樓層版驗收記錄
 
 [十張 Unity 視角截圖](Documentation~/Verticals.jpg) · [Play Mode 測試摘要](Documentation~/VerticalPlayMode.txt) · [素材](AssetInventory.md)

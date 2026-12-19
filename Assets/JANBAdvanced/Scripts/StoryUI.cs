@@ -8,9 +8,9 @@ namespace Starlight
 {
     public sealed partial class Journey
     {
-        Font font;
+        GlyphSheet glyphs;
         Texture2D cover,round;
-        GUIStyle text;
+
         Transform[] walls;
         AudioSource speaker;
         AudioClip tone;
@@ -19,7 +19,7 @@ namespace Starlight
         readonly Color ink=new(.085f,.067f,.19f,.95f), gold=new(1,.79f,.33f), aqua=new(.43f,1,.89f);
         void SetupUI()
         {
-            font=Resources.Load<Font>("AdventureTC");
+            glyphs=new GlyphSheet();
             cover=Resources.Load<Texture2D>("Toybox/Storybook");
             walls=FindObjectsByType<BoxCollider>().Where(c=>c.name=="Wall").Select(c=>c.transform).ToArray();
             round=new Texture2D(48,48,TextureFormat.RGBA32,false);
@@ -30,7 +30,7 @@ namespace Starlight
             }
             round.Apply();
         }
-        void CleanupUI(){if(round) Destroy(round);}
+        void CleanupUI(){if(round) Destroy(round);glyphs?.Release();}
         void SetupSound()
         {
             speaker=gameObject.AddComponent<AudioSource>();
@@ -98,10 +98,7 @@ namespace Starlight
         }
         void Label(float x,float y,float w,string s,int size,Color color,bool middle=false)
         {
-            text.fontSize=size;
-            text.normal.textColor=color;
-            text.alignment=middle?TextAnchor.MiddleCenter:TextAnchor.MiddleLeft;
-            GUI.Label(new Rect(x,y,w,size*1.6f),s,text);
+            glyphs.Draw(x,y,w,s,size,color,middle);
         }
         string[] Options()
         {
@@ -182,12 +179,12 @@ namespace Starlight
         string District(Vector3 pos)
         {
             float x=pos.x,z=pos.z;
+            if(level==3 && x>30) return pos.y>2.5f?"貨運平台":"工業街道";
             if(x>190) return "地下密室";
             if(x>50)
             {
                 if(level==1) return pos.y>12?"隱藏露台":pos.y>3?"住宅二樓":"住宅一樓";
                 if(level==2) return pos.y>4?"二樓商店":"中央廣場";
-                if(level==3) return pos.y>4?"貨運平台":"工業街道";
                 return z< -58?"城牆觀景橋":"城堡外庭";
             }
             if(level==1)
@@ -209,15 +206,25 @@ namespace Starlight
         {
             float cx=width-116,cy=118,k=170/Mathf.Max(mapSize.x,mapSize.y);
             Plate(cx-98,cy-98,196,211,ink);
-            if(player.transform.position.x<50)
+            if(level==3) k=1.28f;
+            float origin=level==3?35:0;
+            if(level==3 || player.transform.position.x<50)
             foreach(var wall in walls)
             {
                 Vector3 p=wall.position,size=wall.lossyScale;
-                RectFill(cx+(p.x-size.x/2)*k,cy-(p.z+size.z/2)*k,Mathf.Max(2,k*size.x),Mathf.Max(2,k*size.z),new Color(.67f,.61f,.88f));
+                RectFill(cx+(p.x-origin-size.x/2)*k,cy-(p.z+size.z/2)*k,Mathf.Max(2,k*size.x),Mathf.Max(2,k*size.z),new Color(.67f,.61f,.88f));
             }
             var pos=player.transform.position;
             Vector3 dest=points[Goal()].transform.position;
-            if(pos.x>50)
+            if(level==3)
+            {
+                if((pos.x>30)!=(dest.x>30) && Mathf.Abs(pos.z)>3)
+                    dest=new Vector3(30,0,0);
+                dest.x-=origin;
+                pos.x-=origin;
+                RectFill(cx-3,cy-3,6,6,aqua,true);
+            }
+            else if(pos.x>50)
             {
                 var center=level==4 && pos.z< -58?new Vector3(120,0,-75):pos.x>190?new Vector3(220,0,42):new Vector3(level==4?120:100,0,level==1?7:level==2?10:0);
                 pos-=center;
@@ -274,8 +281,7 @@ namespace Starlight
         }
         void OnGUI()
         {
-            if(!font) return;
-            text??=new GUIStyle(GUI.skin.label){font=font,padding=new RectOffset()};
+            if(glyphs==null) return;
             float scale=Mathf.Min(Screen.height/720f,Screen.width/940f);
             width=Screen.width/scale;
             var old=GUI.matrix;

@@ -8,6 +8,7 @@ namespace Starlight
         string Goal()
         {
             string goal=Mission();
+            if(level==3) return goal;
             var here=player.transform.position;
             var there=points[goal].transform.position;
             if(level==1 && here.y>12) return "gardenBack";
@@ -70,6 +71,10 @@ namespace Starlight
         string Objective()
         {
             string id=Goal();
+            if(level==3 && player.transform.position.x>30 && points[id].transform.position.x<30)
+                return "沿黃線穿過入口，進入工廠";
+            if(level==3 && id=="focus" && !Has("focus") && player.transform.position.y<2)
+                return "上樓梯或搭貨梯，拿取奶嘴";
             if(id.StartsWith("target")) return new[]{"基礎大廳：命中固定靶","西側：命中移動靶","二樓：完成限時試煉","地下遊戲區：完成綜合挑戰"}[points[id].zone];
             if(id.StartsWith("robot")) return points[id].zone==0?"清除東北組裝室的機器人":"清除南側能源室的機器人";
             return id switch

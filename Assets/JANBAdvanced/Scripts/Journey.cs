@@ -15,6 +15,9 @@ namespace Starlight
         public int level, mode, hp, checkpoints, badges, stars;
         public float elapsed, hunger=100, mood=100;
         public Vector3 spawn;
+        public int factoryRevision;
+        public float facing;
+        public bool facingSaved;
         public List<string> flags=new();
     }
 
@@ -84,7 +87,14 @@ namespace Starlight
             rules=Resources.Load<DifficultyConfig>("Mode"+state.mode);
             if(state.hp<=0) state.hp=rules.health;
             player.enabled=false;
+            // Preserve quest flags from the old, detached industrial street.
+            if(level==3 && state.factoryRevision==0)
+            {
+                if(state.spawn.x>30 || state.spawn.y<-.5f) state.spawn=player.transform.position;
+                state.factoryRevision=1;
+            }
             player.transform.position=state.spawn;
+            if(state.facingSaved) player.transform.rotation=Quaternion.Euler(0,state.facing,0);
             player.enabled=true;
             held=view.transform.Find("Equipped");
             foreach(var p in FindObjectsByType<Landmark>())
@@ -152,6 +162,8 @@ namespace Starlight
             if(major || state.checkpoints%rules.checkpointStride==0)
             {
                 state.spawn=player.transform.position;
+                state.facing=player.transform.eulerAngles.y;
+                state.facingSaved=true;
                 if(level==4 && state.spawn.x<50 && state.spawn.z>21) state.spawn=new Vector3(0,.1f,23);
                 Store();
             }
@@ -300,12 +312,14 @@ namespace Starlight
         }
         void Travel(Landmark passage)
         {
+            prompt="";
+            fade=1;
             Warp(passage.landing);
             player.transform.rotation=Quaternion.Euler(0,passage.arrivalYaw,0);
             pitch=gravity=0;
             view.transform.localRotation=Quaternion.identity;
             Sound(1.22f);
-            Tell(passage.label);
+            Tell("抵達  /  "+District(passage.landing),2.5f);
             Checkpoint(true);
         }
 
@@ -328,8 +342,8 @@ namespace Starlight
             if(p.kind=="passage")
             {
                 prompt="E  /  "+p.label;
+                if(!Has(p.lockFlag)){prompt="尚未解鎖  /  "+Objective();return;}
                 if(!pressed) return;
-                if(!Has(p.lockFlag)){prompt=Objective();return;}
                 Travel(p);
                 return;
             }
