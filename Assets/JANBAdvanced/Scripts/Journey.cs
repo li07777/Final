@@ -229,7 +229,21 @@ namespace Starlight
                 return;
             }
             state.elapsed+=Time.deltaTime;
-            if(player.transform.position.y < -20)
+            var here=player.transform.position;
+            bool crypt=here.x>190;
+            bool bridge=here.z< -58;
+            float floor=crypt ? -8f : bridge ? 19f : 0f;
+            if(level==4 && here.y<floor-0.75f)
+            {
+                // Stay in the same district so falling cannot bypass a locked gate.
+                Vector3 safe=crypt ? new Vector3(220,-7.82f,29) :
+                    bridge ? new Vector3(120,19.12f,-81) :
+                    here.x>50 ? new Vector3(120,.16f,-22) :
+                    arena ? new Vector3(0,.1f,23) : new Vector3(0,.12f,-36);
+                Warp(safe);
+                gravity=0;
+            }
+            else if(here.y < -20)
             {
                 Warp(state.spawn);
                 gravity=0;
