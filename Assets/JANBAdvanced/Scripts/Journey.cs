@@ -198,9 +198,41 @@ namespace Starlight
             if(tone) Destroy(tone);
         }
         static string SceneName(int n) => n==1?"JANB_Adv_Level1_VisualEdit":n==0?"JANB_MainMenu":n==5?"JANB_Ending":"JANB_Adv_Level"+n;
+        static string ScenePath(int n) => "Assets/JANBAdvanced/Scenes/"+SceneName(n)+".unity";
+
+        static AsyncOperation OpenFactory()
+        {
+            string path=ScenePath(3);
+            try
+            {
+                if(Application.CanStreamedLevelBeLoaded(path))
+                    return SceneManager.LoadSceneAsync(path);
+#if UNITY_EDITOR
+                // A local Build Profile may override the shared scene list.
+                if(UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.SceneAsset>(path))
+                    return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(
+                        path,new LoadSceneParameters(LoadSceneMode.Single));
+#endif
+            }
+            catch(Exception error)
+            {
+                Debug.LogWarning(error.Message);
+            }
+            return null;
+        }
+
         static void Load(int n)
         {
             Time.timeScale=1;
+#if UNITY_EDITOR
+            if(!Application.CanStreamedLevelBeLoaded(ScenePath(n)) &&
+                UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.SceneAsset>(ScenePath(n)))
+            {
+                UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(
+                    ScenePath(n),new LoadSceneParameters(LoadSceneMode.Single));
+                return;
+            }
+#endif
             SceneManager.LoadScene(SceneName(n));
         }
         void Begin(bool resume)
@@ -514,12 +546,25 @@ namespace Starlight
             {
                 // Let the last hit register visually before the power fails.
                 yield return new WaitForSecondsRealtime(.7f);
+                var factory=OpenFactory();
+                if(factory==null)
+                {
+                    // Restore the last shot before switching off the lights.
+                    state.flags.Remove("zone3");
+                    state.flags.Remove(exit.key);
+                    state.stars-=rating;
+                    carry=null;
+                    transition=false;
+                    Refresh();
+                    Debug.LogWarning("Cannot load "+ScenePath(3)+". Check the active Build Profile.");
+                    Tell("第三關無法載入，請檢查 Build Profiles 後再射擊最後一靶。",10);
+                    yield break;
+                }
+                factory.allowSceneActivation=false;
                 story="購物中心停電了！沿地下通道前往工業街，找出工廠斷電的原因。";
                 foreach(var l in FindObjectsByType<Light>()) l.enabled=false;
                 RenderSettings.ambientLight=Color.black;
                 Sound(.33f);
-                var factory=SceneManager.LoadSceneAsync(SceneName(3));
-                factory.allowSceneActivation=false;
                 for(float t=0;t<2.8f;t+=Time.unscaledDeltaTime)
                 {
                     fade=Mathf.SmoothStep(0,1,t/1.4f);

@@ -14,6 +14,19 @@ namespace Starlight.Editor
         static readonly string[] Names={"JANB_MainMenu","JANB_Adv_Level1_VisualEdit","JANB_Adv_Level2","JANB_Adv_Level3","JANB_Adv_Level4","JANB_Ending"};
         static string[] Paths => Names.Select(n=>Folder+n+".unity").ToArray();
 
+        [MenuItem("Tools/Starlight/Repair Adventure Scene List")]
+        public static void RepairSceneList()
+        {
+            var paths=Paths;
+            foreach(var path in paths)
+                if(!AssetDatabase.LoadAssetAtPath<SceneAsset>(path))
+                    throw new InvalidOperationException("Missing scene: "+path);
+            var others=EditorBuildSettings.scenes.Where(scene=>!paths.Contains(scene.path));
+            EditorBuildSettings.scenes=paths.Select(path=>new EditorBuildSettingsScene(path,true))
+                .Concat(others).ToArray();
+            Debug.Log("Starlight: enabled six adventure scenes in the active scene list.");
+        }
+
         [MenuItem("Tools/Starlight/Open Main Menu")]
         public static void Open()
         {
