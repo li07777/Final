@@ -1,3 +1,13 @@
+# 第一關連通住宅
+
+主選單與 Build Settings 第一關使用 `Assets/JANBAdvanced/Scenes/JANB_Adv_Level1_VisualEdit.unity`。Assets 根目錄原有的同名副本也同步，但不加入 Build。舊 JANB_Adv_Level1.unity 保留。以下舊版本紀錄中涉及第一關傳送的說明已不適用。
+
+住宅使用現有 LowPolyHouseInterior。停用 Warm Home 的房間組、舊地基及房間傳送點，保留素材與引用。客廳向內走，經轉角樓梯旁的門到廚房流理台取奶瓶。從原門轉回樓梯，經平台上樓，進臥室找寶寶。只需對奶瓶和寶寶按 E。舊版第一關存檔首次載入時回到客廳，保留任務旗標。
+
+[Unity Play Mode 紀錄](Documentation~/HouseWalk.txt)
+
+第一關測試由出生點連續呼叫 CharacterController.Move，經廚房、轉角平台、二樓、下樓、再次上樓及嬰兒房。測試自動轉動相機瞄準兩個物件，呼叫正式互動方法，確認餵奶及切換第二關。其餘關卡以自動化流程抽測，含定位及直接觸發命中。未人工逐角落遊玩或製作獨立執行檔。
+
 # 工廠街道及城堡防墜更新
 
 第三關新開局由工業街北端向南，沿黃色箭頭走到路口，再沿斑馬線進入工廠。原有存檔保留位置。街市遮棚改成薄荷綠，貨梯旁踏階改為深灰。

@@ -1,0 +1,117 @@
+ROOM (94.00, 7.00, 12.00) nearest 0.09761563
+ROOM (97.00, 7.00, 5.00) nearest 0.1373554
+ROOM (97.00, 7.00, 8.50) nearest 0.08959236
+ROOM (96.00, 7.00, 0.00) nearest 0.3673972
+ROOM (96.00, 0.00, 15.00) nearest 0.2488998
+ROOM (95.00, 0.00, 4.00) nearest 0.4508732
+WALK 1 1 952
+UNREACHED 1
+WALK 2 1 13534
+WALK 2 2 6261
+WALK 2 3 0
+UNREACHED 2
+WALK 3 1 46018
+WALK 3 2 0
+UNREACHED 3
+WALK 4 1 1817
+WALK 4 2 6481
+WALK 4 3 22480
+WALK 4 4 8329
+WALK 4 5 0
+UNREACHED 4
+Starlight: scene validation passed
+ATLAS Scene JANB_MainMenu
+ATLAS PASS sprint
+ATLAS PASS jump height, no double jump, landing
+HOME 94.6,8 at (95.02, 0.29, 8.00) error 0.0004109009
+ATLAS PASS walk 94.6,8
+HOME 96.8,11.5 at (96.54, 0.29, 10.41) error 0.04413248
+ATLAS PASS walk 96.8,11.5
+HOME 99.7,11.5 at (98.59, 0.29, 10.45) error 0.001816103
+ATLAS PASS walk 99.7,11.5
+HOME 99.7,13.67 at (98.59, 0.29, 11.93) error 0.03703405
+ATLAS PASS walk 99.7,13.67
+HOME 96,14 at (96.04, 0.29, 12.20) error 0.03878793
+ATLAS PASS walk 96,14
+HOME 95.7,16.45 at (95.79, 0.29, 13.89) error 0.0268726
+ATLAS PASS walk 95.7,16.45
+PICK bottle bottle 0.5485777
+ATLAS PASS E bottle
+HOME 96,13.65 at (96.00, 0.29, 11.96) error 0.006363009
+ATLAS PASS walk 96,13.65
+HOME 99.7,13.65 at (98.56, 0.29, 11.96) error 0.02568062
+ATLAS PASS walk 99.7,13.65
+HOME 99.7,11.54 at (98.59, 0.29, 10.48) error 0
+ATLAS PASS walk 99.7,11.54
+HOME 96,11.54 at (96.02, 0.29, 10.48) error 0.0249939
+ATLAS PASS walk 96,11.54
+HOME 91.94,11.54 at (93.18, 1.73, 10.48) error 0.01699066
+ATLAS PASS walk 91.94,11.54
+HOME 91.94,3.57 at (93.16, 4.95, 4.90) error 0
+ATLAS PASS walk 91.94,3.57
+HOME 91.94,11.54 at (93.16, 1.73, 10.48) error 0
+ATLAS PASS walk 91.94,11.54
+HOME 96,11.54 at (96.00, 0.29, 10.48) error 0
+ATLAS PASS walk 96,11.54
+HOME 91.94,11.54 at (93.16, 1.73, 10.48) error 0
+ATLAS PASS walk 91.94,11.54
+HOME 91.94,3.57 at (93.16, 4.95, 4.90) error 0
+ATLAS PASS walk 91.94,3.57
+HOME 94.2,3.6 at (94.70, 4.95, 4.92) error 0.04313277
+ATLAS PASS walk 94.2,3.6
+HOME 94.2,1 at (94.74, 4.97, 3.11) error 0.01086616
+ATLAS PASS walk 94.2,1
+HOME 96.6,0.86 at (96.39, 4.95, 3.00) error 0.03297405
+ATLAS PASS walk 96.6,0.86
+PICK baby baby 1.250212
+ATLAS PASS E baby
+ATLAS Scene JANB_Adv_Level1_VisualEdit
+ATLAS PASS E sling
+ATLAS PASS launch
+ATLAS PASS physical collision before repeated hit
+ATLAS PASS one target credit
+ATLAS PASS travel lift
+ATLAS PASS E mallKey
+ATLAS PASS travel inbound
+ATLAS PASS all zones
+ATLAS Scene JANB_Adv_Level2
+ATLAS PASS Factory approach
+ATLAS PASS Street to factory corridor
+ATLAS PASS Factory back to street
+ATLAS PASS Freight stairs
+ATLAS PASS Downstairs
+ATLAS PASS robot count
+ATLAS PASS heavy hit
+ATLAS PASS E milk
+ATLAS PASS travel hoist
+ATLAS PASS E focus
+ATLAS PASS travel descend
+ATLAS PASS pacifier
+ATLAS PASS E gemA
+ATLAS PASS E gemB
+ATLAS PASS E gemC
+ATLAS PASS control room
+ATLAS PASS E fix
+ATLAS PASS E portal
+ATLAS Scene JANB_Adv_Level3
+ATLAS PASS Courtyard holes 0
+ATLAS PASS Crypt holes 0
+ATLAS PASS High bridge holes 0
+ATLAS PASS Castle holes 0
+ATLAS PASS Gallery holes 0
+ATLAS PASS E sling
+ATLAS PASS travel sky
+ATLAS PASS Gallery crossing
+ATLAS PASS travel inbound
+ATLAS PASS E starKey
+ATLAS PASS E moonKey
+ATLAS PASS royal gate
+ATLAS PASS travel crypt
+ATLAS PASS E seal
+ATLAS PASS travel cryptBack
+ATLAS PASS throne unlock
+ATLAS PASS boss phase 2
+ATLAS PASS boss phase 3 and ring
+ATLAS PASS boss defeat
+ATLAS Scene JANB_Adv_Level4
+ATLAS Scene JANB_Ending

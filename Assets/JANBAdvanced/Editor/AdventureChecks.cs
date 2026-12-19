@@ -11,7 +11,7 @@ namespace Starlight.Editor
     public static class AdventureChecks
     {
         const string Folder="Assets/JANBAdvanced/Scenes/";
-        static readonly string[] Names={"JANB_MainMenu","JANB_Adv_Level1","JANB_Adv_Level2","JANB_Adv_Level3","JANB_Adv_Level4","JANB_Ending"};
+        static readonly string[] Names={"JANB_MainMenu","JANB_Adv_Level1_VisualEdit","JANB_Adv_Level2","JANB_Adv_Level3","JANB_Adv_Level4","JANB_Ending"};
         static string[] Paths => Names.Select(n=>Folder+n+".unity").ToArray();
 
         [MenuItem("Tools/Starlight/Open Main Menu")]
@@ -145,6 +145,8 @@ namespace Starlight.Editor
                         Require(site.gameObject.activeSelf && site.GetComponentsInChildren<MeshRenderer>(true).Length>0,
                                 scene.name+" missing vertical environment");
                         if(i==3) Require(nodes.Any(t=>t.name=="Loading apron") && nodes.Any(t=>t.name=="Harbour foundation"),"Street connection");
+                        else if(i==1) Require(!points.Values.Any(p=>p.kind=="passage" && p.gameObject.activeSelf) &&
+                            nodes.Count(t=>t.name=="Stair walk surface")==2 && points["bottle"].transform.position.y<3 && points["baby"].transform.position.y>4,"Single house");
                         else Require(points.ContainsKey("inbound") && points.ContainsKey("outbound"),scene.name+" return route");
                         foreach(var passage in points.Values.Where(p=>p.kind=="passage"))
                         {
@@ -155,7 +157,7 @@ namespace Starlight.Editor
                         if(i==4) Require(nodes.Any(t=>t.name=="O_Complete_Stone_Tiled_Castle district") &&
                             points["throne"].requires=="seal" && points["crypt"].lockFlag=="keys","Crypt access");
                         var region=nodes.Single(t=>t.name==layouts[i]);
-                        Require(region.gameObject.activeSelf && region.GetComponentsInChildren<MeshRenderer>(true).Length>20,
+                        Require(region.gameObject.activeSelf==(i!=1) && region.GetComponentsInChildren<MeshRenderer>(true).Length>20,
                                 scene.name+" demo geometry");
                         if(i>=3) Require(nodes.Any(t=>t.name=="Vault passage" && t.gameObject.activeSelf),scene.name+" passage");
                     }

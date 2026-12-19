@@ -16,6 +16,7 @@ namespace Starlight
         public float elapsed, hunger=100, mood=100;
         public Vector3 spawn;
         public int factoryRevision;
+        public bool connectedHouse;
         public float facing;
         public bool facingSaved;
         public List<string> flags=new();
@@ -57,6 +58,7 @@ namespace Starlight
             state.flags.Add(id);
             return true;
         }
+        bool House => level==1 && gameObject.scene.name=="JANB_Adv_Level1_VisualEdit";
         bool Equipped => level==3 || Has("sling");
         int Gems => (Has("gemA")?1:0)+(Has("gemB")?1:0)+(Has("gemC")?1:0);
         void Start()
@@ -92,6 +94,12 @@ namespace Starlight
             {
                 if(state.spawn.x>30 || state.spawn.y<-.5f) state.spawn=player.transform.position;
                 state.factoryRevision=1;
+            }
+            if(House && !state.connectedHouse)
+            {
+                state.spawn=player.transform.position;
+                state.facingSaved=false;
+                state.connectedHouse=true;
             }
             player.transform.position=state.spawn;
             if(state.facingSaved) player.transform.rotation=Quaternion.Euler(0,state.facing,0);
@@ -179,7 +187,7 @@ namespace Starlight
         static void Load(int n)
         {
             Time.timeScale=1;
-            SceneManager.LoadScene(n==0?"JANB_MainMenu":n==5?"JANB_Ending":"JANB_Adv_Level"+n);
+            SceneManager.LoadScene(n==1?"JANB_Adv_Level1_VisualEdit":n==0?"JANB_MainMenu":n==5?"JANB_Ending":"JANB_Adv_Level"+n);
         }
         void Begin(bool resume)
         {
@@ -313,7 +321,7 @@ namespace Starlight
                     if(initial && open) p.Open(true);
                     continue;
                 }
-                bool show=Has(p.requires) && (!Has(p.key) || p.key=="baby" || p.kind=="boss");
+                bool show=(House && p.key=="baby" || Has(p.requires)) && (!Has(p.key) || p.key=="baby" || p.kind=="boss");
                 if(p.kind=="target") show&=p.slot<rules.Count(p.zone);
                 if(p.kind=="robot") show&=p.zone==2?reinforced && !Has("king"):p.slot<rules.robots/2;
                 if(p.kind=="boss" && Has("king"))
@@ -384,7 +392,7 @@ namespace Starlight
             {
                 Mark(p.key);
                 if(p.key.StartsWith("badge")){state.badges++;Tell("收藏徽章  "+state.badges+" / 6");}
-                if(p.key=="bottle") Tell("拿到奶瓶了！回到寶寶旁按 E 餵奶。");
+                if(p.key=="bottle") Tell(House?"拿到奶瓶了！走樓梯到二樓嬰兒房。":"拿到奶瓶了！回到寶寶旁按 E 餵奶。");
                 if(p.key=="agent") Tell("特工證件 007：偽裝身份，普通寶寶。");
                 if(p.key=="rattle") state.mood=100;
                 if(p.key=="heal") state.hp=rules.health;

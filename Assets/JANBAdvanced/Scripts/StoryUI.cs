@@ -183,6 +183,7 @@ namespace Starlight
             if(x>190) return "地下密室";
             if(x>50)
             {
+                if(House) return pos.y>4.6f?(pos.z<4.4f?"嬰兒房":"住宅二樓"):pos.z>11.3f?"廚房":"住宅一樓";
                 if(level==1) return pos.y>12?"隱藏露台":pos.y>3?"住宅二樓":"住宅一樓";
                 if(level==2) return pos.y>4?"二樓商店":"中央廣場";
                 return z< -58?"城牆觀景橋":"城堡外庭";
@@ -226,10 +227,10 @@ namespace Starlight
             }
             else if(pos.x>50)
             {
-                var center=level==4 && pos.z< -58?new Vector3(120,0,-75):pos.x>190?new Vector3(220,0,42):new Vector3(level==4?120:100,0,level==1?7:level==2?10:0);
+                var center=House?new Vector3(96,0,8):level==4 && pos.z< -58?new Vector3(120,0,-75):pos.x>190?new Vector3(220,0,42):new Vector3(level==4?120:100,0,level==1?7:level==2?10:0);
                 pos-=center;
                 dest-=center;
-                k=level==1?5:level==2?2:1.35f;
+                k=House?9:level==1?5:level==2?2:1.35f;
             }
             if(rules.guidance==2 || (rules.guidance==1 && (dest-pos).magnitude<24))
                 RectFill(cx+dest.x*k-6,cy-dest.z*k-6,12,12,gold,true);

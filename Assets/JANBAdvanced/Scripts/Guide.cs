@@ -8,7 +8,7 @@ namespace Starlight
         string Goal()
         {
             string goal=Mission();
-            if(level==3) return goal;
+            if(House || level==3) return goal;
             var here=player.transform.position;
             var there=points[goal].transform.position;
             if(level==1 && here.y>12) return "gardenBack";
@@ -71,6 +71,8 @@ namespace Starlight
         string Objective()
         {
             string id=Goal();
+            if(House) return id=="bottle"?"到一樓廚房的流理台拿奶瓶":
+                player.transform.position.y<4.7f?"沿轉角樓梯上二樓":"到嬰兒房，按 E 餵奶";
             if(level==3 && player.transform.position.x>30 && points[id].transform.position.x<30)
                 return "沿黃線穿過入口，進入工廠";
             if(level==3 && id=="focus" && !Has("focus") && player.transform.position.y<2)
