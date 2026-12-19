@@ -24,7 +24,7 @@ namespace Starlight
         void LateUpdate()
         {
             if (!palm) return;
-            bool show = !intro && !failed && (!transition || Time.time - feedAt < 1.25f);
+            bool show = !tutorial && !timeUp && !intro && !failed && (!transition || Time.time - feedAt < 1.25f);
             if (palm.gameObject.activeSelf != show) palm.gameObject.SetActive(show);
             if (!show || paused) return;
 

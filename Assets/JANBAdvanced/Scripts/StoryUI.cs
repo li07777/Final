@@ -104,7 +104,7 @@ namespace Starlight
         {
             if(credits || level==5) return new[]{"返回主選單"};
             string volume="音量    "+Mathf.RoundToInt(AudioListener.volume*100)+" %";
-            if(paused) return new[]{"繼續遊戲",volume,"重新挑戰檢查點","返回主選單"};
+            if(paused) return new[]{"繼續遊戲",volume,House?"重新挑戰第一關":"重新挑戰檢查點","返回主選單"};
             if(failed) return new[]{"從檢查點重試    R","返回主選單"};
             return new[]{"開始新冒險",PlayerPrefs.HasKey(SaveKey)?"繼續進度":"尚無存檔","難度    "+Modes[selected],volume,"製作名單","離開遊戲"};
         }
@@ -244,13 +244,22 @@ namespace Starlight
         }
         void Hud()
         {
-            Plate(18,18,422,169,ink);
-            Label(40,30,376,$"0{level}   /   {Titles[level]}      HP   {state.hp} / {rules.health}",20,aqua);
-            RectFill(41,70,370,6,new Color(.28f,.22f,.38f));
-            RectFill(41,70,370f*state.hp/rules.health,6,aqua);
-            Label(40,83,380,Objective(),21,Color.white);
-            Label(40,119,380,Status(),17,gold);
-            Label(40,149,380,$"徽章  {state.badges} / 6      {state.elapsed/60:00} 分鐘",14,Color.white);
+            if(House)
+            {
+                Plate(18,18,284,99,ink);
+                Label(38,31,244,$"01   /   {Titles[1]}    HP {state.hp}/{rules.health}",20,aqua);
+                Label(38,71,244,Status(),19,gold);
+            }
+            else
+            {
+                Plate(18,18,422,169,ink);
+                Label(40,30,376,$"0{level}   /   {Titles[level]}      HP   {state.hp} / {rules.health}",20,aqua);
+                RectFill(41,70,370,6,new Color(.28f,.22f,.38f));
+                RectFill(41,70,370f*state.hp/rules.health,6,aqua);
+                Label(40,83,380,Objective(),21,Color.white);
+                Label(40,119,380,Status(),17,gold);
+                Label(40,149,380,$"徽章  {state.badges} / 6      {state.elapsed/60:00} 分鐘",14,Color.white);
+            }
             MiniMap();
             float mid=width*.5f;
             bool boss=level==4 && arena && !Has("king");
@@ -270,8 +279,11 @@ namespace Starlight
             if(boss && Time.time>nextShot-.75f) msg="星彈來了！快躲到掩體後。";
             if(boss && blastRing && blastRing.enabled)
                 msg="核心暴走！快離開發光圓環！  "+(blastAt-Time.time).ToString("0.0")+" s";
-            Plate(mid-315,577,630,52,ink);
-            Label(mid-315,587,630,msg,19,Color.white,true);
+            if(!House)
+            {
+                Plate(mid-315,577,630,52,ink);
+                Label(mid-315,587,630,msg,19,Color.white,true);
+            }
             float offset=focusUntil>Time.time?6:12;
             RectFill(mid-2,358,4,4,Color.white,true);
             for(int i=-1;i<=1;i+=2)
@@ -295,7 +307,7 @@ namespace Starlight
                 Label(0,551,width,"0"+level+"   /   "+Titles[level],23,gold,true);
                 Label(0,602,width,Openings[level],18,Color.white,true);
             }
-            else if(!transition) Hud();
+            else if(!transition && !tutorial && !timeUp) Hud();
             if(fade>0) RectFill(0,0,width,720,new Color(.04f,.03f,.12f,fade));
             if(transition && level==2)
             {

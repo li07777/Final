@@ -13,6 +13,7 @@ namespace Starlight
     public class QuestState
     {
         public int level, mode, hp, checkpoints, badges, stars;
+        public float houseSeconds;
         public float elapsed, hunger=100, mood=100;
         public Vector3 spawn;
         public int factoryRevision;
@@ -50,7 +51,7 @@ namespace Starlight
         static readonly string[] Titles={"只是個普通寶寶","溫馨的家","星光購物中心","失控玩具工廠","夢幻玩具城堡","回到現實"};
         static readonly string[] Openings={"","寶寶餓了！先找奶瓶，再回嬰兒房餵奶。","拿起彈弓，通過三區訓練，再用鑰匙開啟地下遊戲區。","警報！尋回三顆水晶，讓工廠重新運轉。","國王關閉了大門。雙塔的星月鑰匙能解開封印。","燈光重新亮起。保母低頭一看，寶寶已抱著泰迪熊睡著了。"};
         bool intro;
-        bool Active => !intro && level>=1 && level<=4 && !paused && !failed && !transition;
+        bool Active => !tutorial && !timeUp && !intro && level>=1 && level<=4 && !paused && !failed && !transition;
         bool Has(string id) => string.IsNullOrEmpty(id) || state.flags.Contains(id);
         bool Mark(string id)
         {
@@ -117,6 +118,7 @@ namespace Starlight
                 if(House)
                 {
                     SetupCareHand();
+                    BuildChallenge();
                     babyParts=baby.visual.GetComponentsInChildren<Renderer>();
                     cot=baby.transform.parent.Find("Cot");
                     var box=baby.GetComponent<BoxCollider>();
@@ -179,6 +181,7 @@ namespace Starlight
         }
         void Checkpoint(bool major=false)
         {
+            if(House) state.houseSeconds=remaining;
             state.checkpoints++;
             if(major || state.checkpoints%rules.checkpointStride==0)
             {
@@ -194,6 +197,8 @@ namespace Starlight
         {
             Time.timeScale=1;
             Lock(false);
+            if(meter) Destroy(meter.sprite);
+            if(card) Destroy(card);
             CleanupUI();
             if(tone) Destroy(tone);
         }
@@ -248,6 +253,14 @@ namespace Starlight
         }
         void Retry()
         {
+            if(House)
+            {
+                carry=new QuestState{level=1,mode=state.mode};
+                PlayerPrefs.SetString(SaveKey,JsonUtility.ToJson(carry));
+                PlayerPrefs.Save();
+                Load(1);
+                return;
+            }
             carry=Read();
             if(carry==null || carry.level!=level) carry=new QuestState{mode=state.mode};
             carry.hp=0;
@@ -257,6 +270,7 @@ namespace Starlight
         void Pause(bool on)
         {
             paused=on;
+            if(House) DrawClock();
             Time.timeScale=on?0:1;
             Lock(!on);
         }
@@ -266,6 +280,7 @@ namespace Starlight
             if(!transition) fade=Mathf.MoveTowards(fade,0,Time.unscaledDeltaTime*1.6f);
             if(level==0 || level==5) { MenuInput(); return; }
             if(transition || intro) return;
+            if(tutorial || timeUp){ChallengeInput();return;}
             if(failed)
             {
                 if(Controls.Restart() || Controls.Use()) Retry();
@@ -277,6 +292,7 @@ namespace Starlight
                 return;
             }
             if(paused){MenuInput();return;}
+            if(House){TickClock(Time.deltaTime);if(timeUp)return;}
             if(Cursor.lockState!=CursorLockMode.Locked)
             {
                 if(Controls.Click() || Controls.Use()) Lock(true);
@@ -408,22 +424,24 @@ namespace Starlight
             return found ? bounds.center : baby.visual.position;
         }
 
-        bool FacingBaby(Landmark baby)
+        bool InReach(Landmark item)
         {
-            if(!baby.gameObject.activeInHierarchy) return false;
+            if(!item.gameObject.activeInHierarchy) return false;
             var eye=view.transform;
-            var toBaby=BabyPosition(baby)-eye.position;
-            float distance=toBaby.magnitude;
-            if(distance>baby.range || Vector3.Dot(eye.forward,toBaby)<.84f*distance) return false;
+            bool infant=item.key=="baby";
+            var target=infant ? BabyPosition(item) : item.GetComponent<Collider>().bounds.center;
+            var direction=target-eye.position;
+            float distance=direction.magnitude;
+            if(distance>item.range || Vector3.Dot(eye.forward,direction)<.84f*distance) return false;
 
             // The cot is part of the interaction. Other furniture and walls still occlude it.
-            int count=Physics.RaycastNonAlloc(eye.position,toBaby,feedingHits,distance,
+            int count=Physics.RaycastNonAlloc(eye.position,direction,feedingHits,distance,
                 Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore);
             if(count==feedingHits.Length) return false;
             for(int i=0;i<count;i++)
             {
                 var t=feedingHits[i].collider.transform;
-                if(t.IsChildOf(baby.transform) || t.IsChildOf(player.transform) || (cot && t.IsChildOf(cot))) continue;
+                if(t.IsChildOf(item.transform) || t.IsChildOf(player.transform) || (infant && cot && t.IsChildOf(cot))) continue;
                 return false;
             }
             return true;
@@ -433,7 +451,8 @@ namespace Starlight
         {
             prompt="";
             Landmark p;
-            if(House && FacingBaby(points["baby"])) p=points["baby"];
+            if(House && !Has("bottle") && InReach(points["bottle"])) p=points["bottle"];
+            else if(House && InReach(points["baby"])) p=points["baby"];
             else
             {
                 if(!Physics.Raycast(view.transform.position,view.transform.forward,out var hit,5)) return;
@@ -459,13 +478,15 @@ namespace Starlight
                 return;
             }
             if(Has(p.key)) return;
-            prompt="E  /  A    "+p.label;
+            prompt=House && p.key=="bottle" ? "按 E 拿取奶瓶" :
+                House && p.key=="baby" ? (Has("bottle")?"按 E 餵奶":"先到一樓廚房拿奶瓶") :
+                "E  /  A    "+p.label;
             if(!pressed) return;
             if(p.key=="baby")
             {
                 if(!Has("bottle")) { Tell("先找到奶瓶，再來餵奶。"); return; }
                 if(!Mark("fed")) return;
-                if(House) feedAt=Time.time;
+                if(House){feedAt=Time.time;DrawClock();}
                 p.Animate("Drink");
                 StartCoroutine(Bounce(p.visual));
                 StartCoroutine(Giggle());

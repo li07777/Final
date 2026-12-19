@@ -613,6 +613,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   level: 1
+  challengeSeconds: 60
   mapSize: {x: 37, y: 24}
   projectile: {fileID: 2652132486913440397, guid: 83b9db1aa0671d595b86f3b2b2eb265e, type: 3}
   shotSpeed: 32
