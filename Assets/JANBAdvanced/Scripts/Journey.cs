@@ -110,7 +110,19 @@ namespace Starlight
                 p.Setup();
                 points.Add(p.key,p);
             }
-            if(level==1) AttachAnimation(points["baby"],"Nursery");
+            if(level==1)
+            {
+                var baby=points["baby"];
+                if(House)
+                {
+                    SetupCareHand();
+                    babyParts=baby.visual.GetComponentsInChildren<Renderer>();
+                    cot=baby.transform.parent.Find("Cot");
+                    var box=baby.GetComponent<BoxCollider>();
+                    box.center=baby.transform.InverseTransformPoint(BabyPosition(baby));
+                }
+                if(!House) AttachAnimation(baby,"Nursery");
+            }
             if(level==4)
             {
                 AttachAnimation(points["king"],"Royal");
@@ -345,12 +357,55 @@ namespace Starlight
             Checkpoint(true);
         }
 
+        Renderer[] babyParts;
+        Transform cot;
+        readonly RaycastHit[] feedingHits=new RaycastHit[32];
+
+        Vector3 BabyPosition(Landmark baby)
+        {
+            Bounds bounds=default;
+            bool found=false;
+            foreach(var part in babyParts)
+            {
+                if(!part || !part.enabled || !part.gameObject.activeInHierarchy || part is ParticleSystemRenderer) continue;
+                if(found) bounds.Encapsulate(part.bounds);
+                else { bounds=part.bounds; found=true; }
+            }
+            return found ? bounds.center : baby.visual.position;
+        }
+
+        bool FacingBaby(Landmark baby)
+        {
+            if(!baby.gameObject.activeInHierarchy) return false;
+            var eye=view.transform;
+            var toBaby=BabyPosition(baby)-eye.position;
+            float distance=toBaby.magnitude;
+            if(distance>baby.range || Vector3.Dot(eye.forward,toBaby)<.84f*distance) return false;
+
+            // The cot is part of the interaction. Other furniture and walls still occlude it.
+            int count=Physics.RaycastNonAlloc(eye.position,toBaby,feedingHits,distance,
+                Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore);
+            if(count==feedingHits.Length) return false;
+            for(int i=0;i<count;i++)
+            {
+                var t=feedingHits[i].collider.transform;
+                if(t.IsChildOf(baby.transform) || t.IsChildOf(player.transform) || (cot && t.IsChildOf(cot))) continue;
+                return false;
+            }
+            return true;
+        }
+
         void Interact(bool pressed)
         {
             prompt="";
-            if(!Physics.Raycast(view.transform.position,view.transform.forward,out var hit,5)) return;
-            var p=hit.collider.GetComponentInParent<Landmark>();
-            if(!p || hit.distance>p.range || p.Shootable || p.kind=="obstacle") return;
+            Landmark p;
+            if(House && FacingBaby(points["baby"])) p=points["baby"];
+            else
+            {
+                if(!Physics.Raycast(view.transform.position,view.transform.forward,out var hit,5)) return;
+                p=hit.collider.GetComponentInParent<Landmark>();
+                if(!p || hit.distance>p.range || p.Shootable || p.kind=="obstacle" || (House && p.key=="baby")) return;
+            }
             if(p.kind=="door")
             {
                 if(p.key=="nursery" && !p.unlocked)
@@ -376,10 +431,11 @@ namespace Starlight
             {
                 if(!Has("bottle")) { Tell("先找到奶瓶，再來餵奶。"); return; }
                 if(!Mark("fed")) return;
+                if(House) feedAt=Time.time;
                 p.Animate("Drink");
                 StartCoroutine(Bounce(p.visual));
                 StartCoroutine(Giggle());
-                Spark(p.transform.position,true);
+                Spark(House?BabyPosition(p):p.transform.position,true);
                 StartCoroutine(Finish(p));
                 return;
             }
@@ -392,6 +448,7 @@ namespace Starlight
             {
                 Mark(p.key);
                 if(p.key.StartsWith("badge")){state.badges++;Tell("收藏徽章  "+state.badges+" / 6");}
+                if(House && p.key=="bottle") pickupAt=Time.time;
                 if(p.key=="bottle") Tell(House?"拿到奶瓶了！走樓梯到二樓嬰兒房。":"拿到奶瓶了！回到寶寶旁按 E 餵奶。");
                 if(p.key=="agent") Tell("特工證件 007：偽裝身份，普通寶寶。");
                 if(p.key=="rattle") state.mood=100;

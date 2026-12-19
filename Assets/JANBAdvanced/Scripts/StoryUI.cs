@@ -183,7 +183,7 @@ namespace Starlight
             if(x>190) return "地下密室";
             if(x>50)
             {
-                if(House) return pos.y>3.22f?(pos.z<8.9f?"住宅二樓":pos.x>97?"嬰兒房":"臥室"):pos.z>13.8f?"廚房":"住宅一樓";
+                if(House) return pos.y>3.22f?(pos.z<8.9f?"住宅二樓":pos.x<97?"嬰兒房":"臥室"):pos.z>13.8f?"廚房":"住宅一樓";
                 if(level==1) return pos.y>12?"隱藏露台":pos.y>3?"住宅二樓":"住宅一樓";
                 if(level==2) return pos.y>4?"二樓商店":"中央廣場";
                 return z< -58?"城牆觀景橋":"城堡外庭";
@@ -216,7 +216,8 @@ namespace Starlight
                 RectFill(cx+(p.x-origin-size.x/2)*k,cy-(p.z+size.z/2)*k,Mathf.Max(2,k*size.x),Mathf.Max(2,k*size.z),new Color(.67f,.61f,.88f));
             }
             var pos=player.transform.position;
-            Vector3 dest=points[Goal()].transform.position;
+            var target=points[Goal()];
+            Vector3 dest=House && target.key=="baby" ? BabyPosition(target) : target.transform.position;
             if(level==3)
             {
                 if((pos.x>30)!=(dest.x>30) && Mathf.Abs(pos.z)>3)
@@ -296,7 +297,7 @@ namespace Starlight
             }
             else if(!transition) Hud();
             if(fade>0) RectFill(0,0,width,720,new Color(.04f,.03f,.12f,fade));
-            if(transition) Label(0,340,width,story,24,gold,true);
+            if(transition && (!House || Time.time-feedAt>1.1f)) Label(0,340,width,story,24,gold,true);
             GUI.matrix=old;
         }
     }
