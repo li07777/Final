@@ -17,7 +17,7 @@ namespace Starlight
             {
                 if(Time.time<discoUntil) sun.color=Color.HSVToRGB(Mathf.Repeat(Time.time*1.6f,1),.8f,1);
                 else sun.color=Color.white;
-                if(Has("zone1") && pos.x>9 && pos.z>-3 && pos.z<6 && trial<0 && !Has("zone2") && rules.trialSeconds>0)
+                if(Has("zone1") && pos.x>50 && pos.y>5 && pos.z<6 && trial<0 && !Has("zone2") && rules.trialSeconds>0)
                     trial=rules.trialSeconds;
                 if(trial>=0 && (trial-=Time.deltaTime)<=0)
                 {
@@ -25,13 +25,13 @@ namespace Starlight
                     trial=-1;
                     Refresh();
                     Tell("時間到！只重試限時區。");
-                    Warp(new Vector3(12,.1f,0));
+                    Warp(points["lift"].landing);
                 }
             }
             if(level==4 && !Has("king"))
             {
-                if(pos.z>-10 && Mark("yard")) {Tell("先探索雙塔，兩把鑰匙才能開門。");Checkpoint(true);}
-                if(!arena && pos.z>22 && Has("keys"))
+                if(pos.x<50 && pos.z>-10 && Mark("yard")) {Tell("先探索雙塔，兩把鑰匙才能開門。");Checkpoint(true);}
+                if(!arena && pos.x<50 && pos.z>22 && Has("keys") && Has("seal"))
                 {
                     arena=true;
                     nextShot=Time.time+2;

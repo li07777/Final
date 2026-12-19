@@ -182,6 +182,14 @@ namespace Starlight
         string District(Vector3 pos)
         {
             float x=pos.x,z=pos.z;
+            if(x>190) return "地下密室";
+            if(x>50)
+            {
+                if(level==1) return pos.y>12?"隱藏露台":pos.y>3?"住宅二樓":"住宅一樓";
+                if(level==2) return pos.y>4?"二樓商店":"中央廣場";
+                if(level==3) return pos.y>4?"貨運平台":"工業街道";
+                return z< -58?"城牆觀景橋":"城堡外庭";
+            }
             if(level==1)
             {
                 if(Mathf.Abs(z)<1.38f) return "家庭走廊";
@@ -201,6 +209,7 @@ namespace Starlight
         {
             float cx=width-116,cy=118,k=170/Mathf.Max(mapSize.x,mapSize.y);
             Plate(cx-98,cy-98,196,211,ink);
+            if(player.transform.position.x<50)
             foreach(var wall in walls)
             {
                 Vector3 p=wall.position,size=wall.lossyScale;
@@ -208,12 +217,19 @@ namespace Starlight
             }
             var pos=player.transform.position;
             Vector3 dest=points[Goal()].transform.position;
+            if(pos.x>50)
+            {
+                var center=level==4 && pos.z< -58?new Vector3(120,0,-75):pos.x>190?new Vector3(220,0,42):new Vector3(level==4?120:100,0,level==1?7:level==2?10:0);
+                pos-=center;
+                dest-=center;
+                k=level==1?5:level==2?2:1.35f;
+            }
             if(rules.guidance==2 || (rules.guidance==1 && (dest-pos).magnitude<24))
                 RectFill(cx+dest.x*k-6,cy-dest.z*k-6,12,12,gold,true);
             var dir=player.transform.forward;
             RectFill(cx+pos.x*k-5,cy-pos.z*k-5,10,10,aqua,true);
             RectFill(cx+pos.x*k+dir.x*9-2,cy-pos.z*k-dir.z*9-2,4,4,aqua,true);
-            Label(cx-92,cy+86,184,"N   /   "+District(pos)+"   /   "+Modes[state.mode],13,Color.white,true);
+            Label(cx-92,cy+86,184,"N   /   "+District(player.transform.position)+"   /   "+Modes[state.mode],13,Color.white,true);
             if(rules.guidance==2)
                 Label(cx-94,cy+116,188,"目標  "+Mathf.RoundToInt(Vector3.Distance(dest,pos))+" m",16,gold,true);
         }

@@ -8,6 +8,9 @@ namespace Starlight
     {
         public string key, kind, requires, label;
         public int zone, slot;
+        public Vector3 landing;
+        public float arrivalYaw;
+        public string lockFlag;
         public float travel;
         [Min(.5f)] public float range=3.4f;
         [Min(1)] public float doorSpeed=5;

@@ -7,12 +7,38 @@ namespace Starlight
     {
         string Goal()
         {
+            string goal=Mission();
+            var here=player.transform.position;
+            var there=points[goal].transform.position;
+            if(level==1 && here.y>12) return "gardenBack";
+            if(level==4 && here.z< -58 && Equipped) return "sky";
+            if(level==4 && here.z>= -58 && !Equipped) return "skyBack";
+            if(level==4 && here.x>190) return goal=="seal"?goal:"cryptBack";
+            if(level==4 && goal=="seal" && here.x<50) return "crypt";
+            if(here.x>50 && there.x<50)
+            {
+                if(level==2 && here.y<4) return "lift";
+                if(level==1 && here.y<3) return "stair";
+                return "inbound";
+            }
+            if(here.x<50 && there.x>50) return "outbound";
+            if(level==2 && here.x>50 && there.x>50)
+            {
+                if(here.y<4 && there.y>5) return "lift";
+                if(here.y>=5 && there.y<5) return "upperBack";
+            }
+            if(level==1 && !Has("bottle") && here.x>50 && here.y<3) return "stair";
+            return goal;
+        }
+        string Mission()
+        {
             if(level==1) return Has("bottle")?"baby":"bottle";
             if(!Equipped) return "sling";
             if(level==2)
             {
                 for(int z=0;z<4;z++)
                 {
+                    if(z==3 && !Has("mallKey")) return "mallKey";
                     for(int i=0;i<rules.Count(z);i++)
                     {
                         string id="target"+z+"_"+i;
@@ -37,19 +63,20 @@ namespace Starlight
             }
             if(!Has("starKey")) return Has("sun")?"starKey":"sun";
             if(!Has("moonKey")) return Has("luna")?"moonKey":"luna";
+            if(!Has("seal")) return "seal";
             if(Shield && !Has("king")) return Has("shieldL")?"shieldR":"shieldL";
             return "king";
         }
         string Objective()
         {
             string id=Goal();
-            if(id.StartsWith("target")) return new[]{"基礎大廳：命中固定靶","西側：命中移動靶","東側：完成限時試煉","北側：完成綜合挑戰"}[points[id].zone];
+            if(id.StartsWith("target")) return new[]{"基礎大廳：命中固定靶","西側：命中移動靶","二樓：完成限時試煉","地下遊戲區：完成綜合挑戰"}[points[id].zone];
             if(id.StartsWith("robot")) return points[id].zone==0?"清除東北組裝室的機器人":"清除南側能源室的機器人";
             return id switch
             {
                 "milk" when Has("milk")=>"按 1 / LB 啟用奶瓶力量",
                 "focus" when Has("focus")=>"按 2 / RB 啟用奶嘴專注",
-                "bottle"=>"在餐桌上找到奶瓶",
+                "bottle"=>"到二樓尋找奶瓶",
                 "baby"=>"回嬰兒房，按 E 餵奶",
                 "relay"=>"射擊中央走廊北牆的開關",
                 "powerL" or "powerR"=>"擊中能源室的兩個開關",

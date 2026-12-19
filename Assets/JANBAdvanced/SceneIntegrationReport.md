@@ -1,3 +1,33 @@
+# 多樓層版驗收記錄
+
+[十張 Unity 視角截圖](Documentation~/Verticals.jpg) · [Play Mode 測試摘要](Documentation~/VerticalPlayMode.txt) · [素材](AssetInventory.md)
+
+JANBAdvanced 的四個原場景及 GUID 保持不變。從 Scenes/JANB_MainMenu.unity 開始新遊戲，或直接開啟任一關卡。舊版存檔保留，新版使用 Starlight.Verticals.v3，防止載入舊地圖座標。大區域的切換使用 E 互動傳送及存檔。場景內的建築、家具、平台與碰撞在編輯模式就有實體，分區沒有做無縫串流。
+
+| Scene | 主路線與可探索區 |
+| --- | --- |
+| JANB_Adv_Level1 | 住宅一樓、二樓臥房奶瓶、隱藏屋頂露台、走廊與嬰兒房。只有取奶及餵奶是必要任務 |
+| JANB_Adv_Level2 | 商場中庭、店面、手扶梯、移動障礙、二樓計時區。取鑰匙再搭電梯至地下遊戲區完成射擊 |
+| JANB_Adv_Level3 | 工業街道、市集攤位、平台階梯、貨梯。拿取並使用兩種增益，再進工廠處理機器人、水晶及控制台 |
+| JANB_Adv_Level4 | 城門觀景橋、城堡外庭、高架橋、吊橋、雙塔鑰匙。進地下密室取封印，返回長廊通往王座。保留 MEGA TOY-X 的 HP、攻擊、階段與結局 |
+
+## 驗證
+
+使用 Unity 6000.6.2f1 URP 隔離測試。比對最終四個場景、C#、TTF 相同。Tools/Starlight/Validate Adventure 驗證通過，四關、主選單及結局無 Missing Script，未出現編譯錯誤。場景物件 ID、Atlas 資源 GUID 和 URP 參照亦已檢查。編輯器相機渲染十個視角，未發現粉紅錯誤材質。相機檢查無 HUD 且會同時看見尚未拾取和已裝備的彈弓。
+
+- 自動路線搜尋從各出生點沿地面採樣，含樓層高差、膠囊空間、視線及傳送落點。測試暫時移除關卡門、敵人及移動障礙，所有檢查的靜態任務點都能從可走位置觸及，落點未檢出阻塞。這項檢查未模擬鎖門順序。
+- Play Mode 40 項斷言通過，程序退出碼 0。從主選單載入第一關後由遊戲自行轉場直到 JANB_Ending。測試程式有移動相機、注入互動狀態、設定計時及 Boss 階段血量。第一靶使用實體彈丸，其他戰鬥測試直接呼叫命中方法。不能據此推論所有路線均已人工通關。
+- 尚未驗證所有樓梯與手扶梯實際步行、所有商店內部、各難度全程計時、完整鍵鼠或手把操作、音效、讀檔回復和目標機器 FPS。本次未做正式 Player Build。升降梯和換區門是定點轉移，手扶梯未做自動運送。部分建築為街景或遠景。
+- 雲端無音訊輸出裝置，FMOD/ALSA 有警告。軟體 OpenGL 不支援部分 GPU Resident Drawer 功能。第三方資源未做全域批次轉換。完整 Shader、效能及平台相容性仍需目標硬體驗收。
+
+## 修改範圍
+
+修改 Scripts 下 Journey、Guide、Landmark、StoryUI、Trials，Editor/AdventureChecks 及 Resources/AdventureTC.ttf。新增 Atlas 的編輯模式模型、分區碰撞及材質。沿用 Portal、Key、Block、Crystal、Tower、Chest、Fountain、Sofa、Table、Toybox 等 Prefab，無新增或改寫 .prefab 資產。原始版本與設定保留，可從 eeaaf8d 取得修改前 JANBAdvanced。工作區另存 UnityTools/before-height-5e13d89.tar。
+
+---
+
+以下保留先前版本的紀錄，舊測試和建置結果僅適用於先前版本。
+
 # Just a Normal Baby! 四關整合
 
 以 562e86c 為基準，在獨立工作副本使用 Unity 6000.6.2f1 編輯。沿用六個 Build Settings 場景及 GUID，從 JANB_MainMenu 啟動。關卡在 Assets/JANBAdvanced/Scenes 下。原本的 JANBComplete、下載包、Prefab 資產、Graphics 與 Quality 設定均保持原狀。PC 品質與 Graphics 共用 PC_RPAsset，Mobile 保留原配置。

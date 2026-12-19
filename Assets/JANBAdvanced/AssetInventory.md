@@ -1,3 +1,21 @@
+# 多樓層版資產清單
+
+來源為 main 的 eeaaf8d。沿用既有住宅、遊戲中心、工廠和城堡區域。新增的檔案放在 JANBAdvanced/Atlas，沒有改寫 Assets/MAP 或第三方材質。
+
+| 地區 | 新來源 | 場景中可搜尋的根物件 |
+|---|---|---|
+| 住宅 | MAP/low-poly-house-interior/source/LowPolyHouseInterior.fbx | LowPolyHouseInterior district |
+| 商場 | MAP/ice-scream-3-shopping-center-map，原 FBX 取自 ZIP，與後續上傳解壓檔的 SHA-256 相同。Plaza.fbx 合併展示網格，移除擋路門片，沿用 PNGEink.png | Plaza district |
+| 工業城市 | MAP/factory.glb 轉出 Industry.fbx 及 99 張基色貼圖。保留既有 Kenney 工廠和 Modular SciFi 佈置 | Industry district |
+| 城堡 | MAP/free_fantasy_castle__medieval_game_environment.glb 簡化後轉出 Citadel.fbx 和 Ramparts.jpg | Citadel district |
+| 地下密室 | MAP/complete-medieval-tiled-castle-interior/source/O_Complete_Stone_Tiled_Castle.fbx 及原包基色貼圖 | O_Complete_Stone_Tiled_Castle district |
+
+Atlas 包含 3 個 FBX、100 張貼圖、116 個 URP 材質、422 個分區碰撞網格及其 .meta。純色住宅使用新配色，廠房來源中透明度為零的 Merged_materials 已停用對應 Renderer。保留原 Prefab GUID，使用場景實例調整。
+
+---
+
+以下為先前版本盤點，日期以原始提交為準。
+
 # Final 素材盤點
 
 來源為 562e86c。依 Assets 實際目錄列出，未下載或重新匯入任何素材。DOLLHOUSE FREE、EMBERHOLD 是需求中的稱呼，未找到同名目錄，無法確認與下列室內及地城包為同一商品。

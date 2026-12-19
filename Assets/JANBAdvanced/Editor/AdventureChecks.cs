@@ -140,6 +140,19 @@ namespace Starlight.Editor
                     string[] layouts={"","Warm Home","Neon Arcade","Factory production","Candy court"};
                     if(i>=1 && i<=4)
                     {
+                        string[] sites={"","LowPolyHouseInterior","Plaza","Industry","Citadel"};
+                        var site=nodes.Single(t=>t.name==sites[i]+" district");
+                        Require(site.gameObject.activeSelf && site.GetComponentsInChildren<MeshRenderer>(true).Length>0,
+                                scene.name+" missing vertical environment");
+                        Require(points.ContainsKey("inbound") && points.ContainsKey("outbound"),scene.name+" return route");
+                        foreach(var passage in points.Values.Where(p=>p.kind=="passage"))
+                        {
+                            Require(passage.landing!=Vector3.zero && !string.IsNullOrWhiteSpace(passage.label),passage.key+" destination");
+                            Require(string.IsNullOrEmpty(passage.lockFlag) || passage.lockFlag=="keys" || points.ContainsKey(passage.lockFlag),passage.key+" unlock");
+                        }
+                        if(i==2) Require(points["inbound"].lockFlag=="mallKey" && points["mallKey"].requires=="zone2","Mall access");
+                        if(i==4) Require(nodes.Any(t=>t.name=="O_Complete_Stone_Tiled_Castle district") &&
+                            points["throne"].requires=="seal" && points["crypt"].lockFlag=="keys","Crypt access");
                         var region=nodes.Single(t=>t.name==layouts[i]);
                         Require(region.gameObject.activeSelf && region.GetComponentsInChildren<MeshRenderer>(true).Length>20,
                                 scene.name+" demo geometry");

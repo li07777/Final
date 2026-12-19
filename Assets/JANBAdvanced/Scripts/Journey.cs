@@ -24,7 +24,7 @@ namespace Starlight
         public Vector2 mapSize;
         public GameObject projectile;
         public float shotSpeed=32, bossInterval=2.9f;
-        const string SaveKey="Starlight.Demo.v2";
+        const string SaveKey="Starlight.Verticals.v3";
         static QuestState carry;
         QuestState state;
         DifficultyConfig rules;
@@ -43,8 +43,8 @@ namespace Starlight
         bool paused, failed, transition, credits;
         int selected=1;
         static readonly string[] Modes={"簡單","普通","困難"};
-        static readonly string[] Titles={"只是個普通寶寶","溫馨的家","霓虹遊戲中心","失控玩具工廠","夢幻玩具城堡","回到現實"};
-        static readonly string[] Openings={"","寶寶餓了！先找奶瓶，再回嬰兒房餵奶。","夢裡竟有一座遊戲城！拿起彈弓，通過四區認證。","警報！尋回三顆水晶，讓工廠重新運轉。","國王關閉了大門。雙塔的星月鑰匙能解開封印。","燈光重新亮起。保母低頭一看，寶寶已抱著泰迪熊睡著了。"};
+        static readonly string[] Titles={"只是個普通寶寶","溫馨的家","星光購物中心","失控玩具工廠","夢幻玩具城堡","回到現實"};
+        static readonly string[] Openings={"","寶寶餓了！先找奶瓶，再回嬰兒房餵奶。","拿起彈弓，通過三區訓練，再用鑰匙開啟地下遊戲區。","警報！尋回三顆水晶，讓工廠重新運轉。","國王關閉了大門。雙塔的星月鑰匙能解開封印。","燈光重新亮起。保母低頭一看，寶寶已抱著泰迪熊睡著了。"};
         bool intro;
         bool Active => !intro && level>=1 && level<=4 && !paused && !failed && !transition;
         bool Has(string id) => string.IsNullOrEmpty(id) || state.flags.Contains(id);
@@ -132,7 +132,7 @@ namespace Starlight
                 float a=Mathf.SmoothStep(0,1,t);
                 camera.localPosition=level==4?Vector3.Lerp(new Vector3(0,10,-2),eye,a)
                     :Vector3.Lerp(new Vector3(1.25f,1.64f,1.75f),new Vector3(0,1.58f,1.5f),a);
-                camera.LookAt(level==4?new Vector3(0,2,0):avatar.position+Vector3.up*.22f);
+                camera.LookAt(level==4?player.transform.position+Vector3.forward*60+Vector3.up*15:avatar.position+Vector3.up*.22f);
                 if(Controls.Use() || Controls.Click()) break;
                 yield return null;
             }
@@ -152,7 +152,7 @@ namespace Starlight
             if(major || state.checkpoints%rules.checkpointStride==0)
             {
                 state.spawn=player.transform.position;
-                if(level==4 && state.spawn.z>21) state.spawn=new Vector3(0,.1f,23);
+                if(level==4 && state.spawn.x<50 && state.spawn.z>21) state.spawn=new Vector3(0,.1f,23);
                 Store();
             }
         }
@@ -217,6 +217,11 @@ namespace Starlight
                 return;
             }
             state.elapsed+=Time.deltaTime;
+            if(player.transform.position.y < -20)
+            {
+                Warp(state.spawn);
+                gravity=0;
+            }
             Move();
             TickLevel();
             if(!Active) return;
@@ -293,12 +298,23 @@ namespace Starlight
                 p.gameObject.SetActive(show);
             }
         }
+        void Travel(Landmark passage)
+        {
+            Warp(passage.landing);
+            player.transform.rotation=Quaternion.Euler(0,passage.arrivalYaw,0);
+            pitch=gravity=0;
+            view.transform.localRotation=Quaternion.identity;
+            Sound(1.22f);
+            Tell(passage.label);
+            Checkpoint(true);
+        }
+
         void Interact(bool pressed)
         {
             prompt="";
             if(!Physics.Raycast(view.transform.position,view.transform.forward,out var hit,5)) return;
             var p=hit.collider.GetComponentInParent<Landmark>();
-            if(!p || hit.distance>p.range || p.Shootable) return;
+            if(!p || hit.distance>p.range || p.Shootable || p.kind=="obstacle") return;
             if(p.kind=="door")
             {
                 if(p.key=="nursery" && !p.unlocked)
@@ -307,6 +323,14 @@ namespace Starlight
                     if(pressed){Mark("nurseryOpen");Refresh();}
                 }
                 else prompt=p.unlocked?"":"尚未解鎖  /  "+Objective();
+                return;
+            }
+            if(p.kind=="passage")
+            {
+                prompt="E  /  "+p.label;
+                if(!pressed) return;
+                if(!Has(p.lockFlag)){prompt=Objective();return;}
+                Travel(p);
                 return;
             }
             if(Has(p.key)) return;
@@ -389,7 +413,7 @@ namespace Starlight
             carry=state;
             int rating=1+(state.hp>=rules.health*.5f?1:0)+(level==1 || (Has("badge1") && Has("badge2"))?1:0);
             state.stars+=rating;
-            story=new[]{"","餵奶完成！寶寶睡著了，夢裡的遊戲中心亮了起來。","挑戰完成！遊戲中心停電，玩具工廠能源故障。","水晶亮了。城堡傳來泰迪國王的求救聲。","封印解除，玩具世界恢復了色彩。"}[level];
+            story=new[]{"","餵奶完成！寶寶睡著了，夢裡的購物中心亮了起來。","挑戰完成！遊戲中心停電，玩具工廠能源故障。","水晶亮了。城堡傳來泰迪國王的求救聲。","封印解除，玩具世界恢復了色彩。"}[level];
             story+="    評分  "+rating+" / 3";
             if(level==2)
             {
