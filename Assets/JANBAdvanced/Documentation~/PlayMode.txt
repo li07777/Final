@@ -1,0 +1,40 @@
+GRID 1 797
+GRID 2 5795
+GRID 3 20446
+GRID 4 20075
+ATLAS Scene JANB_MainMenu
+ATLAS PASS sprint
+JUMP 1.149666
+ATLAS PASS jump height, no double jump, landing
+ATLAS PASS E bottle
+ATLAS PASS E baby
+ATLAS Scene JANB_Adv_Level1
+ATLAS PASS E sling
+TESTAIM target0_0
+ATLAS PASS launch
+ATLAS PASS physical collision before repeated hit
+ATLAS PASS one target credit
+ATLAS PASS all zones
+ATLAS Scene JANB_Adv_Level2
+ATLAS PASS robot count
+ATLAS PASS heavy hit
+ATLAS PASS E milk
+ATLAS PASS E focus
+ATLAS PASS pacifier
+ATLAS PASS E gemA
+ATLAS PASS E gemB
+ATLAS PASS E gemC
+ATLAS PASS control room
+ATLAS PASS E fix
+ATLAS PASS E portal
+ATLAS Scene JANB_Adv_Level3
+ATLAS PASS E sling
+ATLAS PASS E starKey
+ATLAS PASS E moonKey
+ATLAS PASS royal gate
+ATLAS PASS boss phase 2
+ATLAS PASS boss phase 3 and ring
+ATLAS PASS boss defeat
+ATLAS Scene JANB_Adv_Level4
+ATLAS Scene JANB_Ending
+FINALBUILD Succeeded errors=0 warnings=3

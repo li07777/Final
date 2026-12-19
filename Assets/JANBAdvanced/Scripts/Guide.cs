@@ -7,30 +7,24 @@ namespace Starlight
     {
         string Goal()
         {
-            if(level==1)
-            {
-                if(!Has("cupboard")) return "cupboard";
-                if(!Has("bottle")) return "bottle";
-                if(!Has("fed")) return "baby";
-                return walking ? "walk" : "box";
-            }
+            if(level==1) return Has("bottle")?"baby":"bottle";
             if(!Equipped) return "sling";
             if(level==2)
             {
                 for(int z=0;z<4;z++)
                 {
-                    if(z==2 && !Has("relay")) return "relay";
                     for(int i=0;i<rules.Count(z);i++)
                     {
                         string id="target"+z+"_"+i;
                         if(!Has(id)) return id;
                     }
                 }
-                return "certificate";
+                return "target3_0";
             }
             if(level==3)
             {
-                if(!Has("milk") && !Has("focus")) return "milk";
+                if(!Has("milkUsed")) return "milk";
+                if(!Has("focusUsed")) return "focus";
                 for(int g=0;g<2;g++)
                 {
                     foreach(var bot in points.Values)
@@ -44,7 +38,7 @@ namespace Starlight
             if(!Has("starKey")) return Has("sun")?"starKey":"sun";
             if(!Has("moonKey")) return Has("luna")?"moonKey":"luna";
             if(Shield && !Has("king")) return Has("shieldL")?"shieldR":"shieldL";
-            return Has("king")?"restore":"king";
+            return "king";
         }
         string Objective()
         {
@@ -53,12 +47,10 @@ namespace Starlight
             if(id.StartsWith("robot")) return points[id].zone==0?"清除東北組裝室的機器人":"清除南側能源室的機器人";
             return id switch
             {
-                "cupboard"=>"廚房開櫃，找到奶瓶",
-                "baby"=>Has("fed")?"回嬰兒房幫寶寶換尿布":"回嬰兒房餵奶",
-                "diaper"=>"到東北的浴室拿尿布",
-                "clear"=>"到客廳移開玩具障礙",
-                "walk"=>walking?"跟著寶寶走向玩具室":"靠近客廳愛心，陪寶寶學步",
-                "box"=>"到玩具室打開神祕箱子",
+                "milk" when Has("milk")=>"按 1 / LB 啟用奶瓶力量",
+                "focus" when Has("focus")=>"按 2 / RB 啟用奶嘴專注",
+                "bottle"=>"在餐桌上找到奶瓶",
+                "baby"=>"回嬰兒房，按 E 餵奶",
                 "relay"=>"射擊中央走廊北牆的開關",
                 "powerL" or "powerR"=>"擊中能源室的兩個開關",
                 "storeLeft" or "storeRight"=>"擊中西北倉庫的兩個開關",
@@ -71,7 +63,7 @@ namespace Starlight
         }
         string Status()
         {
-            if(level==1) return $"飽足 {state.hunger:0}    心情 {state.mood:0}    "+(Has("fed")?"喝飽了  ":Has("bottle")?"奶瓶  ":"")+(Has("diaper")?"尿布":"");
+            if(level==1) return Has("bottle")?"奶瓶已取得   1 / 2":"奶瓶未取得   0 / 2";
             if(level==2) return $"認證  {state.flags.Count(x=>x.StartsWith("target"))} / {rules.Total}    "+(trial>=0?$"倒數  {trial:0.0} s":Has("zone3")?"挑戰完成":"四區試煉");
             if(level==3) return $"水晶  {Gems} / 3     剩餘機器人  {points.Values.Count(x=>x.kind=="robot" && x.gameObject.activeSelf)}";
             return "星星鑰匙  "+(Has("starKey")?"已取得":"未取得")+"    月亮鑰匙  "+(Has("moonKey")?"已取得":"未取得");

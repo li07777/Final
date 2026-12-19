@@ -137,6 +137,15 @@ namespace Starlight.Editor
                         var visual=point.transform.Find("Visual");
                         Require(visual && visual.GetComponentInChildren<Renderer>(true) && point.GetComponent<BoxCollider>(),point.key+" / Visual");
                     }
+                    string[] layouts={"","Warm Home","Neon Arcade","Factory production","Candy court"};
+                    if(i>=1 && i<=4)
+                    {
+                        var region=nodes.Single(t=>t.name==layouts[i]);
+                        Require(region.gameObject.activeSelf && region.GetComponentsInChildren<MeshRenderer>(true).Length>20,
+                                scene.name+" demo geometry");
+                        if(i>=3) Require(nodes.Any(t=>t.name=="Vault passage" && t.gameObject.activeSelf),scene.name+" passage");
+                    }
+                    if(i==1) Require(points["bottle"].requires=="" && points["baby"].requires=="bottle","Feeding sequence");
                     if(i==2) Require(points.Values.Count(x=>x.kind=="target")==15 && points.ContainsKey("sling"),"Training");
                     if(i==3) Require(points.Values.Count(x=>x.kind=="robot")==18 && points.ContainsKey("portal"),"Factory");
                     if(i==4) Require(points.ContainsKey("king") && points.ContainsKey("sling") && points.ContainsKey("restore"),"Castle");

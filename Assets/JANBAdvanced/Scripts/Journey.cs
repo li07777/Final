@@ -24,7 +24,7 @@ namespace Starlight
         public Vector2 mapSize;
         public GameObject projectile;
         public float shotSpeed=32, bossInterval=2.9f;
-        const string SaveKey="Starlight.v1";
+        const string SaveKey="Starlight.Demo.v2";
         static QuestState carry;
         QuestState state;
         DifficultyConfig rules;
@@ -40,11 +40,11 @@ namespace Starlight
         float jumpRequestUntil=-1;
         float pitch, gravity, noticeEnd, fade, stepClock;
         string notice="", prompt="", story="";
-        bool paused, failed, transition, walking, credits;
+        bool paused, failed, transition, credits;
         int selected=1;
         static readonly string[] Modes={"簡單","普通","困難"};
         static readonly string[] Titles={"只是個普通寶寶","溫馨的家","霓虹遊戲中心","失控玩具工廠","夢幻玩具城堡","回到現實"};
-        static readonly string[] Openings={"","保母日記 01　先照顧寶寶。餐桌上留了紙條。","玩具箱裡竟有一座遊戲城！拿起彈弓，通過四區認證。","警報！尋回三顆水晶，讓工廠重新運轉。","國王關閉了大門。雙塔的星月鑰匙能解開封印。","燈光重新亮起。保母低頭一看，寶寶已抱著泰迪熊睡著了。"};
+        static readonly string[] Openings={"","寶寶餓了！先找奶瓶，再回嬰兒房餵奶。","夢裡竟有一座遊戲城！拿起彈弓，通過四區認證。","警報！尋回三顆水晶，讓工廠重新運轉。","國王關閉了大門。雙塔的星月鑰匙能解開封印。","燈光重新亮起。保母低頭一看，寶寶已抱著泰迪熊睡著了。"};
         bool intro;
         bool Active => !intro && level>=1 && level<=4 && !paused && !failed && !transition;
         bool Has(string id) => string.IsNullOrEmpty(id) || state.flags.Contains(id);
@@ -101,7 +101,6 @@ namespace Starlight
             }
             if(level==2 && !Has("zone2")) state.flags.RemoveAll(id=>id.StartsWith("target2_"));
             if(level==3 && Has("fix")) sun.intensity=1.7f;
-            if(level==1 && Has("walk")) points["baby"].transform.position=WalkEnd;
             Refresh(true);
             Lock(true);
             var avatar=player.transform.Find("Avatar");
@@ -228,7 +227,7 @@ namespace Starlight
                 if(Controls.BuffPacifier()) Buff(false);
             }
             if(Equipped && Controls.Fire()) Shoot();
-            Interact();
+            Interact(Controls.Use());
         }
         void Move()
         {
@@ -286,7 +285,6 @@ namespace Starlight
                 bool show=Has(p.requires) && (!Has(p.key) || p.key=="baby" || p.kind=="boss");
                 if(p.kind=="target") show&=p.slot<rules.Count(p.zone);
                 if(p.kind=="robot") show&=p.zone==2?reinforced && !Has("king"):p.slot<rules.robots/2;
-                if(p.key=="baby") p.GetComponent<Collider>().enabled=!Has("walk");
                 if(p.kind=="boss" && Has("king"))
                 {
                     p.GetComponent<Collider>().enabled=false;
@@ -295,7 +293,7 @@ namespace Starlight
                 p.gameObject.SetActive(show);
             }
         }
-        void Interact()
+        void Interact(bool pressed)
         {
             prompt="";
             if(!Physics.Raycast(view.transform.position,view.transform.forward,out var hit,5)) return;
@@ -306,40 +304,35 @@ namespace Starlight
                 if(p.key=="nursery" && !p.unlocked)
                 {
                     prompt="E  /  A    打開嬰兒房門";
-                    if(Controls.Use()){Mark("nurseryOpen");Refresh();}
+                    if(pressed){Mark("nurseryOpen");Refresh();}
                 }
                 else prompt=p.unlocked?"":"尚未解鎖  /  "+Objective();
                 return;
             }
             if(Has(p.key)) return;
             prompt="E  /  A    "+p.label;
-            if(!Controls.Use()) return;
+            if(!pressed) return;
             if(p.key=="baby")
             {
-                if(!Has("fed") && Has("bottle")) {Mark("fed");state.hunger=100;Tell("喝飽了！到玩具室打開神祕箱子。");}
-                else if(Has("fed") && Has("diaper") && !Has("changed")) {Mark("changed");state.mood=100;Tell("換好尿布，準備學步！");}
-                else {Tell(Objective());return;}
-                p.Animate(Has("changed")?"Change":"Drink");
+                if(!Has("bottle")) { Tell("先找到奶瓶，再來餵奶。"); return; }
+                if(!Mark("fed")) return;
+                p.Animate("Drink");
                 StartCoroutine(Bounce(p.visual));
                 StartCoroutine(Giggle());
-            }
-            else if(p.key=="walk")
-            {
-                if(!Has("changed")){Tell("先餵奶並換尿布。");return;}
-                if(!walking) StartCoroutine(Walk());
+                Spark(p.transform.position,true);
+                StartCoroutine(Finish(p));
                 return;
             }
             else if(p.kind=="exit")
             {
-                if(p.key=="box" && (!Has("fed") || walking)) return;
                 StartCoroutine(Finish(p));
                 return;
             }
             else
             {
                 Mark(p.key);
-                if(p.key.StartsWith("badge")){state.badges++;Tell("收藏徽章  "+state.badges+" / 8");}
-                if(p.key=="note") Tell("紙條：奶瓶在廚房的矮櫃裡。");
+                if(p.key.StartsWith("badge")){state.badges++;Tell("收藏徽章  "+state.badges+" / 6");}
+                if(p.key=="bottle") Tell("拿到奶瓶了！回到寶寶旁按 E 餵奶。");
                 if(p.key=="agent") Tell("特工證件 007：偽裝身份，普通寶寶。");
                 if(p.key=="rattle") state.mood=100;
                 if(p.key=="heal") state.hp=rules.health;
@@ -358,7 +351,7 @@ namespace Starlight
         }
         void Award(Landmark p)
         {
-            bool milestone=p.key=="baby" && Has("fed");
+            bool milestone=false;
             if(level==2)
                 for(int i=0;i<4;i++)
                 {
@@ -375,23 +368,28 @@ namespace Starlight
                 if(Clear(0) && (Has("milk") || Has("focus"))) milestone|=Mark("assembly");
                 if(Clear(1) && Has("powerL") && Has("powerR")) milestone|=Mark("power");
                 if(Has("storeLeft") && Has("storeRight")) milestone|=Mark("stores");
-                if(Gems==3) milestone|=Mark("allGems");
+                if(Gems==3 && Has("milkUsed") && Has("focusUsed")) milestone|=Mark("allGems");
             }
             if(level==4 && Has("starKey") && Has("moonKey")) milestone|=Mark("keys");
             Sound(1.2f);
             Spark(p.transform.position,p.key=="baby");
             Refresh();
+            if((level==2 && Has("zone3")) || p.key=="king")
+            {
+                StartCoroutine(Finish(p));
+                return;
+            }
             if(p.kind=="robot" && p.zone==2) return;
             if(!(p.kind=="target" && p.zone==2 && !Has("zone2")))
-                Checkpoint(milestone || p.key.StartsWith("gem") || p.key.EndsWith("Key") || p.key=="walk" || p.key=="king" || p.key=="fix");
+                Checkpoint(milestone || p.key.StartsWith("gem") || p.key.EndsWith("Key") || p.key=="bottle" || p.key=="king" || p.key=="fix");
         }
         IEnumerator Finish(Landmark exit)
         {
             transition=true;
             carry=state;
-            int rating=1+(state.hp>=rules.health*.5f?1:0)+(Has("badge1") && Has("badge2")?1:0);
+            int rating=1+(state.hp>=rules.health*.5f?1:0)+(level==1 || (Has("badge1") && Has("badge2"))?1:0);
             state.stars+=rating;
-            story=new[]{"","箱蓋打開了！寶寶跟著星光進入玩具世界。","認證通過！警報：玩具工廠能源故障。","水晶亮了。城堡傳來泰迪國王的求救聲。","封印解除，玩具世界恢復了色彩。"}[level];
+            story=new[]{"","餵奶完成！寶寶睡著了，夢裡的遊戲中心亮了起來。","挑戰完成！遊戲中心停電，玩具工廠能源故障。","水晶亮了。城堡傳來泰迪國王的求救聲。","封印解除，玩具世界恢復了色彩。"}[level];
             story+="    評分  "+rating+" / 3";
             if(level==2)
             {
@@ -400,10 +398,11 @@ namespace Starlight
                 Sound(.33f);
             }
             else { Sound(1.45f);Spark(exit.transform.position,true); }
+            if(level==1 || level==4) yield return new WaitForSeconds(1.25f);
             for(float t=0;t<3;t+=Time.deltaTime)
             {
                 fade=Mathf.Clamp01(t/2.4f);
-                if(level==1) exit.visual.localRotation=Quaternion.Euler(-Mathf.Min(30,30*t),0,0);
+
                 yield return null;
             }
             if(level==4) {state.level=5;Store();}

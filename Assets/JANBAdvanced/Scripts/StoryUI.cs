@@ -167,7 +167,7 @@ namespace Starlight
             if(finale)
             {
                 Label(x,y+133,432,level==5?"寶寶抱著泰迪熊，在家裡睡著了。":"星光冒險   /   期末專案",20,Color.white,true);
-                Label(x,y+174,432,level==5?$"徽章 {state.badges}/8    收藏 {state.badges*100/8}%    評分 {state.stars}/12":"3D   Blender     /     Unity 6.6",18,aqua,true);
+                Label(x,y+174,432,level==5?$"徽章 {state.badges}/6    收藏 {state.badges*100/6}%    評分 {state.stars}/12":"3D   Blender     /     Unity 6.6",18,aqua,true);
                 Label(x,y+216,432,"JANB Team    /    字型  Noto Sans TC",16,Color.white,true);
             }
             for(int i=0;i<rows.Length;i++)
@@ -184,11 +184,11 @@ namespace Starlight
             float x=pos.x,z=pos.z;
             if(level==1)
             {
-                if(Mathf.Abs(z)<3) return "家庭走廊";
-                if(z>0) return x<-6.5f?"廚房":x>6.5f?"浴室":"餐廳";
-                return x<-6.5f?"嬰兒房":x>6.5f?"玩具室":"客廳";
+                if(Mathf.Abs(z)<1.38f) return "家庭走廊";
+                if(z>0) return x<-3?"臥室":x>3?"客廳":"餐廳";
+                return x<-.45f?"衛浴區":x>5?"家庭區":"嬰兒房";
             }
-            if(level==2) return z<-7?"基礎大廳":z>7?"綜合挑戰":x<-6?"移動區":x>6?"限時區":"霓虹走廊";
+            if(level==2) return z<-7?"基礎大廳":z>7?"綜合挑戰":x<-4?"移動區":x>9?"限時區":"霓虹走廊";
             if(level==3)
             {
                 if(Mathf.Abs(z)<4) return "交叉走廊";
@@ -225,7 +225,7 @@ namespace Starlight
             RectFill(41,70,370f*state.hp/rules.health,6,aqua);
             Label(40,83,380,Objective(),21,Color.white);
             Label(40,119,380,Status(),17,gold);
-            Label(40,149,380,$"徽章  {state.badges} / 8      {state.elapsed/60:00} 分鐘",14,Color.white);
+            Label(40,149,380,$"徽章  {state.badges} / 6      {state.elapsed/60:00} 分鐘",14,Color.white);
             MiniMap();
             float mid=width*.5f;
             bool boss=level==4 && arena && !Has("king");

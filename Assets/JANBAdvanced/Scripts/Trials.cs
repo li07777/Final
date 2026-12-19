@@ -10,57 +10,14 @@ namespace Starlight
         bool reinforced, arena;
         int phase=1;
         bool Shield => phase==3 && !(Has("shieldL") && Has("shieldR"));
-        Vector3 WalkEnd => points["box"].home+new Vector3(0,-.38f,1.82f);
-
-        IEnumerator Walk()
-        {
-            walking=true;
-            var baby=points["baby"];
-            baby.Animate("Walk");
-            var t=baby.transform;
-            baby.GetComponent<Collider>().enabled=false;
-            Tell("沿著腳印走，陪寶寶穿過客廳。",5);
-            Vector3[] route={
-                new(-13,.49f,-9),new(-13,.49f,0),new(0,.49f,0),new(0,.49f,-8.2f),
-                new(0,.49f,0),new(13,.49f,0),WalkEnd
-            };
-            for(int i=0;i<route.Length;i++)
-            {
-                if(i==4) points["toys"].unlocked=true;
-                var goal=route[i];
-                while((t.position-goal).sqrMagnitude>.004f)
-                {
-                    t.rotation=Quaternion.LookRotation(-(goal-t.position).normalized);
-                    t.position=Vector3.MoveTowards(t.position,goal,4*Time.deltaTime);
-                    baby.visual.localPosition=Vector3.up*(.085f*Mathf.Abs(Mathf.Sin(Time.time*10)));
-                    baby.visual.localRotation=Quaternion.Euler(0,0,Mathf.Sin(Time.time*10)*9);
-                    yield return null;
-                }
-                Spark(t.position,true);
-            }
-            t.SetPositionAndRotation(WalkEnd,Quaternion.identity);
-            baby.visual.SetLocalPositionAndRotation(Vector3.zero,Quaternion.identity);
-            baby.Animate("Idle");
-            walking=false;
-            Mark("walk");
-            Award(points["walk"]);
-            Tell("玩具箱在發光！去玩具室看看。");
-        }
-
         void TickLevel()
         {
             var pos=player.transform.position;
-            if(level==1)
-            {
-                if(!Has("fed")) state.hunger=Mathf.Max(0,state.hunger-Time.deltaTime*rules.moodDrain);
-                if(!Has("changed")) state.mood=Mathf.Max(0,state.mood-Time.deltaTime*rules.moodDrain*(state.hunger<40?1.7f:1));
-                if((state.hunger<=0 || state.mood<=0) && Time.time>noticeEnd) Tell("寶寶需要你！餵奶、換尿布或搖鈴安撫。");
-            }
             if(level==2)
             {
                 if(Time.time<discoUntil) sun.color=Color.HSVToRGB(Mathf.Repeat(Time.time*1.6f,1),.8f,1);
                 else sun.color=Color.white;
-                if(pos.x>6 && Mathf.Abs(pos.z)<7 && trial<0 && !Has("zone2") && rules.trialSeconds>0)
+                if(Has("zone1") && pos.x>9 && pos.z>-3 && pos.z<6 && trial<0 && !Has("zone2") && rules.trialSeconds>0)
                     trial=rules.trialSeconds;
                 if(trial>=0 && (trial-=Time.deltaTime)<=0)
                 {
@@ -68,7 +25,7 @@ namespace Starlight
                     trial=-1;
                     Refresh();
                     Tell("時間到！只重試限時區。");
-                    Warp(new Vector3(8,.1f,0));
+                    Warp(new Vector3(12,.1f,0));
                 }
             }
             if(level==4 && !Has("king"))
@@ -151,6 +108,12 @@ namespace Starlight
             if((power?milkUntil:focusUntil)>Time.time) return;
             if(power) milkUntil=Time.time+rules.buffSeconds;
             else focusUntil=Time.time+rules.buffSeconds;
+            if(level==3 && Mark(power?"milkUsed":"focusUsed"))
+            {
+                if(Gems==3 && Has("milkUsed") && Has("focusUsed")) Mark("allGems");
+                Refresh();
+                Checkpoint(true);
+            }
             Sound(power?.84f:1.44f);
             Spark(view.transform.position+view.transform.forward*1.1f,power);
             Tell(power?"力量加倍，可以穿透機器人護盾。":"專注提升，護盾啟動！");
@@ -210,7 +173,7 @@ namespace Starlight
                 if(blastRing) blastRing.enabled=false;
                 p.Animate("Die");
                 StartCoroutine(Fall(p));
-                Tell("國王醒了！啟動王座後的恢復裝置。",5);
+                Tell("國王醒了！玩具王國恢復和平。",5);
                 foreach(var guard in points.Values.Where(a=>a.zone==2 && a.kind=="robot")) Mark(guard.key);
                 for(int i=0;i<5;i++) Spark(p.transform.position+Random.insideUnitSphere*2);
             }
