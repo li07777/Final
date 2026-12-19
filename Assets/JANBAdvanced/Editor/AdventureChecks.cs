@@ -140,13 +140,13 @@ namespace Starlight.Editor
                     string[] layouts={"","Warm Home","Neon Arcade","Factory production","Candy court"};
                     if(i>=1 && i<=4)
                     {
-                        string[] sites={"","LowPolyHouseInterior","Plaza","Industry","Citadel"};
-                        var site=nodes.Single(t=>t.name==sites[i]+" district");
+                        string[] sites={"","Walnut Gallery","Plaza","Industry","Citadel"};
+                        var site=nodes.Single(t=>t.name==sites[i]+(i==1?"":" district"));
                         Require(site.gameObject.activeSelf && site.GetComponentsInChildren<MeshRenderer>(true).Length>0,
                                 scene.name+" missing vertical environment");
                         if(i==3) Require(nodes.Any(t=>t.name=="Loading apron") && nodes.Any(t=>t.name=="Harbour foundation"),"Street connection");
                         else if(i==1) Require(!points.Values.Any(p=>p.kind=="passage" && p.gameObject.activeSelf) &&
-                            nodes.Count(t=>t.name=="Stair walk surface")==2 && points["bottle"].transform.position.y<3 && points["baby"].transform.position.y>4,"Single house");
+                            new[]{"Walnut tread slope","Pink Kitchen","Pink Bedroom","Crimson Studio"}.All(name=>nodes.Any(t=>t.name==name && t.gameObject.activeSelf)) && points["bottle"].transform.position.y<3 && points["baby"].transform.position.y>4,"Single house");
                         else Require(points.ContainsKey("inbound") && points.ContainsKey("outbound"),scene.name+" return route");
                         foreach(var passage in points.Values.Where(p=>p.kind=="passage"))
                         {

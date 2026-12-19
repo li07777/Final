@@ -1,3 +1,15 @@
+# Walnut Gallery 雙層住宅
+
+第一關使用 `Assets/JANBAdvanced/Scenes/JANB_Adv_Level1_VisualEdit.unity`。Assets 根目錄的同名副本同步，Build 只載入前者。上一版可從 Git 提交 `2fc8e73` 取回。以下舊紀錄的住宅位置與路線已更新。
+
+- [一樓剖視](Documentation~/House/First.png) · [二樓剖視](Documentation~/House/Upper.png) · [正面](Documentation~/House/Front.png)
+- [客廳](Documentation~/House/Salon.png) · [廚房](Documentation~/House/Kitchen.png) · [樓梯](Documentation~/House/Stairs.png) · [二樓走廊](Documentation~/House/Hall.png) · [臥室](Documentation~/House/Bedroom.png) · [嬰兒房](Documentation~/House/Nursery.png)
+- [Play Mode 測試紀錄](Documentation~/House/PlayMode.txt)
+
+房間使用 HOUSE 下三個 GLB 和一個 FBX。門洞裁切、座標及材質整理後的靜態網格位於 Walnut，依房間和材質分組，並非每件裝飾都可獨立拖動。原始模型與 Prefab 保留。原始檔案更新不會自動重做裁切。樓梯沿用 Walnut 原模型並配有連續斜面碰撞。廚房餐桌上可按 E 取得奶瓶，沿原路返回客餐廳，走樓梯上樓，進入 Crimson Studio 後對準寶寶按 E。首次載入舊版第一關存檔會保留任務旗標並重設位置。
+
+圖片為 Unity 相機在場景內渲染的靜態畫面。俯視利用相機近裁切面剖開屋頂。移動測試使用 CharacterController.Move 連續走訪各點，程式控制視角瞄準，透過正式 Interact 方法確認射線命中、任務與換關。其餘關卡使用下述自動化抽測，未進行獨立 Build 或完整人工遊玩。
+
 # 第一關連通住宅
 
 主選單與 Build Settings 第一關使用 `Assets/JANBAdvanced/Scenes/JANB_Adv_Level1_VisualEdit.unity`。Assets 根目錄原有的同名副本也同步，但不加入 Build。舊 JANB_Adv_Level1.unity 保留。以下舊版本紀錄中涉及第一關傳送的說明已不適用。

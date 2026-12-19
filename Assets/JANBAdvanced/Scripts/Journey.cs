@@ -16,7 +16,7 @@ namespace Starlight
         public float elapsed, hunger=100, mood=100;
         public Vector3 spawn;
         public int factoryRevision;
-        public bool connectedHouse;
+        public bool walnutHouse;
         public float facing;
         public bool facingSaved;
         public List<string> flags=new();
@@ -95,11 +95,11 @@ namespace Starlight
                 if(state.spawn.x>30 || state.spawn.y<-.5f) state.spawn=player.transform.position;
                 state.factoryRevision=1;
             }
-            if(House && !state.connectedHouse)
+            if(House && !state.walnutHouse)
             {
                 state.spawn=player.transform.position;
                 state.facingSaved=false;
-                state.connectedHouse=true;
+                state.walnutHouse=true;
             }
             player.transform.position=state.spawn;
             if(state.facingSaved) player.transform.rotation=Quaternion.Euler(0,state.facing,0);
