@@ -297,7 +297,13 @@ namespace Starlight
             }
             else if(!transition) Hud();
             if(fade>0) RectFill(0,0,width,720,new Color(.04f,.03f,.12f,fade));
-            if(transition && (!House || Time.time-feedAt>1.1f)) Label(0,340,width,story,24,gold,true);
+            if(transition && level==2)
+            {
+                Plate(0,300,width,120,ink);
+                Label(0,320,width,story,22,gold,true);
+                Label(0,367,width,"03   /   "+Titles[3],18,aqua,true);
+            }
+            else if(transition && (!House || Time.time-feedAt>1.1f)) Label(0,340,width,story,24,gold,true);
             GUI.matrix=old;
         }
     }

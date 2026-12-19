@@ -82,6 +82,7 @@ namespace Starlight
                 view.transform.LookAt(new Vector3(0,1,0));
                 return;
             }
+            bool fromMall=level==3 && carry?.level==2;
             bool resume=carry!=null && carry.level==level;
             state=resume?carry:new QuestState{level=level,mode=carry?.mode??selected,
                 badges=carry?.badges??0,stars=carry?.stars??0,spawn=player.transform.position};
@@ -134,10 +135,10 @@ namespace Starlight
             Refresh(true);
             Lock(true);
             var avatar=player.transform.Find("Avatar");
-            if(resume) avatar.gameObject.SetActive(false);
+            if(resume || fromMall) avatar.gameObject.SetActive(false);
             else StartCoroutine(Reveal(avatar));
             if(held) held.gameObject.SetActive(Equipped && !intro);
-            Tell(Openings[level],6);
+            Tell(fromMall ? "沿黃線直走，到路口拿奶瓶，再上貨運平台拿奶嘴。" : Openings[level],6);
             if(!resume && (level!=1 || !PlayerPrefs.HasKey(SaveKey))) Store();
         }
         // The original controllers animate a unit-scale rig, leaving Visual offsets editable.
@@ -196,10 +197,11 @@ namespace Starlight
             CleanupUI();
             if(tone) Destroy(tone);
         }
+        static string SceneName(int n) => n==1?"JANB_Adv_Level1_VisualEdit":n==0?"JANB_MainMenu":n==5?"JANB_Ending":"JANB_Adv_Level"+n;
         static void Load(int n)
         {
             Time.timeScale=1;
-            SceneManager.LoadScene(n==1?"JANB_Adv_Level1_VisualEdit":n==0?"JANB_MainMenu":n==5?"JANB_Ending":"JANB_Adv_Level"+n);
+            SceneManager.LoadScene(SceneName(n));
         }
         void Begin(bool resume)
         {
@@ -506,13 +508,27 @@ namespace Starlight
             carry=state;
             int rating=1+(state.hp>=rules.health*.5f?1:0)+(level==1 || (Has("badge1") && Has("badge2"))?1:0);
             state.stars+=rating;
-            story=new[]{"","餵奶完成！寶寶睡著了，夢裡的購物中心亮了起來。","挑戰完成！遊戲中心停電，玩具工廠能源故障。","水晶亮了。城堡傳來泰迪國王的求救聲。","封印解除，玩具世界恢復了色彩。"}[level];
+            story=new[]{"","餵奶完成！寶寶睡著了，夢裡的購物中心亮了起來。","四區挑戰完成！","水晶亮了。城堡傳來泰迪國王的求救聲。","封印解除，玩具世界恢復了色彩。"}[level];
             story+="    評分  "+rating+" / 3";
             if(level==2)
             {
+                // Let the last hit register visually before the power fails.
+                yield return new WaitForSecondsRealtime(.7f);
+                story="購物中心停電了！沿地下通道前往工業街，找出工廠斷電的原因。";
                 foreach(var l in FindObjectsByType<Light>()) l.enabled=false;
                 RenderSettings.ambientLight=Color.black;
                 Sound(.33f);
+                var factory=SceneManager.LoadSceneAsync(SceneName(3));
+                factory.allowSceneActivation=false;
+                for(float t=0;t<2.8f;t+=Time.unscaledDeltaTime)
+                {
+                    fade=Mathf.SmoothStep(0,1,t/1.4f);
+                    yield return null;
+                }
+                fade=1;
+                story="正在前往工業街…";
+                factory.allowSceneActivation=true;
+                yield break;
             }
             else { Sound(1.45f);Spark(exit.transform.position,true); }
             if(level==1 || level==4) yield return new WaitForSeconds(1.25f);
