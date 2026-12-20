@@ -23,6 +23,7 @@ namespace Starlight
                 if(z>0) return x<-3?"臥室":x>3?"客廳":"餐廳";
                 return x<-.45f?"衛浴區":x>5?"家庭區":"嬰兒房";
             }
+            if(level==2 && pos.y<-4)return "地下遊戲區";
             if(level==2) return z<-7?"基礎大廳":z>7?"綜合挑戰":x<-4?"移動區":x>9?"限時區":"霓虹走廊";
             if(level==3)
             {
@@ -30,7 +31,7 @@ namespace Starlight
                 if(z>0) return x<-10?"倉庫":x>10?"組裝室":"儲藏區";
                 return x<-10?"隱藏房間":x>10?"控制室":"能源室";
             }
-            return z<-12?"吊橋":z>21?"王座大廳":z>12?"皇家長廊":x<-14?"星星塔樓":x>14?"月亮塔樓":"中央庭院";
+            return z<-12?"吊橋":z>21?"王座大廳":z>12?"皇家長廊":x<-14?"左塔":x>14?"右塔":"中央庭院";
         }
         string Goal()
         {
@@ -112,13 +113,13 @@ namespace Starlight
                 "relay"=>"射擊中央走廊北牆的開關",
                 "powerL" or "powerR"=>"擊中能源室的兩個開關",
                 "storeLeft" or "storeRight"=>"擊中西北倉庫的兩個開關",
-                "fix"=>"到東南控制室安裝三顆水晶",
+                "fix"=>"到東南控制室安裝三顆 Crystal",
                 "sling"=>"尋找彈弓，靠近後按 "+UseKey,
-                "mallKey"=>"前往二樓商店領取地下商場鑰匙",
-                "sun"=>"前往左側星星塔，射擊高處機關",
-                "luna"=>"前往右側月亮塔，射擊高處機關",
+                "mallKey"=>"到二樓商店拿淡紫色 door_key",
+                "sun"=>"前往左側塔樓，射擊高處機關",
+                "luna"=>"前往右側塔樓，射擊高處機關",
                 "portal"=>"能源已恢復，前往城堡出口",
-                "king"=>arena?"閃躲星彈，瞄準熊王腹部":"穿過皇家長廊，進入王座大廳",
+                "king"=>arena?"閃躲團子，瞄準熊王腹部":"穿過皇家長廊，進入王座大廳",
                 "shieldL" or "shieldR"=>"擊中左右能源裝置解除護盾",
                 _=>points[id].label
             };
@@ -127,8 +128,9 @@ namespace Starlight
         {
             if(level==1) return Has("bottle")?"✓ 奶瓶已取得   1 / 2":"奶瓶未取得   0 / 2";
             if(level==2) return $"✓ 命中  {state.flags.Count(x=>x.StartsWith("target"))} / {rules.Total}    "+(trial>=0?$"倒數  {trial:0.0} s":Has("zone3")?"挑戰完成":"四區試煉");
-            if(level==3) return $"✓ 水晶  {Gems} / 3     剩餘機器人  {points.Values.Count(x=>x.kind=="robot" && x.gameObject.activeSelf)}";
-            return $"鑰匙  {(Has("starKey")?1:0)+(Has("moonKey")?1:0)} / 2     星 {(Has("starKey")?"✓":"○")}    月 {(Has("moonKey")?"✓":"○")}";
+            if(level==3) return $"✓ Crystal  {Gems} / 3     剩餘機器人  {points.Values.Count(x=>x.kind=="robot" && x.gameObject.activeSelf)}";
+            if(Has("moonKey") && Has("starKey"))return $"✓ door_key 2/2   Crystal 封印 {(Has("seal")?1:0)}/1";
+            return $"door_key  {(Has("starKey")?1:0)+(Has("moonKey")?1:0)} / 2     左塔 {(Has("starKey")?"✓":"○")}    右塔 {(Has("moonKey")?"✓":"○")}";
         }
     }
 }

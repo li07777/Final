@@ -50,9 +50,9 @@ namespace Starlight
         int selected=1;
         static readonly string[] Modes={"簡單","普通","困難"};
         static readonly string[] Titles={"只是個普通寶寶","溫馨的家","星光購物中心","失控玩具工廠","夢幻玩具城堡","回到現實"};
-        static readonly string[] Openings={"","寶寶餓了！先找奶瓶，再回嬰兒房餵奶。","拿起彈弓，通過三區訓練，再用鑰匙開啟地下遊戲區。","警報！尋回三顆水晶，讓工廠重新運轉。","國王關閉了大門。雙塔的星月鑰匙能解開封印。","燈光重新亮起。保母低頭一看，寶寶已抱著泰迪熊睡著了。"};
+        static readonly string[] Openings={"","寶寶餓了！先找奶瓶，再回嬰兒房餵奶。","拿起彈弓，通過三區訓練，再用 door_key 開啟地下遊戲區。","警報！尋回三顆 Crystal，讓工廠重新運轉。","國王關閉了大門。雙塔的 door_key 能解開封印。","燈光重新亮起。保母低頭一看，寶寶已抱著泰迪熊睡著了。"};
         bool intro;
-        bool Active => !tutorial && !timeUp && !intro && level>=1 && level<=4 && !paused && !failed && !transition;
+        bool Active => !crossing && !tutorial && !timeUp && !intro && level>=1 && level<=4 && !paused && !failed && !transition;
         bool Has(string id) => string.IsNullOrEmpty(id) || state.flags.Contains(id);
         bool Mark(string id)
         {
@@ -150,6 +150,7 @@ namespace Starlight
             if(held) held.gameObject.SetActive(Equipped && !intro);
             BuildHud();
             if(!intro) Welcome();
+            PrepareGates();
             if(!resume && (level!=1 || !PlayerPrefs.HasKey(SaveKey))) Store();
         }
         // The original controllers animate a unit-scale rig, leaving Visual offsets editable.
@@ -211,15 +212,16 @@ namespace Starlight
             if(card) Destroy(card);
             if(border) Destroy(border);
             if(rim) Destroy(rim);
+            if(loopMesh)Destroy(loopMesh);
             CleanupUI();
             if(tone) Destroy(tone);
         }
         static string SceneName(int n) => n==1?"JANB_Adv_Level1_VisualEdit":n==3?"JANB_Adv_Level3_VisualEdit":n==0?"JANB_MainMenu":n==5?"JANB_Ending":"JANB_Adv_Level"+n;
         static string ScenePath(int n) => "Assets/JANBAdvanced/Scenes/"+SceneName(n)+".unity";
 
-        static AsyncOperation OpenFactory()
+        static AsyncOperation OpenNext(int next)
         {
-            string path=ScenePath(3);
+            string path=ScenePath(next);
             try
             {
                 if(Application.CanStreamedLevelBeLoaded(path))
@@ -293,7 +295,8 @@ namespace Starlight
         }
         void RunFrame()
         {
-            if(intro) return;
+            AnimateGates();
+            if(intro || crossing)return;
             if(panel!=Panel.Play){PanelInput();return;}
             if(transition || failed || timeUp) return;
             if(Down("Pause")) { Pause(true); return; }
@@ -395,7 +398,7 @@ namespace Starlight
             pitch=gravity=0;
             view.transform.localRotation=Quaternion.identity;
             Sound(1.22f);
-            Tell("抵達  /  "+District(passage.landing),2.5f);
+            Tell("抵達  /  "+Destination(passage),2.5f);
             Checkpoint(true);
         }
 
@@ -442,16 +445,25 @@ namespace Starlight
         void Interact(bool pressed)
         {
             prompt="";
+            promptId=null;
+            nearby=CloseGate();
             if(level==3 && !Has("inside"))return;
             Landmark p;
             if(House && !Has("bottle") && InReach(points["bottle"])) p=points["bottle"];
             else if(House && InReach(points["baby"])) p=points["baby"];
             else
             {
-                if(!Physics.Raycast(view.transform.position,view.transform.forward,out var hit,5)) return;
-                p=hit.collider.GetComponentInParent<Landmark>();
-                if(!p || hit.distance>p.range || p.Shootable || p.kind=="obstacle" || (House && p.key=="baby")) return;
+                p=null;
+                if(Physics.Raycast(view.transform.position,view.transform.forward,out var hit,5))
+                {
+                    var aimed=hit.collider.GetComponentInParent<Landmark>();
+                    if(aimed && hit.distance<=aimed.range && !aimed.Shootable && aimed.kind!="obstacle" &&
+                       !(House && aimed.key=="baby"))p=aimed;
+                }
+                if(!p || (nearby && p.kind=="door" && p.key!="nursery"))p=nearby;
+                if(!p)return;
             }
+            promptId=p.key;
             if(p.kind=="door")
             {
                 if(p.key=="nursery" && !p.unlocked)
@@ -462,12 +474,12 @@ namespace Starlight
                 else prompt=p.unlocked?"":"尚未解鎖  /  "+Objective();
                 return;
             }
-            if(p.kind=="passage")
+            if(p.kind=="passage" || p.key=="portal")
             {
-                prompt=UseKey+"   /   "+p.label;
-                if(!Has(p.lockFlag)){prompt="尚未解鎖  /  "+Objective();return;}
-                if(!pressed) return;
-                Travel(p);
+                nearby=p;
+                bool ready=Has(p.lockFlag) && Has(p.requires);
+                prompt="發現傳送門   /   "+Destination(p)+(ready?"   按 "+UseKey+" 進入":"   尚未解鎖  "+Objective());
+                if(pressed && ready)StartCoroutine(GateTrip(p));
                 return;
             }
             if(Has(p.key)) return;
@@ -495,8 +507,9 @@ namespace Starlight
             else
             {
                 Mark(p.key);
-                if(p.key.StartsWith("gem")) Tell(Gems==3?"✓ 三顆水晶集齊！前往中央控制室":$"✓ 能源水晶 {Gems}/3，還差 {3-Gems} 顆");
-                if(p.key.EndsWith("Key")) Tell("✓ 已取得鑰匙！"+(level==2?"前往地下遊戲區入口":"查看下一個目標"));
+                if(p.key.StartsWith("gem")) Tell(Gems==3?"✓ 三顆 Crystal 集齊！前往中央控制室":$"✓ Crystal {Gems}/3，還差 {3-Gems} 顆");
+                if(p.key.EndsWith("Key")) Tell("✓ 已取得 "+p.label+"！"+(level==2?"前往地下遊戲區入口":"查看下一個目標"));
+                if(p.key=="seal")Tell("✓ Crystal 王座封印 1 / 1，返回皇家長廊");
                 if(p.key.StartsWith("badge")){state.badges++;Tell("收藏徽章  "+state.badges+" / 6");}
                 if(House && p.key=="bottle") pickupAt=Time.time;
                 if(p.key=="bottle") Tell(House?"拿到奶瓶了！走樓梯到二樓嬰兒房。":"拿到奶瓶了！回到寶寶旁按 E 餵奶。");
@@ -556,19 +569,19 @@ namespace Starlight
             carry=state;
             int rating=1+(state.hp>=rules.health*.5f?1:0)+(level==1 || (Has("badge1") && Has("badge2"))?1:0);
             state.stars+=rating;
-            story=new[]{"","餵奶完成！寶寶睡著了，夢裡的購物中心亮了起來。","四區挑戰完成！","水晶亮了。城堡傳來泰迪國王的求救聲。","封印解除，玩具世界恢復了色彩。"}[level];
+            story=new[]{"","餵奶完成！寶寶睡著了，夢裡的購物中心亮了起來。","四區挑戰完成！","Crystal 亮了。城堡傳來拉拉熊的求救聲。","封印解除，玩具世界恢復了色彩。"}[level];
             story+="    評分  "+rating+" / 3";
             Sound(1.45f);
             if(level!=2) Spark(exit.transform.position,true);
             Tell("任務完成",1.25f);
-            yield return new WaitForSecondsRealtime(1.25f);
+            yield return new WaitForSecondsRealtime(exit.key=="portal"?.55f:1.25f);
             OpenPanel(Panel.Complete);
             while(panel==Panel.Complete)yield return null;
             if(panel!=Panel.Play)yield break;
             if(level==2)
             {
                 yield return new WaitForSecondsRealtime(.7f);
-                var factory=OpenFactory();
+                var factory=OpenNext(3);
                 if(factory==null)
                 {
                     // Restore the last shot before switching off the lights.
@@ -598,6 +611,35 @@ namespace Starlight
                 yield break;
             }
 
+            if(level==3)
+            {
+                var veil=Veil();
+                for(float t=0;t<.6f;t+=Time.unscaledDeltaTime)
+                {
+                    veil.color=new Color(.95f,.79f,1,Mathf.SmoothStep(0,1,t/.6f));
+                    yield return null;
+                }
+                veil.color=new Color(.95f,.79f,1);
+                arriving=true;
+                var castle=pendingCastle=OpenNext(4);
+                if(castle!=null)
+                {
+                    // The new scene normally destroys this coroutine during activation.
+                    float deadline=Time.realtimeSinceStartup+15f;
+                    while(!castle.isDone && Time.realtimeSinceStartup<deadline)yield return null;
+                    if(castle.isDone)yield break;
+                }
+                arriving=false;
+                Destroy(veil.gameObject);
+                state.stars-=rating;
+                carry=null;
+                transition=false;
+                // Restore HUD elements hidden by the completion sequence.
+                for(int i=0;i<hud.childCount;i++)hud.GetChild(i).gameObject.SetActive(true);
+                timer.gameObject.SetActive(false);
+                Tell("城堡無法載入，請檢查 Build Profiles 後重試。",8);
+                yield break;
+            }
             for(float t=0;t<3;t+=Time.deltaTime)
             {
                 fade=Mathf.Clamp01(t/2.4f);

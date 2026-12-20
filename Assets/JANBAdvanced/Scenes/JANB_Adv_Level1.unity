@@ -26481,7 +26481,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 10001, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_Name
-      value: Portal
+      value: portal_animation_perfect_loop
       objectReference: {fileID: 0}
     - target: {fileID: 10002, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_LocalScale.x
@@ -41560,7 +41560,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 10001, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_Name
-      value: Portal
+      value: portal_animation_perfect_loop
       objectReference: {fileID: 0}
     - target: {fileID: 10002, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_LocalScale.x
@@ -60193,7 +60193,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 10001, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_Name
-      value: Portal
+      value: portal_animation_perfect_loop
       objectReference: {fileID: 0}
     - target: {fileID: 10002, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_LocalScale.x
@@ -87152,7 +87152,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 10001, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_Name
-      value: Portal
+      value: portal_animation_perfect_loop
       objectReference: {fileID: 0}
     - target: {fileID: 10002, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_LocalScale.x
@@ -91616,7 +91616,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 10001, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_Name
-      value: Portal
+      value: portal_animation_perfect_loop
       objectReference: {fileID: 0}
     - target: {fileID: 10002, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_LocalScale.x
@@ -93650,7 +93650,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 10001, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_Name
-      value: Portal
+      value: portal_animation_perfect_loop
       objectReference: {fileID: 0}
     - target: {fileID: 10002, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_LocalScale.x

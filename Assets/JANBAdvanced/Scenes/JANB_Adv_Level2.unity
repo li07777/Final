@@ -30551,7 +30551,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 10001, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_Name
-      value: Portal
+      value: portal_animation_perfect_loop
       objectReference: {fileID: 0}
     - target: {fileID: 10002, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_LocalScale.x
@@ -35477,7 +35477,7 @@ GameObject:
   - component: {fileID: 822457817}
   - component: {fileID: 822457816}
   m_Layer: 0
-  m_Name: mallKey
+  m_Name: door_key
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -35514,7 +35514,7 @@ MonoBehaviour:
   key: mallKey
   kind: use
   requires: zone2
-  label: "\u9818\u53D6\u5730\u4E0B\u5546\u5834\u9470\u5319"
+  label: 淡紫 door_key · 地下遊戲區
   zone: 0
   slot: 0
   landing: {x: 0, y: 0, z: 0}
@@ -39349,7 +39349,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 10001, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_Name
-      value: Portal
+      value: portal_animation_perfect_loop
       objectReference: {fileID: 0}
     - target: {fileID: 10002, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_LocalScale.x
@@ -44641,7 +44641,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 10001, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_Name
-      value: Portal
+      value: portal_animation_perfect_loop
       objectReference: {fileID: 0}
     - target: {fileID: 10002, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_LocalScale.x
@@ -45351,7 +45351,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 10001, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_Name
-      value: Portal
+      value: portal_animation_perfect_loop
       objectReference: {fileID: 0}
     - target: {fileID: 10002, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_LocalScale.x
@@ -51408,7 +51408,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 10001, guid: 22d1a53acb4a2626f2dc0ba58ca1ac5c, type: 3}
       propertyPath: m_Name
-      value: Key
+      value: door_key
       objectReference: {fileID: 0}
     - target: {fileID: 10002, guid: 22d1a53acb4a2626f2dc0ba58ca1ac5c, type: 3}
       propertyPath: m_LocalScale.x

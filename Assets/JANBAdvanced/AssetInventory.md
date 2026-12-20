@@ -3276,13 +3276,13 @@ Prefabs/Fountain.prefab
 Prefabs/Frame.prefab
 Prefabs/Fridge.prefab
 Prefabs/Gate.prefab
-Prefabs/Key.prefab
+Prefabs/door_key.prefab
 Prefabs/King.prefab
 Prefabs/Milk.prefab
 Prefabs/Moon.prefab
 Prefabs/Nappy.prefab
 Prefabs/Popper.prefab
-Prefabs/Portal.prefab
+Prefabs/portal_animation_perfect_loop.prefab
 Prefabs/Rattle.prefab
 Prefabs/Sitter.prefab
 Prefabs/Sofa.prefab

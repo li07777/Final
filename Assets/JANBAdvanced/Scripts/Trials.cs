@@ -30,12 +30,12 @@ namespace Starlight
             }
             if(level==4 && !Has("king"))
             {
-                if(pos.x<50 && pos.z>-10 && Mark("yard")) {Tell("先探索雙塔，兩把鑰匙才能開門。");Checkpoint(true);}
+                if(pos.x<50 && pos.z>-10 && Mark("yard")) {Tell("先探索雙塔，兩把 door_key 才能開門。");Checkpoint(true);}
                 if(!arena && pos.x<50 && pos.z>22 && Has("keys") && Has("seal"))
                 {
                     arena=true;
                     nextShot=Time.time+2;
-                    Tell("國王被控制了，瞄準胸前的星星！");
+                    Tell("側移閃開團子，瞄準拉拉熊腹部的泡泡！");
                     Checkpoint(true);
                 }
                 if(arena)
@@ -132,6 +132,7 @@ namespace Starlight
         {
             var ball=Instantiate(projectile,origin,Quaternion.LookRotation(direction));
             if(hostile) ball.transform.localScale=Vector3.one*.47f;
+            if(hostile && level==4 && owner==points["king"].GetComponent<Collider>()) Dango(ball);
             int damage=hostile?enemyDamage:milkUntil>Time.time?2:1;
             ball.GetComponent<Comet>().Launch(this,owner,direction,hostile?5+phase:shotSpeed,damage,hostile);
         }
@@ -242,7 +243,12 @@ namespace Starlight
                 Refresh();Tell("核心暴走！擊中左右兩個能源裝置。",5);
             }
             var core=boss.transform.Find("Core");
-            core.localScale=Vector3.one*(Shield?1.44f:.8f)*(1+.12f*Mathf.Sin(Time.time*8));
+            var toward=view.transform.position-boss.transform.position;
+            toward.y=0;
+            if(toward.sqrMagnitude>.001f)
+                boss.visual.localRotation=Quaternion.LookRotation(-toward);
+            core.localPosition=boss.visual.localRotation*new Vector3(0,-.76f,-1.36f);
+            core.localScale=Vector3.one*(Shield?.92f:.67f)*(1+.12f*Mathf.Sin(Time.time*8));
             if(Time.time>=nextShot-.75f && warningAt!=nextShot)
             {
                 warningAt=nextShot;
@@ -250,7 +256,8 @@ namespace Starlight
                 Sound(.48f);
             }
             if(Time.time<nextShot) return;
-            Vector3 from=core.position;
+            // Muzzle stands clear of the snout, including the .235 m shell radius.
+            Vector3 from=boss.transform.position+boss.visual.localRotation*new Vector3(0,.69f,-1.57f);
             var aim=view.transform.position-from;
             var source=boss.GetComponent<Collider>();
             Fire(from,aim,source,true);

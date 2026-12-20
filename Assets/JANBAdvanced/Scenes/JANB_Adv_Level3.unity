@@ -9569,7 +9569,7 @@ GameObject:
   - component: {fileID: 10481}
   - component: {fileID: 10482}
   m_Layer: 0
-  m_Name: gemC
+  m_Name: Crystal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9627,7 +9627,7 @@ MonoBehaviour:
   key: gemC
   kind: use
   requires: stores
-  label: "\u53D6\u5F97\u6C34\u6676 C"
+  label: Crystal C
   zone: 0
   slot: 0
   landing: {x: 0, y: 0, z: 0}
@@ -16330,7 +16330,7 @@ GameObject:
   - component: {fileID: 10880}
   - component: {fileID: 10881}
   m_Layer: 0
-  m_Name: gemA
+  m_Name: Crystal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16388,7 +16388,7 @@ MonoBehaviour:
   key: gemA
   kind: use
   requires: assembly
-  label: "\u53D6\u5F97\u6C34\u6676 A"
+  label: Crystal A
   zone: 0
   slot: 0
   landing: {x: 0, y: 0, z: 0}
@@ -19640,7 +19640,7 @@ GameObject:
   - component: {fileID: 11071}
   - component: {fileID: 11072}
   m_Layer: 0
-  m_Name: gemB
+  m_Name: Crystal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19698,7 +19698,7 @@ MonoBehaviour:
   key: gemB
   kind: use
   requires: power
-  label: "\u53D6\u5F97\u6C34\u6676 B"
+  label: Crystal B
   zone: 0
   slot: 0
   landing: {x: 0, y: 0, z: 0}
@@ -42216,7 +42216,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 10001, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_Name
-      value: Portal
+      value: portal_animation_perfect_loop
       objectReference: {fileID: 0}
     - target: {fileID: 10002, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_LocalScale.x
@@ -42402,7 +42402,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 10001, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_Name
-      value: Portal
+      value: portal_animation_perfect_loop
       objectReference: {fileID: 0}
     - target: {fileID: 10002, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_LocalScale.x
@@ -59981,7 +59981,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 10001, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_Name
-      value: Portal
+      value: portal_animation_perfect_loop
       objectReference: {fileID: 0}
     - target: {fileID: 10002, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_LocalScale.x
@@ -60304,7 +60304,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 10001, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_Name
-      value: Portal
+      value: portal_animation_perfect_loop
       objectReference: {fileID: 0}
     - target: {fileID: 10002, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_LocalScale.x

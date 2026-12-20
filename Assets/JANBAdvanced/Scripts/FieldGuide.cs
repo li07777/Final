@@ -69,6 +69,9 @@ namespace Starlight
             stepText=Text(left,"",4,21,Plum);
             progress=Text(left,"",-29,18,Rose);
             taskText=Text(left,"",-68,17,Plum);
+            keyIcon=Resources.Load<Texture2D>("door_keyIcon");
+            crystalIcon=Resources.Load<Texture2D>("CrystalIcon");
+            collectible=Icon(left,-159,-29);
             var right=Plate(hud,"Inventory",-159,-66,280,94);
             Corner(right,1,1);
             items=Text(right,"",18,18,Plum);
@@ -83,6 +86,7 @@ namespace Starlight
             Corner(arrow,.5f,1);turn=Text(arrow,"",0,20,Plum);
             toast=Plate(hud,"Prompt",0,81,672,65);
             Corner(toast,.5f,0);callout=Text(toast,"",0,22,Plum,0,560);
+            hintIcon=Icon(toast,-300,0);
             var icon=Box(toast,"Bottle",-297,0,18,28,Pink,false);
             Box(icon,"Cap",0,14,20,5,Rose,false);
             Box(icon,"Tip",0,19,9,6,Plum,false);
@@ -133,8 +137,11 @@ namespace Starlight
             }
             if(id=="milk" || id=="focus")return "走廊兩側的補給都要拿取並使用";
             if(id=="fix")return "進入東南控制室，對準控制台按 "+UseKey;
-            if(id=="mallKey")return "靠近發光的鑰匙，按 "+UseKey+" 拿取";
-            if(id=="king" && arena)return Shield?"射擊兩側裝置解除護盾":phase==1?"瞄準熊王腹部，左右閃避星彈":phase==2?"避開地面圓環，留意兩側增援":"注意散射星彈，持續攻擊熊王";
+            if(id=="starKey")return "左塔金黃色 door_key，靠近按 "+UseKey+" 拿取";
+            if(id=="moonKey")return "右塔琥珀金 door_key，靠近按 "+UseKey+" 拿取";
+            if(id=="seal")return "找到地下密室的 Crystal，按 "+UseKey+" 解除封印";
+            if(id=="mallKey")return "靠近淡紫色 door_key，按 "+UseKey+" 拿取";
+            if(id=="king" && arena)return Shield?"射擊兩側裝置解除護盾":phase==1?"瞄準熊王腹部，左右閃避團子":phase==2?"避開地面圓環，留意兩側增援":"注意散射團子，持續攻擊熊王";
             if(id.StartsWith("robot"))return PowerKey+" 增傷破盾，"+FocusKey+" 減少傷害";
             if(points[id].Shootable)return AimKey+" 瞄準，"+FireKey+" 發射，移動避開攻擊";
             return slow?"轉動視角尋找目標，靠近後按 "+UseKey:"靠近並對準目標，按 "+UseKey+" 互動";
@@ -153,6 +160,7 @@ namespace Starlight
                     for(int i=0;i<hud.childCount;i++)hud.GetChild(i).gameObject.SetActive(false);
                     toast.gameObject.SetActive(true);
                     callout.text=level==2 && fade>0?story:"✓   任務完成";
+                    hintIcon.enabled=false;
                     bottleIcon.gameObject.SetActive(false);
                     toast.localScale=Vector3.one*(1+.04f*Mathf.Sin(Time.time*6));
                     fadeSheet.GetComponent<Image>().color=new Color(.18f,.09f,.24f,fade*.68f);
@@ -173,6 +181,14 @@ namespace Starlight
             Fill(healthBar,(float)state.hp/rules.health);
             stepText.text="○  "+current;
             progress.text=Status();
+            DrawIcon(collectible,level==3?"gemA":level==2?"mallKey":level==4?
+                (!Has("starKey")?"starKey":!Has("moonKey")?"moonKey":"seal"):null);
+            if(collectible.enabled)
+            {
+                progress.rectTransform.sizeDelta=new Vector2(310,34);
+                progress.rectTransform.anchoredPosition=new Vector2(18,-29);
+            }
+            DrawIcon(hintIcon,prompt==""?null:promptId);
             taskText.text=Tip(id,slow);
             if(House)
             {
@@ -183,7 +199,7 @@ namespace Starlight
             }
             string BuffLabel(string name,float until)=>!Has(name)?"—":until>Time.time?Mathf.CeilToInt(until-Time.time)+"s":"✓";
             items.text=level>=3?$"{PowerKey} 力量 {BuffLabel("milk",milkUntil)}    {FocusKey} 護盾 {BuffLabel("focus",focusUntil)}":
-                level==2?(Has("mallKey")?"✓ 地下鑰匙":"鑰匙  0 / 1"):(Has("bottle")?"✓ 奶瓶":"奶瓶  0 / 1");
+                level==2?(Has("mallKey")?"✓ door_key  1 / 1":"door_key  0 / 1"):(Has("bottle")?"✓ 奶瓶":"奶瓶  0 / 1");
             controls.text=UseKey+" 互動   "+PauseKey+" 暫停";
             bool boss=level==4 && arena && !Has("king");
             bossPanel.gameObject.SetActive(boss);

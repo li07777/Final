@@ -13511,7 +13511,7 @@ GameObject:
   - component: {fileID: 10625}
   - component: {fileID: 10626}
   m_Layer: 0
-  m_Name: starKey
+  m_Name: door_key
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13569,7 +13569,7 @@ MonoBehaviour:
   key: starKey
   kind: use
   requires: sun
-  label: "\u661F\u661F\u9470\u5319"
+  label: 金黃 door_key · 左塔
   zone: 0
   slot: 0
   landing: {x: 0, y: 0, z: 0}
@@ -15129,7 +15129,7 @@ GameObject:
   - component: {fileID: 10721}
   - component: {fileID: 10722}
   m_Layer: 0
-  m_Name: moonKey
+  m_Name: door_key
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15187,7 +15187,7 @@ MonoBehaviour:
   key: moonKey
   kind: use
   requires: luna
-  label: "\u6708\u4EAE\u9470\u5319"
+  label: 琥珀金 door_key · 右塔
   zone: 0
   slot: 0
   landing: {x: 0, y: 0, z: 0}
@@ -22344,7 +22344,7 @@ Transform:
   m_GameObject: {fileID: 11152}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.04, z: -1.46}
+  m_LocalPosition: {x: 0, y: -0.76, z: -1.36}
   m_LocalScale: {x: 0.78, y: 0.78, z: 0.36}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -44657,7 +44657,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 10001, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_Name
-      value: Portal
+      value: portal_animation_perfect_loop
       objectReference: {fileID: 0}
     - target: {fileID: 10002, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_LocalScale.x
@@ -60024,7 +60024,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 10001, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_Name
-      value: Portal
+      value: portal_animation_perfect_loop
       objectReference: {fileID: 0}
     - target: {fileID: 10002, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_LocalScale.x
@@ -64459,7 +64459,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 10001, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_Name
-      value: Portal
+      value: portal_animation_perfect_loop
       objectReference: {fileID: 0}
     - target: {fileID: 10002, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_LocalScale.x
@@ -66314,7 +66314,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 10001, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_Name
-      value: Portal
+      value: portal_animation_perfect_loop
       objectReference: {fileID: 0}
     - target: {fileID: 10002, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_LocalScale.x
@@ -67354,7 +67354,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 10001, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_Name
-      value: Portal
+      value: portal_animation_perfect_loop
       objectReference: {fileID: 0}
     - target: {fileID: 10002, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_LocalScale.x
@@ -73351,7 +73351,7 @@ GameObject:
   - component: {fileID: 1476613879}
   - component: {fileID: 1476613878}
   m_Layer: 0
-  m_Name: seal
+  m_Name: Crystal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -73388,7 +73388,7 @@ MonoBehaviour:
   key: seal
   kind: use
   requires: 
-  label: "\u53D6\u5F97\u738B\u5EA7\u5C01\u5370"
+  label: Crystal · 王座封印
   zone: 0
   slot: 0
   landing: {x: 0, y: 0, z: 0}
@@ -76920,7 +76920,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 10001, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_Name
-      value: Portal
+      value: portal_animation_perfect_loop
       objectReference: {fileID: 0}
     - target: {fileID: 10002, guid: 6b1f2234f2e557e05c0471afb5a3e5bc, type: 3}
       propertyPath: m_LocalScale.x
@@ -91645,6 +91645,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 10724}
     m_Modifications:
+    - target: {fileID: 10006, guid: 22d1a53acb4a2626f2dc0ba58ca1ac5c, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value:
+      objectReference: {fileID: 2100000, guid: 4d041dea60f1492eb0627d0f15f864c2, type: 2}
     - target: {fileID: 10002, guid: 22d1a53acb4a2626f2dc0ba58ca1ac5c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -95465,6 +95469,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 10628}
     m_Modifications:
+    - target: {fileID: 10006, guid: 22d1a53acb4a2626f2dc0ba58ca1ac5c, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value:
+      objectReference: {fileID: 2100000, guid: 4624c19a0fe84777b5d1bf76c4cf05ea, type: 2}
     - target: {fileID: 10002, guid: 22d1a53acb4a2626f2dc0ba58ca1ac5c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
