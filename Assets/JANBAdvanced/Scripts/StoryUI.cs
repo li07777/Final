@@ -26,6 +26,15 @@ namespace Starlight
         AudioSource encounter;
         float dangerUntil, tension;
 
+        bool musicPausedForCombat;
+        void CombatMusic(bool fighting)
+        {
+            if(musicPausedForCombat==fighting)return;
+            musicPausedForCombat=fighting;
+            if(fighting)music.Pause();
+            else music.UnPause();
+        }
+
         void UpdateEncounter()
         {
             if(!encounter)return;
@@ -33,6 +42,7 @@ namespace Starlight
             {
                 if(encounter.isPlaying)encounter.Stop();
                 tension=0;
+                if(failed || transition || timeUp)CombatMusic(false);
                 return;
             }
             bool boss=level==4 && arena && !Has("king");
@@ -41,8 +51,10 @@ namespace Starlight
             if(tension<=0)
             {
                 if(encounter.isPlaying)encounter.Stop();
+                CombatMusic(false);
                 return;
             }
+            CombatMusic(true);
             encounter.pitch=boss?1.08f+.08f*(phase-1):1f;
             encounter.volume=speaker.volume*tension*.75f;
             if(!encounter.isPlaying)encounter.Play();
@@ -54,7 +66,7 @@ namespace Starlight
             speaker.volume=PlayerPrefs.GetFloat("Starlight.volume",.65f);
             music=gameObject.AddComponent<AudioSource>();
             music.playOnAwake=false;
-            music.volume=PlayerPrefs.GetFloat("janb.musicOptIn",0f);
+            music.volume=PlayerPrefs.GetFloat("janb.music",.26f);
             music.loop=true;
             if(!melody)
             {
@@ -80,7 +92,7 @@ namespace Starlight
                 encounter.clip=Resources.Load<AudioClip>("Encounter");
             }
             music.clip=melody;
-            if(music.volume>0)music.Play();
+            music.Play();
             tone=AudioClip.Create("Celesta",10000,1,24000,false);
             float[] samples=new float[10000];
             for(int i=0;i<samples.Length;i++)

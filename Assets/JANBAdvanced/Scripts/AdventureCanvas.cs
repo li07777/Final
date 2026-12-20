@@ -296,12 +296,10 @@ namespace Starlight
                     if(cursor==5)
                     {
                         music.volume=(Mathf.RoundToInt(music.volume*10)+step+11)%11*.1f;
-                        if(music.volume==0)music.Stop();
-                        else if(!music.isPlaying)music.Play();
                     }
                     PlayerPrefs.SetInt("janb.teach",lessons?1:0);PlayerPrefs.SetInt("janb.nav",navigation?1:0);
                     PlayerPrefs.SetFloat("janb.turn",sensitivity);PlayerPrefs.SetFloat("janb.font",typeScale);
-                    PlayerPrefs.SetFloat("Starlight.volume",speaker.volume);PlayerPrefs.SetFloat("janb.musicOptIn",music.volume);
+                    PlayerPrefs.SetFloat("Starlight.volume",speaker.volume);PlayerPrefs.SetFloat("janb.music",music.volume);
                     PlayerPrefs.Save();
                     OpenPanel(panel,cursor);break;
                 case Panel.Credits:OpenPanel(Panel.Home);break;
