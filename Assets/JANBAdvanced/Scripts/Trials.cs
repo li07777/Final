@@ -71,6 +71,8 @@ namespace Starlight
             if(distance>14 || distance<.01f) return;
             if(Physics.Raycast(bot.transform.position,delta,out var hit,distance,~0,QueryTriggerInteraction.Ignore) &&
                 hit.collider!=player) return;
+            // Share one pulse across enemies and bridge brief breaks in line of sight.
+            dangerUntil=Time.time+.7f;
             int type=bot.slot%3;
             Vector3 toward=delta.normalized;
             if(type!=2) bot.transform.rotation=Quaternion.LookRotation(-toward);

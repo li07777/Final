@@ -23,6 +23,31 @@ namespace Starlight
             MakeCanvas();
         }
         void CleanupUI(){if(round) Destroy(round);if(canvas)Destroy(canvas.gameObject);}
+        AudioSource encounter;
+        float dangerUntil, tension;
+
+        void UpdateEncounter()
+        {
+            if(!encounter)return;
+            if(!Active || panel!=Panel.Play)
+            {
+                if(encounter.isPlaying)encounter.Stop();
+                tension=0;
+                return;
+            }
+            bool boss=level==4 && arena && !Has("king");
+            bool danger=boss || Time.time<dangerUntil;
+            tension=Mathf.MoveTowards(tension,danger?1:0,Time.deltaTime*(danger?5f:1.25f));
+            if(tension<=0)
+            {
+                if(encounter.isPlaying)encounter.Stop();
+                return;
+            }
+            encounter.pitch=boss?1.08f+.08f*(phase-1):1f;
+            encounter.volume=speaker.volume*tension*.75f;
+            if(!encounter.isPlaying)encounter.Play();
+        }
+
         void SetupSound()
         {
             speaker=gameObject.AddComponent<AudioSource>();
@@ -45,6 +70,13 @@ namespace Starlight
                 }
                 melody=AudioClip.Create("Toy music box",wave.Length,1,rate,false);
                 melody.SetData(wave,0);
+            }
+            if(level==3 || level==4)
+            {
+                encounter=gameObject.AddComponent<AudioSource>();
+                encounter.playOnAwake=false;
+                encounter.loop=true;
+                encounter.clip=Resources.Load<AudioClip>("Encounter");
             }
             music.clip=melody;
             music.Play();
