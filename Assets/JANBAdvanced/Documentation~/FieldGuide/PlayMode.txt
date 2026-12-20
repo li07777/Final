@@ -1,0 +1,194 @@
+ATLAS Scene JANB_MainMenu
+ATLAS PASS lesson freeze 1
+ATLAS PASS one canvas 1
+ATLAS PASS stick dead zone 1
+ATLAS PASS Xbox bindings 1
+ATLAS FAIL pad prompt 1
+ATLAS PASS Xbox next 1
+ATLAS PASS Xbox back 1
+ATLAS FAIL PlayStation jump icon and square use 1
+ATLAS PASS gamepad skip and start 1
+ATLAS PASS gamepad pause 1
+ATLAS PASS menu down 1
+ATLAS PASS settings 1
+ATLAS PASS settings back 1
+ATLAS PASS keyboard actions 1
+ATLAS FAIL switch keyboard 1
+ATLAS PASS back 1
+ATLAS PASS start 1
+ATLAS PASS review 1
+ATLAS PASS resume pause menu 1
+ATLAS PASS clock start
+ATLAS PASS pause
+ATLAS PASS red warning time
+ATLAS PASS time up
+ATLAS PASS lesson freeze 1
+ATLAS PASS one canvas 1
+ATLAS PASS stick dead zone 1
+ATLAS PASS Xbox bindings 1
+ATLAS FAIL pad prompt 1
+ATLAS PASS Xbox next 1
+ATLAS PASS Xbox back 1
+ATLAS FAIL PlayStation jump icon and square use 1
+ATLAS PASS gamepad skip and start 1
+ATLAS PASS gamepad pause 1
+ATLAS PASS menu down 1
+ATLAS PASS settings 1
+ATLAS PASS settings back 1
+ATLAS PASS keyboard actions 1
+ATLAS FAIL switch keyboard 1
+ATLAS PASS back 1
+ATLAS PASS start 1
+ATLAS PASS review 1
+ATLAS PASS resume pause menu 1
+ATLAS PASS retry
+ATLAS PASS sprint
+ATLAS PASS jump height, no double jump, landing
+ATLAS PASS walk 0,1
+ATLAS PASS walk 0,7.6
+ATLAS PASS walk -1.21,8.86
+ATLAS PASS milk hint
+ATLAS PASS E bottle
+ATLAS PASS holding milk
+ATLAS PASS walk 0,7.6
+ATLAS PASS walk 0,-1.6
+ATLAS PASS walk 4.5,-1.6
+ATLAS PASS walk 4.5,-5.45
+ATLAS PASS walk 6,-5.45
+ATLAS PASS walk 12.45,-5.45
+ATLAS PASS walk 12.45,-1.4
+ATLAS PASS walk 12.45,-5.45
+ATLAS PASS walk 6,-5.45
+ATLAS PASS walk 12.45,-5.45
+ATLAS PASS walk 12.45,-1.4
+ATLAS PASS walk 5,-1.4
+ATLAS PASS walk -2.75,-1.4
+ATLAS PASS walk -2.75,2.5
+ATLAS PASS walk -2.75,4.59
+ATLAS PASS no milk no feeding
+ATLAS PASS wall prevents feeding
+ATLAS PASS feed hint
+ATLAS PASS feed moved baby off centre
+ATLAS PASS fed stops clock
+ATLAS Scene JANB_Adv_Level1_VisualEdit
+ATLAS PASS completion panel 1
+ATLAS PASS lesson freeze 2
+ATLAS PASS one canvas 2
+ATLAS PASS stick dead zone 2
+ATLAS PASS Xbox bindings 2
+ATLAS FAIL pad prompt 2
+ATLAS PASS Xbox next 2
+ATLAS PASS Xbox back 2
+ATLAS FAIL PlayStation jump icon and square use 2
+ATLAS PASS gamepad skip and start 2
+ATLAS PASS gamepad pause 2
+ATLAS PASS menu down 2
+ATLAS PASS settings 2
+ATLAS PASS settings back 2
+ATLAS PASS keyboard actions 2
+ATLAS FAIL switch keyboard 2
+ATLAS PASS back 2
+ATLAS PASS start 2
+ATLAS PASS review 2
+ATLAS PASS resume pause menu 2
+ATLAS PASS E sling
+ATLAS PASS launch
+ATLAS PASS physical collision before repeated hit
+ATLAS PASS one target credit
+ATLAS PASS travel lift
+ATLAS PASS E mallKey
+ATLAS PASS travel inbound
+ATLAS PASS all zones
+ATLAS PASS kotarou hidden during FPS 2
+ATLAS Scene JANB_Adv_Level2
+ATLAS PASS completion panel 2
+ATLAS PASS lesson freeze 3
+ATLAS PASS one canvas 3
+ATLAS PASS stick dead zone 3
+ATLAS PASS Xbox bindings 3
+ATLAS FAIL pad prompt 3
+ATLAS PASS Xbox next 3
+ATLAS PASS Xbox back 3
+ATLAS FAIL PlayStation jump icon and square use 3
+ATLAS PASS gamepad skip and start 3
+ATLAS PASS gamepad pause 3
+ATLAS PASS menu down 3
+ATLAS PASS settings 3
+ATLAS PASS settings back 3
+ATLAS PASS keyboard actions 3
+ATLAS FAIL switch keyboard 3
+ATLAS PASS back 3
+ATLAS PASS start 3
+ATLAS PASS review 3
+ATLAS PASS resume pause menu 3
+ATLAS PASS freight spawn
+ATLAS PASS search dock
+ATLAS PASS walk dock (35.00, 0.00, 27.00)
+ATLAS PASS walk dock (35.00, 0.00, 0.00)
+ATLAS PASS walk dock (31.00, 0.00, 0.00)
+ATLAS PASS found gate
+ATLAS PASS walk dock (25.00, 0.00, 0.00)
+ATLAS PASS enter factory
+ATLAS PASS walk dock (20.00, 0.00, 0.00)
+ATLAS PASS walk dock (20.00, 0.00, 7.00)
+ATLAS PASS Factory approach
+ATLAS PASS Street to factory corridor
+ATLAS PASS Factory back to street
+ATLAS PASS Freight stairs
+ATLAS PASS Downstairs
+ATLAS PASS robot count
+ATLAS PASS heavy hit
+ATLAS PASS E milk
+ATLAS PASS E focus
+ATLAS PASS pacifier
+ATLAS PASS E gemA
+ATLAS PASS E gemB
+ATLAS PASS E gemC
+ATLAS PASS control room
+ATLAS PASS E fix
+ATLAS PASS E portal
+ATLAS PASS kotarou hidden during FPS 3
+ATLAS Scene JANB_Adv_Level3_VisualEdit
+ATLAS PASS completion panel 3
+ATLAS PASS lesson freeze 4
+ATLAS PASS one canvas 4
+ATLAS PASS stick dead zone 4
+ATLAS PASS Xbox bindings 4
+ATLAS FAIL pad prompt 4
+ATLAS PASS Xbox next 4
+ATLAS PASS Xbox back 4
+ATLAS FAIL PlayStation jump icon and square use 4
+ATLAS PASS gamepad skip and start 4
+ATLAS PASS gamepad pause 4
+ATLAS PASS menu down 4
+ATLAS PASS settings 4
+ATLAS PASS settings back 4
+ATLAS PASS keyboard actions 4
+ATLAS FAIL switch keyboard 4
+ATLAS PASS back 4
+ATLAS PASS start 4
+ATLAS PASS review 4
+ATLAS PASS resume pause menu 4
+ATLAS PASS Courtyard holes 0
+ATLAS PASS Crypt holes 0
+ATLAS PASS High bridge holes 0
+ATLAS PASS Castle holes 0
+ATLAS PASS Gallery holes 0
+ATLAS PASS E sling
+ATLAS PASS travel sky
+ATLAS PASS Gallery crossing
+ATLAS PASS travel inbound
+ATLAS PASS E starKey
+ATLAS PASS E moonKey
+ATLAS PASS royal gate
+ATLAS PASS travel crypt
+ATLAS PASS E seal
+ATLAS PASS travel cryptBack
+ATLAS PASS throne unlock
+ATLAS PASS boss phase 2
+ATLAS PASS boss phase 3 and ring
+ATLAS PASS boss defeat
+ATLAS PASS kotarou hidden during FPS 4
+ATLAS Scene JANB_Adv_Level4
+ATLAS PASS completion panel 4
+ATLAS Scene JANB_Ending

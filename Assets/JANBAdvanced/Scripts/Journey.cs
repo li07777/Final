@@ -5,7 +5,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
-using Controls=JANBComplete.JANBInput;
+
 
 namespace Starlight
 {
@@ -44,8 +44,9 @@ namespace Starlight
         const float Gravity=20f;
         float jumpRequestUntil=-1;
         float pitch, gravity, noticeEnd, fade, stepClock;
-        string notice="", prompt="", story="";
-        bool paused, failed, transition, credits;
+        System.Func<string> notice;
+        string prompt="", story="";
+        bool paused, failed, transition;
         int selected=1;
         static readonly string[] Modes={"簡單","普通","困難"};
         static readonly string[] Titles={"只是個普通寶寶","溫馨的家","星光購物中心","失控玩具工廠","夢幻玩具城堡","回到現實"};
@@ -65,7 +66,7 @@ namespace Starlight
         void Start()
         {
             Time.timeScale=1;
-            AudioListener.volume=PlayerPrefs.GetFloat("Starlight.volume",.65f);
+            AudioListener.volume=1;
             selected=Mathf.Clamp(PlayerPrefs.GetInt("Starlight.mode",1),0,2);
             view=Camera.main;
             player=FindAnyObjectByType<CharacterController>();
@@ -73,6 +74,7 @@ namespace Starlight
             sun.transform.rotation=Quaternion.Euler(53,-27,0);
             RenderSettings.ambientMode=UnityEngine.Rendering.AmbientMode.Flat;
             RenderSettings.ambientLight=level==2 || level==3?new Color(.55f,.49f,.78f):new Color(.83f,.76f,.75f);
+            Connect();
             SetupUI();
             SetupSound();
             fade=1;
@@ -80,6 +82,7 @@ namespace Starlight
             {
                 Lock(false);
                 state=carry??Read()??new QuestState();
+                OpenPanel(level==5?Panel.End:Panel.Home);
                 view.transform.LookAt(new Vector3(0,1,0));
                 return;
             }
@@ -92,10 +95,15 @@ namespace Starlight
             if(state.hp<=0) state.hp=rules.health;
             player.enabled=false;
             // Preserve quest flags from the old, detached industrial street.
-            if(level==3 && state.factoryRevision==0)
+            if(level==3 && state.factoryRevision<2)
             {
-                if(state.spawn.x>30 || state.spawn.y<-.5f) state.spawn=player.transform.position;
-                state.factoryRevision=1;
+                if(state.spawn.x>30 || state.spawn.y<-.5f || !resume)
+                {
+                    state.spawn=player.transform.position;
+                    state.facingSaved=false;
+                }
+                else {Mark("entrance");Mark("inside");}
+                state.factoryRevision=2;
             }
             if(House && !state.walnutHouse)
             {
@@ -118,7 +126,7 @@ namespace Starlight
                 if(House)
                 {
                     SetupCareHand();
-                    BuildChallenge();
+                    remaining=state.houseSeconds>0?Mathf.Min(state.houseSeconds,challengeSeconds):challengeSeconds;
                     babyParts=baby.visual.GetComponentsInChildren<Renderer>();
                     cot=baby.transform.parent.Find("Cot");
                     var box=baby.GetComponent<BoxCollider>();
@@ -140,7 +148,8 @@ namespace Starlight
             if(resume || fromMall) avatar.gameObject.SetActive(false);
             else StartCoroutine(Reveal(avatar));
             if(held) held.gameObject.SetActive(Equipped && !intro);
-            Tell(fromMall ? "沿黃線直走，到路口拿奶瓶，再上貨運平台拿奶嘴。" : Openings[level],6);
+            BuildHud();
+            if(!intro) Welcome();
             if(!resume && (level!=1 || !PlayerPrefs.HasKey(SaveKey))) Store();
         }
         // The original controllers animate a unit-scale rig, leaving Visual offsets editable.
@@ -166,12 +175,13 @@ namespace Starlight
                 camera.localPosition=level==4?Vector3.Lerp(new Vector3(0,10,-2),eye,a)
                     :Vector3.Lerp(new Vector3(1.25f,1.64f,1.75f),new Vector3(0,1.58f,1.5f),a);
                 camera.LookAt(level==4?player.transform.position+Vector3.forward*60+Vector3.up*15:avatar.position+Vector3.up*.22f);
-                if(Controls.Use() || Controls.Click()) break;
+                if(actions["Confirm"].WasPressedThisFrame() || actions["Fire"].WasPressedThisFrame()) break;
                 yield return null;
             }
             avatar.gameObject.SetActive(false);
             camera.SetLocalPositionAndRotation(eye,Quaternion.identity);
             intro=false;
+            Welcome();
         }
         static QuestState Read() => PlayerPrefs.HasKey(SaveKey)?JsonUtility.FromJson<QuestState>(PlayerPrefs.GetString(SaveKey)):null;
         void Store()
@@ -197,12 +207,14 @@ namespace Starlight
         {
             Time.timeScale=1;
             Lock(false);
-            if(meter) Destroy(meter.sprite);
+            Disconnect();
             if(card) Destroy(card);
+            if(border) Destroy(border);
+            if(rim) Destroy(rim);
             CleanupUI();
             if(tone) Destroy(tone);
         }
-        static string SceneName(int n) => n==1?"JANB_Adv_Level1_VisualEdit":n==0?"JANB_MainMenu":n==5?"JANB_Ending":"JANB_Adv_Level"+n;
+        static string SceneName(int n) => n==1?"JANB_Adv_Level1_VisualEdit":n==3?"JANB_Adv_Level3_VisualEdit":n==0?"JANB_MainMenu":n==5?"JANB_Ending":"JANB_Adv_Level"+n;
         static string ScenePath(int n) => "Assets/JANBAdvanced/Scenes/"+SceneName(n)+".unity";
 
         static AsyncOperation OpenFactory()
@@ -270,32 +282,25 @@ namespace Starlight
         void Pause(bool on)
         {
             paused=on;
-            if(House) DrawClock();
-            Time.timeScale=on?0:1;
-            Lock(!on);
+            OpenPanel(on?Panel.Pause:Panel.Play);
         }
-        void Tell(string text,float seconds=2.6f){notice=text;noticeEnd=Time.time+seconds;}
+        void Tell(string text,float seconds=2.6f)=>Tell(()=>text,seconds);
+        void Tell(System.Func<string> text,float seconds=2.6f){notice=text;noticeEnd=Time.time+seconds;}
         void Update()
         {
-            if(!transition) fade=Mathf.MoveTowards(fade,0,Time.unscaledDeltaTime*1.6f);
-            if(level==0 || level==5) { MenuInput(); return; }
-            if(transition || intro) return;
-            if(tutorial || timeUp){ChallengeInput();return;}
-            if(failed)
-            {
-                if(Controls.Restart() || Controls.Use()) Retry();
-                return;
-            }
-            if(Controls.Escape() || Gamepad.current?.startButton.wasPressedThisFrame==true)
-            {
-                Pause(!paused);
-                return;
-            }
-            if(paused){MenuInput();return;}
+            try { RunFrame(); }
+            finally { pressed.Clear(); }
+        }
+        void RunFrame()
+        {
+            if(intro) return;
+            if(panel!=Panel.Play){PanelInput();return;}
+            if(transition || failed || timeUp) return;
+            if(Down("Pause")) { Pause(true); return; }
             if(House){TickClock(Time.deltaTime);if(timeUp)return;}
             if(Cursor.lockState!=CursorLockMode.Locked)
             {
-                if(Controls.Click() || Controls.Use()) Lock(true);
+                if(Pad || Down("Fire") || Down("Interact")) Lock(true);
                 return;
             }
             state.elapsed+=Time.deltaTime;
@@ -318,33 +323,19 @@ namespace Starlight
                 Warp(state.spawn);
                 gravity=0;
             }
-            Move();
+            ReadMovement();
+            if(level==3) ExploreDock();
             TickLevel();
             if(!Active) return;
             if(held) held.gameObject.SetActive(Equipped);
             if(level>=3)
             {
-                if(Controls.BuffMilk()) Buff(true);
-                if(Controls.BuffPacifier()) Buff(false);
+                if(Down("Power")) Buff(true);
+                if(Down("Focus")) Buff(false);
             }
-            if(Equipped && Controls.Fire()) Shoot();
-            Interact(Controls.Use());
+            if(Equipped && Held("Fire")) Shoot();
+            Interact(Down("Interact"));
         }
-        void Move()
-        {
-            var root=player.transform;
-            var look=Controls.Look();
-            root.Rotate(Vector3.up,look.x*.115f);
-            pitch=Mathf.Clamp(pitch-look.y*.115f,-76,76);
-            view.transform.localRotation=Quaternion.Euler(pitch,0,0);
-            var keys=Keyboard.current;
-            var pad=Gamepad.current;
-            bool sprint=keys?.leftShiftKey.isPressed==true || keys?.rightShiftKey.isPressed==true ||
-                        pad?.leftStickButton.isPressed==true;
-            bool jump=keys?.spaceKey.wasPressedThisFrame==true || pad?.buttonWest.wasPressedThisFrame==true;
-            MoveBody(Controls.Move(),sprint,jump);
-        }
-
         void MoveBody(Vector2 move,bool sprint,bool jump)
         {
             var root=player.transform;
@@ -375,6 +366,7 @@ namespace Starlight
         {
             foreach(var p in points.Values)
             {
+                if(level==3 && p.kind=="passage"){p.gameObject.SetActive(false);continue;}
                 if(p.kind=="door" || p.kind=="drawer")
                 {
                     bool open=p.kind=="drawer"?Has(p.key):Has(p.requires);
@@ -450,6 +442,7 @@ namespace Starlight
         void Interact(bool pressed)
         {
             prompt="";
+            if(level==3 && !Has("inside"))return;
             Landmark p;
             if(House && !Has("bottle") && InReach(points["bottle"])) p=points["bottle"];
             else if(House && InReach(points["baby"])) p=points["baby"];
@@ -463,7 +456,7 @@ namespace Starlight
             {
                 if(p.key=="nursery" && !p.unlocked)
                 {
-                    prompt="E  /  A    打開嬰兒房門";
+                    prompt=UseKey+"  打開嬰兒房門";
                     if(pressed){Mark("nurseryOpen");Refresh();}
                 }
                 else prompt=p.unlocked?"":"尚未解鎖  /  "+Objective();
@@ -471,22 +464,22 @@ namespace Starlight
             }
             if(p.kind=="passage")
             {
-                prompt="E  /  "+p.label;
+                prompt=UseKey+"   /   "+p.label;
                 if(!Has(p.lockFlag)){prompt="尚未解鎖  /  "+Objective();return;}
                 if(!pressed) return;
                 Travel(p);
                 return;
             }
             if(Has(p.key)) return;
-            prompt=House && p.key=="bottle" ? "按 E 拿取奶瓶" :
-                House && p.key=="baby" ? (Has("bottle")?"按 E 餵奶":"先到一樓廚房拿奶瓶") :
-                "E  /  A    "+p.label;
+            prompt=House && p.key=="bottle" ? "按 "+UseKey+" 拿取奶瓶" :
+                House && p.key=="baby" ? (Has("bottle")?"按 "+UseKey+" 餵奶":"先到一樓廚房拿奶瓶") :
+                UseKey+"   /   "+p.label;
             if(!pressed) return;
             if(p.key=="baby")
             {
                 if(!Has("bottle")) { Tell("先找到奶瓶，再來餵奶。"); return; }
                 if(!Mark("fed")) return;
-                if(House){feedAt=Time.time;DrawClock();}
+                if(House){feedAt=Time.time;}
                 p.Animate("Drink");
                 StartCoroutine(Bounce(p.visual));
                 StartCoroutine(Giggle());
@@ -502,15 +495,17 @@ namespace Starlight
             else
             {
                 Mark(p.key);
+                if(p.key.StartsWith("gem")) Tell(Gems==3?"✓ 三顆水晶集齊！前往中央控制室":$"✓ 能源水晶 {Gems}/3，還差 {3-Gems} 顆");
+                if(p.key.EndsWith("Key")) Tell("✓ 已取得鑰匙！"+(level==2?"前往地下遊戲區入口":"查看下一個目標"));
                 if(p.key.StartsWith("badge")){state.badges++;Tell("收藏徽章  "+state.badges+" / 6");}
                 if(House && p.key=="bottle") pickupAt=Time.time;
                 if(p.key=="bottle") Tell(House?"拿到奶瓶了！走樓梯到二樓嬰兒房。":"拿到奶瓶了！回到寶寶旁按 E 餵奶。");
                 if(p.key=="agent") Tell("特工證件 007：偽裝身份，普通寶寶。");
                 if(p.key=="rattle") state.mood=100;
                 if(p.key=="heal") state.hp=rules.health;
-                if(p.key=="milk" || p.key=="focus") Tell("按 1 / LB 增強力量，2 / RB 提升專注。");
-                if(p.key=="sling") Tell("滑鼠左鍵 / RT 發射。瞄準發光圓環！");
-                if(p.key=="fix") {Tell("能源恢復！穿過星星傳送門。");sun.intensity=1.7f;}
+                if(p.key=="milk" || p.key=="focus") Tell(()=>"按 "+PowerKey+" 增強力量，"+FocusKey+" 提升專注。");
+                if(p.key=="sling") Tell(()=>""+AimKey+" 瞄準，"+FireKey+" 發射！");
+                if(p.key=="fix") {Tell("能源恢復！前往城堡出口。");sun.intensity=1.7f;}
             }
             Award(p);
         }
@@ -530,7 +525,7 @@ namespace Starlight
                     if(Enumerable.Range(0,rules.Count(i)).All(j=>Has("target"+i+"_"+j)) && Mark("zone"+i))
                     {
                         milestone=true;
-                        Tell("試煉完成！   "+Objective());
+                        Tell(()=>"試煉完成！   "+Objective());
                         if(i==2) trial=-1;
                     }
                 }
@@ -563,9 +558,15 @@ namespace Starlight
             state.stars+=rating;
             story=new[]{"","餵奶完成！寶寶睡著了，夢裡的購物中心亮了起來。","四區挑戰完成！","水晶亮了。城堡傳來泰迪國王的求救聲。","封印解除，玩具世界恢復了色彩。"}[level];
             story+="    評分  "+rating+" / 3";
+            Sound(1.45f);
+            if(level!=2) Spark(exit.transform.position,true);
+            Tell("任務完成",1.25f);
+            yield return new WaitForSecondsRealtime(1.25f);
+            OpenPanel(Panel.Complete);
+            while(panel==Panel.Complete)yield return null;
+            if(panel!=Panel.Play)yield break;
             if(level==2)
             {
-                // Let the last hit register visually before the power fails.
                 yield return new WaitForSecondsRealtime(.7f);
                 var factory=OpenFactory();
                 if(factory==null)
@@ -596,8 +597,7 @@ namespace Starlight
                 factory.allowSceneActivation=true;
                 yield break;
             }
-            else { Sound(1.45f);Spark(exit.transform.position,true); }
-            if(level==1 || level==4) yield return new WaitForSeconds(1.25f);
+
             for(float t=0;t<3;t+=Time.deltaTime)
             {
                 fade=Mathf.Clamp01(t/2.4f);

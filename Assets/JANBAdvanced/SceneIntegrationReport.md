@@ -1,3 +1,5 @@
+> 最新四關教學、操作對照、測試限制及第三關新路線請見 [FieldGuide](Documentation~/FieldGuide/README.md)。下方保留先前版本的整合紀錄。
+
 # Walnut Gallery 雙層住宅
 
 第一關使用 `Assets/JANBAdvanced/Scenes/JANB_Adv_Level1_VisualEdit.unity`。Assets 根目錄的同名副本同步，Build 只載入前者。上一版可從 Git 提交 `2fc8e73` 取回。以下舊紀錄的住宅位置與路線已更新。

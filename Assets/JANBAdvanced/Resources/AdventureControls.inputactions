@@ -1,0 +1,413 @@
+{
+  "name": "AdventureControls",
+  "maps": [
+    {
+      "name": "Adventure",
+      "id": "4498ae4d-f16d-4eb3-a678-f6b0f1933b86",
+      "actions": [
+        {
+          "name": "Move",
+          "id": "2f0e4929-f46c-4ee3-9d8d-19d2490f3a4d",
+          "type": "Value",
+          "expectedControlType": "Vector2"
+        },
+        {
+          "name": "Look",
+          "id": "2a6fb246-5dd7-446b-b3d7-7051bc34ddd8",
+          "type": "Value",
+          "expectedControlType": "Vector2"
+        },
+        {
+          "name": "Turn",
+          "id": "3815e2fe-bc8a-4687-9a71-4f96e0871793",
+          "type": "Value",
+          "expectedControlType": "Vector2"
+        },
+        {
+          "name": "Navigate",
+          "id": "4de348b4-58d8-47cb-8a84-f937560ef94a",
+          "type": "Value",
+          "expectedControlType": "Vector2"
+        },
+        {
+          "name": "Sprint",
+          "id": "616de480-349f-48e8-b764-e0ddd0e76563",
+          "type": "Button",
+          "expectedControlType": "Button"
+        },
+        {
+          "name": "Jump",
+          "id": "add96c96-90a6-4e5b-9068-d918c82217fb",
+          "type": "Button",
+          "expectedControlType": "Button"
+        },
+        {
+          "name": "Interact",
+          "id": "4b7246fd-0bf4-4705-9b01-333a509aa276",
+          "type": "Button",
+          "expectedControlType": "Button"
+        },
+        {
+          "name": "Pause",
+          "id": "7fddf336-3fc9-4dc4-8ca2-dcb82da3c9da",
+          "type": "Button",
+          "expectedControlType": "Button"
+        },
+        {
+          "name": "Power",
+          "id": "32d9ce33-a5d2-42f8-8100-a5d49dc6ffa5",
+          "type": "Button",
+          "expectedControlType": "Button"
+        },
+        {
+          "name": "Focus",
+          "id": "9b8755af-491d-49b1-9834-df7453eb2298",
+          "type": "Button",
+          "expectedControlType": "Button"
+        },
+        {
+          "name": "Confirm",
+          "id": "e142cfe9-bd3f-4afb-bcc0-a2229bcd36a8",
+          "type": "Button",
+          "expectedControlType": "Button"
+        },
+        {
+          "name": "Back",
+          "id": "635a0cca-3507-43d4-af6f-1669f28e87b6",
+          "type": "Button",
+          "expectedControlType": "Button"
+        },
+        {
+          "name": "Skip",
+          "id": "30ad80e3-3f60-4b8d-accb-11ce89981e19",
+          "type": "Button",
+          "expectedControlType": "Button"
+        },
+        {
+          "name": "Retry",
+          "id": "38d75fa9-310e-42dc-afc8-5a137989ea8d",
+          "type": "Button",
+          "expectedControlType": "Button"
+        },
+        {
+          "name": "Fire",
+          "id": "bee391af-0e81-4258-bd7a-8546b6d16f05",
+          "type": "Button",
+          "expectedControlType": "Button"
+        },
+        {
+          "name": "Aim",
+          "id": "98459e4d-ed51-4e42-a36c-37d3ef10ddf2",
+          "type": "Button",
+          "expectedControlType": "Button"
+        }
+      ],
+      "bindings": [
+        {
+          "action": "Move",
+          "path": "2DVector",
+          "id": "696bf773-d6f0-4982-89ad-0e61dfb420da",
+          "isComposite": true,
+          "name": "Keys"
+        },
+        {
+          "action": "Move",
+          "path": "<Keyboard>/w",
+          "id": "27291c36-695a-4afc-b03c-cfab4ac3757b",
+          "name": "up",
+          "isPartOfComposite": true
+        },
+        {
+          "action": "Move",
+          "path": "<Keyboard>/s",
+          "id": "c29928f7-6548-4d9e-a4b1-661292b4b45f",
+          "name": "down",
+          "isPartOfComposite": true
+        },
+        {
+          "action": "Move",
+          "path": "<Keyboard>/a",
+          "id": "ac593e54-ea2b-4c9c-aae5-fbae5860e680",
+          "name": "left",
+          "isPartOfComposite": true
+        },
+        {
+          "action": "Move",
+          "path": "<Keyboard>/d",
+          "id": "e3eefae1-f619-4f81-8d4c-7da809df610a",
+          "name": "right",
+          "isPartOfComposite": true
+        },
+        {
+          "action": "Move",
+          "path": "<Gamepad>/leftStick",
+          "id": "41671f85-7286-4f73-b2ed-0e163a8a94c6",
+          "processors": "stickDeadzone(min=0.17,max=0.96)"
+        },
+        {
+          "action": "Look",
+          "path": "<Mouse>/delta",
+          "id": "8618abe2-ee2f-4c0c-8f84-7d538f2601aa",
+          "processors": ""
+        },
+        {
+          "action": "Turn",
+          "path": "<Gamepad>/rightStick",
+          "id": "b4130b7e-4341-448c-bb26-d9b42543c4de",
+          "processors": "stickDeadzone(min=0.17,max=0.96)"
+        },
+        {
+          "action": "Navigate",
+          "path": "2DVector",
+          "id": "ba74b218-fe7e-4c0d-8ce6-a7781b904271",
+          "isComposite": true,
+          "name": "Keys"
+        },
+        {
+          "action": "Navigate",
+          "path": "<Keyboard>/upArrow",
+          "id": "4549f1ef-7777-4fc1-a902-ac1de15e3143",
+          "name": "up",
+          "isPartOfComposite": true
+        },
+        {
+          "action": "Navigate",
+          "path": "<Keyboard>/downArrow",
+          "id": "309fd26a-b23e-4669-a5f3-f76ba9c4f9e2",
+          "name": "down",
+          "isPartOfComposite": true
+        },
+        {
+          "action": "Navigate",
+          "path": "<Keyboard>/leftArrow",
+          "id": "f0571974-7056-4a71-ab7d-e00bdfa4d9ca",
+          "name": "left",
+          "isPartOfComposite": true
+        },
+        {
+          "action": "Navigate",
+          "path": "<Keyboard>/rightArrow",
+          "id": "c0be9e75-eec3-4f99-8581-1c46ec581a8e",
+          "name": "right",
+          "isPartOfComposite": true
+        },
+        {
+          "action": "Navigate",
+          "path": "2DVector",
+          "id": "d4f76432-265c-448d-a0b7-ea0cb4b2381e",
+          "isComposite": true,
+          "name": "Keys"
+        },
+        {
+          "action": "Navigate",
+          "path": "<Keyboard>/w",
+          "id": "a813c9aa-69a3-471e-95b6-45b4aac7616f",
+          "name": "up",
+          "isPartOfComposite": true
+        },
+        {
+          "action": "Navigate",
+          "path": "<Keyboard>/s",
+          "id": "ed40bf95-3d58-4678-bbe6-feb2c7691d2e",
+          "name": "down",
+          "isPartOfComposite": true
+        },
+        {
+          "action": "Navigate",
+          "path": "<Keyboard>/a",
+          "id": "fa98e489-e57e-4c95-8734-556ea74a95ea",
+          "name": "left",
+          "isPartOfComposite": true
+        },
+        {
+          "action": "Navigate",
+          "path": "<Keyboard>/d",
+          "id": "7237b348-b281-4c4d-859a-d7c0d28e9eaf",
+          "name": "right",
+          "isPartOfComposite": true
+        },
+        {
+          "action": "Navigate",
+          "path": "<Gamepad>/dpad",
+          "id": "d47c18a4-196a-4420-80cd-1831f9f30a8e",
+          "processors": ""
+        },
+        {
+          "action": "Navigate",
+          "path": "<Gamepad>/leftStick",
+          "id": "0b198599-ff51-40e4-bbdf-6639c3df9c57",
+          "processors": "stickDeadzone(min=0.17,max=0.96)"
+        },
+        {
+          "action": "Sprint",
+          "path": "<Keyboard>/leftShift",
+          "id": "fdc3f0c8-b368-4ae0-82d2-bb72b9125e55",
+          "processors": ""
+        },
+        {
+          "action": "Sprint",
+          "path": "<Keyboard>/rightShift",
+          "id": "767d8b0a-00b2-4fd2-a7be-da229c7ebbca",
+          "processors": ""
+        },
+        {
+          "action": "Sprint",
+          "path": "<Gamepad>/leftStickPress",
+          "id": "4a074be4-374c-4df6-b74c-1d665c7678de",
+          "processors": ""
+        },
+        {
+          "action": "Jump",
+          "path": "<Keyboard>/space",
+          "id": "b6c6ac5f-8364-4c9a-9325-0dcc915871eb",
+          "processors": ""
+        },
+        {
+          "action": "Jump",
+          "path": "<Gamepad>/buttonSouth",
+          "id": "4e390694-a914-4238-9d74-4e3a03f26977",
+          "processors": ""
+        },
+        {
+          "action": "Interact",
+          "path": "<Keyboard>/e",
+          "id": "f9aa42a8-ecd2-42f6-9747-9475e59c3b86",
+          "processors": ""
+        },
+        {
+          "action": "Interact",
+          "path": "<Gamepad>/buttonWest",
+          "id": "7efc9369-e23c-48cf-a2ef-b70d1626005f",
+          "processors": ""
+        },
+        {
+          "action": "Pause",
+          "path": "<Keyboard>/escape",
+          "id": "a07f772c-8b61-4c6b-be6a-b88b3b504bb3",
+          "processors": ""
+        },
+        {
+          "action": "Pause",
+          "path": "<Gamepad>/start",
+          "id": "84498922-2748-4477-b7c4-830036880026",
+          "processors": ""
+        },
+        {
+          "action": "Power",
+          "path": "<Keyboard>/1",
+          "id": "be934f32-346f-4eb3-838d-82940ffbc2ab",
+          "processors": ""
+        },
+        {
+          "action": "Power",
+          "path": "<Gamepad>/leftShoulder",
+          "id": "831dec33-b0b6-4159-9c6c-49a6931398c8",
+          "processors": ""
+        },
+        {
+          "action": "Focus",
+          "path": "<Keyboard>/2",
+          "id": "d56723dd-d240-47c6-80d8-5632b35b94a6",
+          "processors": ""
+        },
+        {
+          "action": "Focus",
+          "path": "<Gamepad>/rightShoulder",
+          "id": "4b0f5ee9-0440-4601-9bdf-e76e1d78adc6",
+          "processors": ""
+        },
+        {
+          "action": "Confirm",
+          "path": "<Keyboard>/enter",
+          "id": "5227c1bb-1ec5-4f71-8142-a36e186b1bc5",
+          "processors": ""
+        },
+        {
+          "action": "Confirm",
+          "path": "<Keyboard>/space",
+          "id": "16ce3534-7bb7-40fb-bf0a-e354514ca508",
+          "processors": ""
+        },
+        {
+          "action": "Confirm",
+          "path": "<Keyboard>/e",
+          "id": "dd81a3e6-f3f1-4ecf-86f6-e51113aa7c59",
+          "processors": ""
+        },
+        {
+          "action": "Confirm",
+          "path": "<Gamepad>/buttonSouth",
+          "id": "626b3cae-ac91-400b-8c57-e8138771e96c",
+          "processors": ""
+        },
+        {
+          "action": "Back",
+          "path": "<Keyboard>/escape",
+          "id": "d8762aec-62b3-4d86-bfd1-6d86a385483d",
+          "processors": ""
+        },
+        {
+          "action": "Back",
+          "path": "<Keyboard>/backspace",
+          "id": "86c3407a-9ea6-4dad-8b10-da5558aa7b1e",
+          "processors": ""
+        },
+        {
+          "action": "Back",
+          "path": "<Gamepad>/buttonEast",
+          "id": "992ed3df-6366-4e17-add8-6cffb98e82e4",
+          "processors": ""
+        },
+        {
+          "action": "Skip",
+          "path": "<Keyboard>/tab",
+          "id": "3c7580fa-9009-4be1-9453-66ade8636339",
+          "processors": ""
+        },
+        {
+          "action": "Skip",
+          "path": "<Gamepad>/buttonNorth",
+          "id": "c54f9de2-6bab-4aba-8b94-0cca945aaefc",
+          "processors": ""
+        },
+        {
+          "action": "Retry",
+          "path": "<Keyboard>/r",
+          "id": "71a22321-b132-4573-a2e0-d2882904af98",
+          "processors": ""
+        },
+        {
+          "action": "Retry",
+          "path": "<Gamepad>/select",
+          "id": "830e40a6-e74f-42de-b885-1de35a164aa0",
+          "processors": ""
+        },
+        {
+          "action": "Fire",
+          "path": "<Mouse>/leftButton",
+          "id": "2d69117c-5406-44ed-a717-a423a65c74dd",
+          "processors": ""
+        },
+        {
+          "action": "Fire",
+          "path": "<Gamepad>/rightTrigger",
+          "id": "d91aee90-ea59-40e8-b1b4-8943d189e102",
+          "processors": ""
+        },
+        {
+          "action": "Aim",
+          "path": "<Mouse>/rightButton",
+          "id": "becd2284-d33b-47ad-85d5-e74f6c399a1d",
+          "processors": ""
+        },
+        {
+          "action": "Aim",
+          "path": "<Gamepad>/leftTrigger",
+          "id": "52734a19-37ed-4b3a-b1bd-4a61e9f7ba66",
+          "processors": ""
+        }
+      ]
+    }
+  ],
+  "controlSchemes": []
+}

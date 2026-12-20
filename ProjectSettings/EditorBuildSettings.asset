@@ -15,8 +15,8 @@ EditorBuildSettings:
     path: Assets/JANBAdvanced/Scenes/JANB_Adv_Level2.unity
     guid: 9a4ab7acd4a76225295b4a79b727df1c
   - enabled: 1
-    path: Assets/JANBAdvanced/Scenes/JANB_Adv_Level3.unity
-    guid: 6cdc86de666aae3594ea66e9cbe8bc8c
+    path: Assets/JANBAdvanced/Scenes/JANB_Adv_Level3_VisualEdit.unity
+    guid: c0d871980748a604991fc2b259679cc9
   - enabled: 1
     path: Assets/JANBAdvanced/Scenes/JANB_Adv_Level4.unity
     guid: fcb07f38a76008efb9ecbbf2bdcad2c0

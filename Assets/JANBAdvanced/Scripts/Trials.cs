@@ -52,7 +52,7 @@ namespace Starlight
                 if(p.unlocked) p.Open(false);
                 if(p.travel>0)
                     p.transform.position=p.home+Vector3.right*(p.travel*Mathf.Sin(Time.time*(1.1f+state.mode*.6f)+p.zone));
-                if(p.kind=="robot") RobotTick(p,pos);
+                if(p.kind=="robot" && (level!=3 || Has("inside"))) RobotTick(p,pos);
                 if((p.key.StartsWith("gem") || p.key.EndsWith("Key") || p.key.StartsWith("badge")) && p.visual)
                     p.visual.localRotation=Quaternion.Euler(0,Time.time*95,0);
             }
@@ -137,7 +137,7 @@ namespace Starlight
         }
         public void Impact(Collider other,Vector3 position,bool hostile,int power)
         {
-            if(!Active) return;
+            if(!Active || (level==3 && !Has("inside"))) return;
             if(hostile)
             {
                 if(other==player) Hurt(power);
@@ -271,6 +271,7 @@ namespace Starlight
             Sound(.31f);
             if(state.hp>0) return;
             failed=true;
+            OpenPanel(Panel.Failure);
             Time.timeScale=0;
             Lock(false);
         }

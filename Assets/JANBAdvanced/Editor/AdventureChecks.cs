@@ -11,7 +11,7 @@ namespace Starlight.Editor
     public static class AdventureChecks
     {
         const string Folder="Assets/JANBAdvanced/Scenes/";
-        static readonly string[] Names={"JANB_MainMenu","JANB_Adv_Level1_VisualEdit","JANB_Adv_Level2","JANB_Adv_Level3","JANB_Adv_Level4","JANB_Ending"};
+        static readonly string[] Names={"JANB_MainMenu","JANB_Adv_Level1_VisualEdit","JANB_Adv_Level2","JANB_Adv_Level3_VisualEdit","JANB_Adv_Level4","JANB_Ending"};
         static string[] Paths => Names.Select(n=>Folder+n+".unity").ToArray();
 
         [MenuItem("Tools/Starlight/Repair Adventure Scene List")]
