@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Mode1
   m_EditorClassIdentifier:
   health: 100
-  targetCounts: {x: 2, y: 3, z: 3, w: 2}
+  targetCounts: {x: 5, y: 5, z: 5, w: 5}
   robots: 12
   bossHealth: 200
   buffSeconds: 18

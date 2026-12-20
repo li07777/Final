@@ -107,13 +107,14 @@ namespace Starlight.Editor
             Require(EditorBuildSettings.scenes.Where(s=>s.enabled).Select(s=>s.path).Take(6).SequenceEqual(Paths),"Build Profiles");
             Require(Resources.Load<TextAsset>("StarlightGlyphs"),"StarlightGlyphs");
             Require(Resources.Load<Texture2D>("Toybox/Storybook"),"Storybook");
+            var perZone=new[]{3,5,6};
             var expectedHealth=new[]{150,100,75};
             var expectedBoss=new[]{100,200,350};
             var expectedBuff=new[]{30,18,10};
             for(int i=0;i<3;i++)
             {
                 var config=Resources.Load<DifficultyConfig>("Mode"+i);
-                Require(config && config.Total==5*(i+1) && config.robots==6*(i+1),"Mode"+i);
+                Require(config && Enumerable.Range(0,4).All(z=>config.Count(z)==perZone[i]) && config.robots==6*(i+1),"Mode"+i);
                 Require(config.health==expectedHealth[i] && config.bossHealth==expectedBoss[i]
                     && Mathf.Approximately(config.buffSeconds,expectedBuff[i]),"HP or buff / Mode"+i);
             }
@@ -175,7 +176,18 @@ namespace Starlight.Editor
                         if(i>=3) Require(nodes.Any(t=>t.name=="Vault passage" && t.gameObject.activeSelf),scene.name+" passage");
                     }
                     if(i==1) Require(points["bottle"].requires=="" && points["baby"].requires=="bottle","Feeding sequence");
-                    if(i==2) Require(points.Values.Count(x=>x.kind=="target")==15 && points.ContainsKey("sling"),"Training");
+                    if(i==2)
+                    {
+                        Require(points.ContainsKey("sling"),"Training sling");
+                        for(int zone=0;zone<4;zone++)
+                            for(int slot=0;slot<perZone.Max();slot++)
+                            {
+                                string id="target"+zone+"_"+slot;
+                                Require(points.TryGetValue(id,out var target) && target.kind=="target" &&
+                                    target.zone==zone && target.slot==slot &&
+                                    target.requires==(zone==0?"sling":"zone"+(zone-1)),id);
+                            }
+                    }
                     if(i==3) Require(points.Values.Count(x=>x.kind=="robot")==18 && points.ContainsKey("portal"),"Factory");
                     if(i==4) Require(points.ContainsKey("king") && points.ContainsKey("sling") && points.ContainsKey("restore"),"Castle");
                     Debug.Log($"Starlight {scene.name} checked {nodes.Length} transforms, {points.Count} landmarks");

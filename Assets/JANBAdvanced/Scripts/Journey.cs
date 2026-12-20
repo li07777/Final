@@ -149,7 +149,15 @@ namespace Starlight
                 points["king"].hp=rules.bossHealth;
                 if(!Has("king")) state.flags.RemoveAll(id=>id=="phase3" || id=="shieldL" || id=="shieldR" || id.StartsWith("guard"));
             }
-            if(level==2 && !Has("zone2")) state.flags.RemoveAll(id=>id.StartsWith("target2_"));
+            if(level==2)
+            {
+                // Preserve completed ranges when resuming a save from the smaller layout.
+                for(int zone=0;zone<4;zone++)
+                    if(Has("zone"+zone))
+                        for(int slot=0;slot<rules.Count(zone);slot++)
+                            Mark("target"+zone+"_"+slot);
+                if(!Has("zone2"))state.flags.RemoveAll(id=>id.StartsWith("target2_"));
+            }
             if(level==3 && Has("fix")) sun.intensity=1.7f;
             Refresh(true);
             Lock(true);
