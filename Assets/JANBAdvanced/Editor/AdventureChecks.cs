@@ -107,6 +107,17 @@ namespace Starlight.Editor
             Require(EditorBuildSettings.scenes.Where(s=>s.enabled).Select(s=>s.path).Take(6).SequenceEqual(Paths),"Build Profiles");
             Require(Resources.Load<TextAsset>("StarlightGlyphs"),"StarlightGlyphs");
             Require(Resources.Load<Texture2D>("Toybox/Storybook"),"Storybook");
+            foreach(string id in new[]{"Heart","Star"})
+            {
+                var mesh=Resources.Load<GameObject>("Toybox/"+id)?.GetComponentInChildren<MeshFilter>(true)?.sharedMesh;
+                Require(mesh && mesh.vertexCount>0 && mesh.bounds.size.magnitude>0,"FX mesh "+id);
+            }
+            var gate=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/JANBAdvanced/Prefabs/portal_animation_perfect_loop.prefab");
+            var ring=gate?.GetComponentInChildren<MeshFilter>(true)?.sharedMesh;
+            var effect=gate?.GetComponentInChildren<MeshRenderer>(true)?.sharedMaterial;
+            var animationData=Resources.Load<TextAsset>("PortalLoop");
+            Require(ring && ring.isReadable && animationData && animationData.bytes.Length==250*ring.vertexCount*3,"PortalLoop frames");
+            Require(effect && effect.shader && effect.shader.name=="JANB/PortalLoop" && !ShaderUtil.ShaderHasError(effect.shader),"PortalLoop shader");
             var perZone=new[]{3,5,6};
             var expectedHealth=new[]{150,100,75};
             var expectedBoss=new[]{100,200,350};
@@ -211,7 +222,7 @@ namespace Starlight.Editor
             if(!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             string destination=EditorUtility.SaveFilePanel("Windows x64", "", "JustANormalBaby", "exe");
             if(string.IsNullOrEmpty(destination)) return;
-            var result=BuildPipeline.BuildPlayer(Paths,destination,BuildTarget.StandaloneWindows64,BuildOptions.None);
+            var result=BuildPipeline.BuildPlayer(Paths,destination,BuildTarget.StandaloneWindows64,BuildOptions.CleanBuildCache);
             Require(result.summary.result==BuildResult.Succeeded,"Windows x64");
         }
     }

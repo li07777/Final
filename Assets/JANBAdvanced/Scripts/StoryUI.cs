@@ -121,32 +121,62 @@ namespace Starlight
             speaker.pitch=pitchValue;
             speaker.PlayOneShot(tone,volume);
         }
+        // Imported Toybox meshes are GPU-only in Player builds. Render them
+        // directly without handing their vertex buffers to ParticleSystem.
+        struct SparkPiece
+        {
+            public Mesh mesh;
+            public Material material;
+            public Vector3 origin, direction;
+            public float birth, size, angle;
+        }
+        readonly SparkPiece[] sparks=new SparkPiece[156];
+        int nextSpark;
+        Mesh heartShape,starShape;
+
         void Spark(Vector3 pos,bool heart=false)
         {
+            ref Mesh shape=ref (heart ? ref heartShape : ref starShape);
             string id=heart?"Heart":"Star";
-            var shape=Resources.Load<GameObject>("Toybox/"+id).GetComponentInChildren<MeshFilter>().sharedMesh;
-            var obj=new GameObject("Confetti");
-            obj.transform.position=pos;
-            var ps=obj.AddComponent<ParticleSystem>();
-            ps.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
-            var main=ps.main;
-            main.loop=false;
-            main.startLifetime=.69f;
-            main.startSpeed=2.6f;
-            main.gravityModifier=.54f;
-            main.startSize=.25f/shape.bounds.size.magnitude;
-            var emission=ps.emission;
-            emission.enabled=false;
-            var emitter=ps.shape;
-            emitter.shapeType=ParticleSystemShapeType.Sphere;
-            emitter.radius=.11f;
-            var renderer=obj.GetComponent<ParticleSystemRenderer>();
-            renderer.renderMode=ParticleSystemRenderMode.Mesh;
-            renderer.mesh=shape;
-            renderer.sharedMaterial=heart?heartMaterial:starMaterial;
-            ps.Play();
-            ps.Emit(13);
-            Destroy(obj,1);
+            if(!shape)
+                shape=Resources.Load<GameObject>("Toybox/"+id)?.GetComponentInChildren<MeshFilter>(true)?.sharedMesh;
+            var material=heart?heartMaterial:starMaterial;
+            if(!shape || !material || !material.shader.isSupported)
+            {
+                Debug.LogError("[JANB FX] Missing mesh or unsupported material for "+id);
+                return;
+            }
+            float size=.25f/Mathf.Max(.001f,shape.bounds.size.magnitude);
+            for(int i=0;i<13;i++)
+            {
+                sparks[nextSpark]=new SparkPiece {
+                    mesh=shape,material=material,origin=pos,direction=Random.onUnitSphere,
+                    birth=Time.time,size=size,angle=Random.Range(-35f,35f)
+                };
+                nextSpark=(nextSpark+1)%sparks.Length;
+            }
+        }
+
+        void DrawSparks()
+        {
+            if(!view)return;
+            for(int i=0;i<sparks.Length;i++)
+            {
+                ref var piece=ref sparks[i];
+                if(!piece.mesh)continue;
+                float age=Time.time-piece.birth;
+                if(age>=.69f){ piece=default; continue; }
+                var position=piece.origin+piece.direction*(.11f+2.6f*age)+Physics.gravity*(.27f*age*age);
+                var rotation=view.transform.rotation*Quaternion.Euler(0,age*100,piece.angle+age*90);
+                float scale=piece.size*Mathf.Clamp01((.69f-age)/.15f);
+                var matrix=Matrix4x4.TRS(position,rotation,Vector3.one*scale)
+                    *Matrix4x4.Translate(-piece.mesh.bounds.center);
+                var render=new RenderParams(piece.material) {
+                    camera=view,shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off,
+                    receiveShadows=false
+                };
+                Graphics.RenderMesh(render,piece.mesh,0,matrix);
+            }
         }
         public Material starMaterial,heartMaterial;
         IEnumerator Bounce(Transform visual)

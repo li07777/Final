@@ -24,6 +24,7 @@ namespace Starlight
         void LateUpdate()
         {
             if(!initialized)return;
+            DrawSparks();
             UpdateEncounter();
             UpdateHud();
             if (!palm) return;
