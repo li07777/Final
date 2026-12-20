@@ -53,7 +53,8 @@ namespace Starlight
             speaker=gameObject.AddComponent<AudioSource>();
             speaker.volume=PlayerPrefs.GetFloat("Starlight.volume",.65f);
             music=gameObject.AddComponent<AudioSource>();
-            music.volume=PlayerPrefs.GetFloat("janb.music",.26f);
+            music.playOnAwake=false;
+            music.volume=PlayerPrefs.GetFloat("janb.musicOptIn",0f);
             music.loop=true;
             if(!melody)
             {
@@ -79,7 +80,7 @@ namespace Starlight
                 encounter.clip=Resources.Load<AudioClip>("Encounter");
             }
             music.clip=melody;
-            music.Play();
+            if(music.volume>0)music.Play();
             tone=AudioClip.Create("Celesta",10000,1,24000,false);
             float[] samples=new float[10000];
             for(int i=0;i<samples.Length;i++)
