@@ -63,7 +63,15 @@ namespace Starlight
         bool House => level==1 && gameObject.scene.name=="JANB_Adv_Level1_VisualEdit";
         bool Equipped => level==3 || Has("sling");
         int Gems => (Has("gemA")?1:0)+(Has("gemB")?1:0)+(Has("gemC")?1:0);
+        bool initialized;
         void Start()
+        {
+            // Unity can still call Update after a failed Start. Never tick a zeroed clock.
+            InitializeScene();
+            initialized=true;
+        }
+
+        void InitializeScene()
         {
             Time.timeScale=1;
             AudioListener.volume=1;
@@ -290,6 +298,7 @@ namespace Starlight
         void Tell(System.Func<string> text,float seconds=2.6f){notice=text;noticeEnd=Time.time+seconds;}
         void Update()
         {
+            if(!initialized)return;
             try { RunFrame(); }
             finally { pressed.Clear(); }
         }

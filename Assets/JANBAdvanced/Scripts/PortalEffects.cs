@@ -13,7 +13,7 @@ namespace Starlight
         byte[] loopFrames;
         Vector3[] vertices;
         int lastSample=-1;
-        readonly MaterialPropertyBlock glow=new();
+        MaterialPropertyBlock glow;
         Landmark nearby;
         bool crossing;
         static bool arriving;
@@ -31,6 +31,7 @@ namespace Starlight
                 if(!filter)continue;
                 if(!loopMesh)
                 {
+                    glow=new MaterialPropertyBlock();
                     loopMesh=Instantiate(filter.sharedMesh);
                     loopMesh.MarkDynamic();
                     vertices=new Vector3[loopMesh.vertexCount];

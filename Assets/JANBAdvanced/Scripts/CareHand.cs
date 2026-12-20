@@ -23,6 +23,7 @@ namespace Starlight
 
         void LateUpdate()
         {
+            if(!initialized)return;
             UpdateHud();
             if (!palm) return;
             bool show = !tutorial && !timeUp && !intro && !failed && (!transition || Time.time - feedAt < 1.25f);

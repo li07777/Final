@@ -5,10 +5,11 @@ namespace Starlight
     public sealed partial class Journey
     {
         static readonly Color[] flavors={new Color32(255,139,182,255),new Color32(255,250,233,255),new Color32(121,238,188,255)};
-        readonly MaterialPropertyBlock glaze=new();
+        MaterialPropertyBlock glaze;
 
         void Dango(GameObject shot)
         {
+            glaze ??= new MaterialPropertyBlock();
             var mesh=shot.GetComponent<MeshFilter>().sharedMesh;
             var renderer=shot.GetComponent<MeshRenderer>();
             renderer.enabled=false;
