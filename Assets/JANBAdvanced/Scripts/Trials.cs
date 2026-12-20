@@ -30,7 +30,7 @@ namespace Starlight
             }
             if(level==4 && !Has("king"))
             {
-                if(pos.x<50 && pos.z>-10 && Mark("yard")) {Tell("先探索雙塔，兩把 door_key 才能開門。");Checkpoint(true);}
+                if(pos.x<50 && pos.z>-10 && Mark("yard")) {Tell("先探索雙塔，兩把鑰匙才能開門。");Checkpoint(true);}
                 if(!arena && pos.x<50 && pos.z>22 && Has("keys") && Has("seal"))
                 {
                     arena=true;

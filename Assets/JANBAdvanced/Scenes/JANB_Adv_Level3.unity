@@ -9627,7 +9627,7 @@ MonoBehaviour:
   key: gemC
   kind: use
   requires: stores
-  label: Crystal C
+  label: 水晶 C
   zone: 0
   slot: 0
   landing: {x: 0, y: 0, z: 0}
@@ -16388,7 +16388,7 @@ MonoBehaviour:
   key: gemA
   kind: use
   requires: assembly
-  label: Crystal A
+  label: 水晶 A
   zone: 0
   slot: 0
   landing: {x: 0, y: 0, z: 0}
@@ -19698,7 +19698,7 @@ MonoBehaviour:
   key: gemB
   kind: use
   requires: power
-  label: Crystal B
+  label: 水晶 B
   zone: 0
   slot: 0
   landing: {x: 0, y: 0, z: 0}

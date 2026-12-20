@@ -9,7 +9,8 @@ namespace Starlight
     {
         RectTransform timer,bossPanel,toast,arrow,fadeSheet;
         Image healthBar,timeBar,bossBar;
-        TextMeshProUGUI digits,hpText,stepText,taskText,items,progress,controls,callout,bossText,turn,reticle;
+        TextMeshProUGUI digits,hpText,stepText,taskText,items,progress,controls,callout,bossText,turn;
+        RectTransform reticle;
         Image bottleIcon;
         float changedAt,flashAt;
         int knownFlags=-1;
@@ -92,8 +93,18 @@ namespace Starlight
             Box(icon,"Tip",0,19,9,6,Plum,false);
             for(int i=0;i<3;i++)Box(icon,"Mark",-4,5-i*6,8,2,Rose,false);
             bottleIcon=icon.GetComponent<Image>();
-            reticle=Text(hud,"+",0,26,White,70);
-            reticle.gameObject.AddComponent<Outline>().effectDistance=new Vector2(1,-1);
+            // Same centre as the shooting ray. Geometry stays independent of TMP metrics.
+            reticle=Box(hud,"Reticle",0,0,0,0,Color.clear);
+            reticle.anchorMin=reticle.anchorMax=reticle.pivot=Vector2.one*.5f;
+            reticle.anchoredPosition=Vector2.zero;
+            for(int i=0;i<4;i++)
+            {
+                Vector2 dir=i==0?Vector2.up:i==1?Vector2.down:i==2?Vector2.left:Vector2.right;
+                var stroke=Box(reticle,"Stroke",dir.x*8,dir.y*8,i<2?4:9,i<2?9:4,Plum,false);
+                Box(stroke,"Ink",0,0,i<2?2:7,i<2?7:2,White,false);
+            }
+            var dot=Box(reticle,"Centre",0,0,5,5,Plum,false);
+            Box(dot,"Point",0,0,3,3,White,false);
             fadeSheet=Box(canvas.transform,"Transition",0,0,6000,6000,Color.clear,false);
             fadeSheet.gameObject.AddComponent<Image>().raycastTarget=false;
             fadeSheet.gameObject.SetActive(false);
@@ -137,10 +148,10 @@ namespace Starlight
             }
             if(id=="milk" || id=="focus")return "走廊兩側的補給都要拿取並使用";
             if(id=="fix")return "進入東南控制室，對準控制台按 "+UseKey;
-            if(id=="starKey")return "左塔金黃色 door_key，靠近按 "+UseKey+" 拿取";
-            if(id=="moonKey")return "右塔琥珀金 door_key，靠近按 "+UseKey+" 拿取";
-            if(id=="seal")return "找到地下密室的 Crystal，按 "+UseKey+" 解除封印";
-            if(id=="mallKey")return "靠近淡紫色 door_key，按 "+UseKey+" 拿取";
+            if(id=="starKey")return "左塔金黃色鑰匙，靠近按 "+UseKey+" 拿取";
+            if(id=="moonKey")return "右塔琥珀金鑰匙，靠近按 "+UseKey+" 拿取";
+            if(id=="seal")return "找到地下密室的水晶，按 "+UseKey+" 解除封印";
+            if(id=="mallKey")return "靠近淡紫色鑰匙，按 "+UseKey+" 拿取";
             if(id=="king" && arena)return Shield?"射擊兩側裝置解除護盾":phase==1?"瞄準熊王腹部，左右閃避團子":phase==2?"避開地面圓環，留意兩側增援":"注意散射團子，持續攻擊熊王";
             if(id.StartsWith("robot"))return PowerKey+" 增傷破盾，"+FocusKey+" 減少傷害";
             if(points[id].Shootable)return AimKey+" 瞄準，"+FireKey+" 發射，移動避開攻擊";
@@ -199,7 +210,7 @@ namespace Starlight
             }
             string BuffLabel(string name,float until)=>!Has(name)?"—":until>Time.time?Mathf.CeilToInt(until-Time.time)+"s":"✓";
             items.text=level>=3?$"{PowerKey} 力量 {BuffLabel("milk",milkUntil)}    {FocusKey} 護盾 {BuffLabel("focus",focusUntil)}":
-                level==2?(Has("mallKey")?"✓ door_key  1 / 1":"door_key  0 / 1"):(Has("bottle")?"✓ 奶瓶":"奶瓶  0 / 1");
+                level==2?(Has("mallKey")?"✓ 鑰匙  1 / 1":"鑰匙  0 / 1"):(Has("bottle")?"✓ 奶瓶":"奶瓶  0 / 1");
             controls.text=UseKey+" 互動   "+PauseKey+" 暫停";
             bool boss=level==4 && arena && !Has("king");
             bossPanel.gameObject.SetActive(boss);
@@ -223,7 +234,7 @@ namespace Starlight
             if(boss && blastRing && blastRing.enabled)msg="離開警示圈！   "+Mathf.Max(0,blastAt-Time.time).ToString("0.0")+" s";
             callout.text=msg;
             bottleIcon.gameObject.SetActive(House && prompt!="" && !Has("bottle"));
-            reticle.text=Equipped && Held("Aim")?"◎":"+";
+            reticle.localScale=Vector3.one*(Equipped && Held("Aim")?.78f:1f);
         }
     }
 }

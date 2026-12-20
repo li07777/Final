@@ -134,8 +134,12 @@ namespace Starlight
                     case Panel.Pause:
                         items=new[]{"RESUME   繼續","RESTART   重開本關","CONTROLS   操作教學","SETTINGS   設定","MAIN MENU   主選單"};break;
                     case Panel.Complete:
-                        Text(modal,story,132,20,Plum);
-                        Text(modal,"✓   "+Missions[level],83,21,Rose);
+                        var summary=Text(modal,story,128,33,Plum,0,686);
+                        summary.rectTransform.sizeDelta=new Vector2(686,126);
+                        summary.textWrappingMode=TextWrappingModes.Normal;
+                        summary.fontSizeMin=26;
+                        Text(modal,$"評分   {levelRating} / 3",6,26,Rose);
+                        Text(modal,"✓   "+Missions[level],48,24,Rose);
                         items=new[]{level==4?"NEXT   查看結局":"NEXT LEVEL   下一關","MAIN MENU   主選單"};break;
                     case Panel.Failure:
                         Text(modal,timeUp?"時間到了！再試一次吧":"體力耗盡，注意側移避開攻擊",148,21,Plum);
@@ -166,8 +170,8 @@ namespace Starlight
             Box(modal,"Thread",0,171,400,3,Pink,false);
             if(ending)
             {
-                Text(modal,"玩具王國恢復了和平。",131,25,Plum);
-                Text(modal,"寶寶抱著拉拉熊，安心地睡著了。",91,22,Plum);
+                Text(modal,"玩具王國恢復了和平。",131,30,Plum);
+                Text(modal,"寶寶抱著拉拉熊，安心地睡著了。",91,26,Plum);
                 for(int i=0;i<2;i++)
                 {
                     var tag=Box(modal,"Result",i==0?-123:123,19,225,62,i==0?Pink:Lilac);
@@ -200,7 +204,7 @@ namespace Starlight
         {
             if(panel==Panel.Home || panel==Panel.End)
             {
-                float shift=5.6f*Mathf.Tan(view.fieldOfView*.5f*Mathf.Deg2Rad)*Mathf.Max(1.667f,view.aspect)*600/1200;
+                float shift=5f*Mathf.Tan(view.fieldOfView*.5f*Mathf.Deg2Rad)*(600f/720f)*Mathf.Min(1,view.aspect*720f/1200f);
                 view.transform.position=new Vector3(-shift,1.42f+.045f*Mathf.Sin(Time.unscaledTime*1.6f),-5);
                 view.transform.rotation=Quaternion.Euler(3,0,0);
             }

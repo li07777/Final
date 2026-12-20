@@ -45,12 +45,13 @@ namespace Starlight
         float jumpRequestUntil=-1;
         float pitch, gravity, noticeEnd, fade, stepClock;
         System.Func<string> notice;
+        int levelRating;
         string prompt="", story="";
         bool paused, failed, transition;
         int selected=1;
         static readonly string[] Modes={"簡單","普通","困難"};
         static readonly string[] Titles={"只是個普通寶寶","溫馨的家","星光購物中心","失控玩具工廠","夢幻玩具城堡","回到現實"};
-        static readonly string[] Openings={"","寶寶餓了！先找奶瓶，再回嬰兒房餵奶。","拿起彈弓，通過三區訓練，再用 door_key 開啟地下遊戲區。","警報！尋回三顆 Crystal，讓工廠重新運轉。","國王關閉了大門。雙塔的 door_key 能解開封印。","燈光重新亮起。保母低頭一看，寶寶已抱著泰迪熊睡著了。"};
+        static readonly string[] Openings={"","寶寶餓了！先找奶瓶，再回嬰兒房餵奶。","拿起彈弓，通過三區訓練，再用鑰匙開啟地下遊戲區。","警報！尋回三顆水晶，讓工廠重新運轉。","國王關閉了大門。雙塔的鑰匙能解開封印。","燈光重新亮起。保母低頭一看，寶寶已抱著泰迪熊睡著了。"};
         bool intro;
         bool Active => !crossing && !tutorial && !timeUp && !intro && level>=1 && level<=4 && !paused && !failed && !transition;
         bool Has(string id) => string.IsNullOrEmpty(id) || state.flags.Contains(id);
@@ -516,9 +517,9 @@ namespace Starlight
             else
             {
                 Mark(p.key);
-                if(p.key.StartsWith("gem")) Tell(Gems==3?"✓ 三顆 Crystal 集齊！前往中央控制室":$"✓ Crystal {Gems}/3，還差 {3-Gems} 顆");
+                if(p.key.StartsWith("gem")) Tell(Gems==3?"✓ 三顆水晶集齊！前往中央控制室":$"✓ 水晶 {Gems}/3，還差 {3-Gems} 顆");
                 if(p.key.EndsWith("Key")) Tell("✓ 已取得 "+p.label+"！"+(level==2?"前往地下遊戲區入口":"查看下一個目標"));
-                if(p.key=="seal")Tell("✓ Crystal 王座封印 1 / 1，返回皇家長廊");
+                if(p.key=="seal")Tell("✓ 水晶王座封印 1 / 1，返回皇家長廊");
                 if(p.key.StartsWith("badge")){state.badges++;Tell("收藏徽章  "+state.badges+" / 6");}
                 if(House && p.key=="bottle") pickupAt=Time.time;
                 if(p.key=="bottle") Tell(House?"拿到奶瓶了！走樓梯到二樓嬰兒房。":"拿到奶瓶了！回到寶寶旁按 E 餵奶。");
@@ -578,8 +579,8 @@ namespace Starlight
             carry=state;
             int rating=1+(state.hp>=rules.health*.5f?1:0)+(level==1 || (Has("badge1") && Has("badge2"))?1:0);
             state.stars+=rating;
-            story=new[]{"","餵奶完成！寶寶睡著了，夢裡的購物中心亮了起來。","四區挑戰完成！","Crystal 亮了。城堡傳來拉拉熊的求救聲。","封印解除，玩具世界恢復了色彩。"}[level];
-            story+="    評分  "+rating+" / 3";
+            story=new[]{"","餵奶完成！寶寶睡著了。\n夢裡的購物中心亮了起來。","四區挑戰完成！","水晶亮了。\n城堡傳來拉拉熊的求救聲。","封印解除了！\n玩具世界恢復了色彩。"}[level];
+            levelRating=rating;
             Sound(1.45f);
             if(level!=2) Spark(exit.transform.position,true);
             Tell("任務完成",1.25f);

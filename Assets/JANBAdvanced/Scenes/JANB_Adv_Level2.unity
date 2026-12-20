@@ -35514,7 +35514,7 @@ MonoBehaviour:
   key: mallKey
   kind: use
   requires: zone2
-  label: 淡紫 door_key · 地下遊戲區
+  label: 淡紫 鑰匙 · 地下遊戲區
   zone: 0
   slot: 0
   landing: {x: 0, y: 0, z: 0}

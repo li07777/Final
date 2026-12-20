@@ -13569,7 +13569,7 @@ MonoBehaviour:
   key: starKey
   kind: use
   requires: sun
-  label: 金黃 door_key · 左塔
+  label: 金黃 鑰匙 · 左塔
   zone: 0
   slot: 0
   landing: {x: 0, y: 0, z: 0}
@@ -15187,7 +15187,7 @@ MonoBehaviour:
   key: moonKey
   kind: use
   requires: luna
-  label: 琥珀金 door_key · 右塔
+  label: 琥珀金 鑰匙 · 右塔
   zone: 0
   slot: 0
   landing: {x: 0, y: 0, z: 0}
@@ -73388,7 +73388,7 @@ MonoBehaviour:
   key: seal
   kind: use
   requires: 
-  label: Crystal · 王座封印
+  label: 水晶 · 王座封印
   zone: 0
   slot: 0
   landing: {x: 0, y: 0, z: 0}

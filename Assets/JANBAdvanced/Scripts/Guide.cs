@@ -113,9 +113,9 @@ namespace Starlight
                 "relay"=>"射擊中央走廊北牆的開關",
                 "powerL" or "powerR"=>"擊中能源室的兩個開關",
                 "storeLeft" or "storeRight"=>"擊中西北倉庫的兩個開關",
-                "fix"=>"到東南控制室安裝三顆 Crystal",
+                "fix"=>"到東南控制室安裝三顆水晶",
                 "sling"=>"尋找彈弓，靠近後按 "+UseKey,
-                "mallKey"=>"到二樓商店拿淡紫色 door_key",
+                "mallKey"=>"到二樓商店拿淡紫色鑰匙",
                 "sun"=>"前往左側塔樓，射擊高處機關",
                 "luna"=>"前往右側塔樓，射擊高處機關",
                 "portal"=>"能源已恢復，前往城堡出口",
@@ -128,9 +128,9 @@ namespace Starlight
         {
             if(level==1) return Has("bottle")?"✓ 奶瓶已取得   1 / 2":"奶瓶未取得   0 / 2";
             if(level==2) return $"✓ 命中  {state.flags.Count(x=>x.StartsWith("target"))} / {rules.Total}    "+(trial>=0?$"倒數  {trial:0.0} s":Has("zone3")?"挑戰完成":"四區試煉");
-            if(level==3) return $"✓ Crystal  {Gems} / 3     剩餘機器人  {points.Values.Count(x=>x.kind=="robot" && x.gameObject.activeSelf)}";
-            if(Has("moonKey") && Has("starKey"))return $"✓ door_key 2/2   Crystal 封印 {(Has("seal")?1:0)}/1";
-            return $"door_key  {(Has("starKey")?1:0)+(Has("moonKey")?1:0)} / 2     左塔 {(Has("starKey")?"✓":"○")}    右塔 {(Has("moonKey")?"✓":"○")}";
+            if(level==3) return $"✓ 水晶  {Gems} / 3     剩餘機器人  {points.Values.Count(x=>x.kind=="robot" && x.gameObject.activeSelf)}";
+            if(Has("moonKey") && Has("starKey"))return $"✓ 鑰匙 2/2   水晶封印 {(Has("seal")?1:0)}/1";
+            return $"鑰匙  {(Has("starKey")?1:0)+(Has("moonKey")?1:0)} / 2     左塔 {(Has("starKey")?"✓":"○")}    右塔 {(Has("moonKey")?"✓":"○")}";
         }
     }
 }
