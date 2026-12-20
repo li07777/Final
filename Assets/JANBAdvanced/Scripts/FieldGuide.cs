@@ -76,7 +76,7 @@ namespace Starlight
             timer=Plate(hud,"Clock",0,-65,228,88);
             Corner(timer,.5f,1);digits=Text(timer,"",10,33,Rose);timeBar=Bar(timer,-24,184);
             timer.gameObject.SetActive(House);
-            bossPanel=Plate(hud,"MEGA TOY-X",0,-63,358,86);
+            bossPanel=Plate(hud,"Rilakkuma",0,-63,358,86);
             Corner(bossPanel,.5f,1);
             bossText=Text(bossPanel,"",11,19,Plum);bossBar=Bar(bossPanel,-20,304);
             arrow=Plate(hud,"Direction",0,-153,183,48);
@@ -134,7 +134,7 @@ namespace Starlight
             if(id=="milk" || id=="focus")return "走廊兩側的補給都要拿取並使用";
             if(id=="fix")return "進入東南控制室，對準控制台按 "+UseKey;
             if(id=="mallKey")return "靠近發光的鑰匙，按 "+UseKey+" 拿取";
-            if(id=="king" && arena)return Shield?"射擊兩側裝置解除護盾":phase==1?"瞄準胸前星星，左右閃避星彈":phase==2?"避開地面圓環，留意兩側增援":"注意散射星彈，持續攻擊核心";
+            if(id=="king" && arena)return Shield?"射擊兩側裝置解除護盾":phase==1?"瞄準熊王腹部，左右閃避星彈":phase==2?"避開地面圓環，留意兩側增援":"注意散射星彈，持續攻擊熊王";
             if(id.StartsWith("robot"))return PowerKey+" 增傷破盾，"+FocusKey+" 減少傷害";
             if(points[id].Shootable)return AimKey+" 瞄準，"+FireKey+" 發射，移動避開攻擊";
             return slow?"轉動視角尋找目標，靠近後按 "+UseKey:"靠近並對準目標，按 "+UseKey+" 互動";
@@ -190,7 +190,7 @@ namespace Starlight
             if(boss)
             {
                 int hp=points["king"].hp;
-                bossText.text=$"MEGA TOY-X   /   階段 {phase}     {hp} HP";
+                bossText.text=$"Rilakkuma   /   階段 {phase}     {hp} HP";
                 Fill(bossBar,(float)hp/rules.bossHealth);
             }
             arrow.gameObject.SetActive(navigation && !boss);

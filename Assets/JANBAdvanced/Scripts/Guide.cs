@@ -118,7 +118,7 @@ namespace Starlight
                 "sun"=>"前往左側星星塔，射擊高處機關",
                 "luna"=>"前往右側月亮塔，射擊高處機關",
                 "portal"=>"能源已恢復，前往城堡出口",
-                "king"=>arena?"閃躲星彈，瞄準國王核心":"穿過皇家長廊，進入王座大廳",
+                "king"=>arena?"閃躲星彈，瞄準熊王腹部":"穿過皇家長廊，進入王座大廳",
                 "shieldL" or "shieldR"=>"擊中左右能源裝置解除護盾",
                 _=>points[id].label
             };

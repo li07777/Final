@@ -10,7 +10,7 @@ namespace Starlight
         Texture2D round;
         AudioSource speaker, music;
         AudioClip tone;
-        static AudioClip melody;
+        static AudioClip melody, impact;
         void SetupUI()
         {
             round=new Texture2D(48,48,TextureFormat.RGBA32,false);
@@ -56,6 +56,20 @@ namespace Starlight
                 samples[i]=(.42f*Mathf.Sin(a)+.13f*Mathf.Sin(2.01f*a))*Mathf.Exp(-12*t);
             }
             tone.SetData(samples,0);
+            if(!impact)
+            {
+                // A short descending thump, distinct from weapon and pickup tones.
+                var hit=new float[7200];
+                for(int i=0;i<hit.Length;i++)
+                {
+                    float t=i/24000f;
+                    float phase=2*Mathf.PI*(105*t+5*(1-Mathf.Exp(-45*t)));
+                    float envelope=Mathf.Min(1,t*450)*Mathf.Exp(-15*t)*(1-t/.3f);
+                    hit[i]=envelope*(.7f*Mathf.Sin(phase)+.25f*Mathf.Sin(phase*2.3f));
+                }
+                impact=AudioClip.Create("Plush impact",hit.Length,1,24000,false);
+                impact.SetData(hit,0);
+            }
         }
         void Sound(float pitchValue,float volume=.55f)
         {

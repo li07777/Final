@@ -17,9 +17,9 @@ namespace Starlight
             void Row(int i,string key,string detail)
             {
                 float y=121-68*i;
-                var b=Box(modal,"Key", -289,y,202,53,Lilac);
+                var b=Box(modal,"Key", -354,y,232,55,Lilac);
                 Text(b,key,0,23,Rose);
-                Text(modal,detail,y,22,Plum,114,550);
+                Text(modal,detail,y,25,Plum,124,670);
                 if(i==0)example=b;
             }
             if(final)
@@ -57,9 +57,9 @@ namespace Starlight
                 Text(example,"◎",0,32,Rose);
                 practice=Text(modal,"",-142,20,Rose);
             }
-            Button(final?(returnTo==Panel.Play?"START   開始":"完成"):"NEXT   下一步",-205,244,220);
-            Button("BACK   上一步",-205,-244,220);
-            Button("SKIP   跳到任務",-205,0,220);
+            Button(final?(returnTo==Panel.Play?"START   開始":"完成"):"NEXT   下一步",-205,298,262);
+            Button("BACK   上一步",-205,-298,262);
+            Button("SKIP   跳到任務",-205,0,262);
         }
         void AnimateLesson()
         {

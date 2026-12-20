@@ -262,13 +262,36 @@ namespace Starlight
             }
             nextShot=Time.time+bossInterval/(phase==1?1:phase==2?1.55f:1.89f);
         }
+        System.Collections.IEnumerator DamagePulse(int amount)
+        {
+            speaker.pitch=1;
+            speaker.PlayOneShot(impact);
+            var wash=Box(canvas.transform,"Damage flash",0,0,0,0,Color.red,false);
+            wash.anchorMin=Vector2.zero;
+            wash.anchorMax=Vector2.one;
+            var tint=wash.GetComponent<UnityEngine.UI.Image>();
+            var chip=Box(wash,"Damage",0,-108,240,54,new Color(.69f,.03f,.13f,.94f));
+            Text(chip,$"受到攻擊   -{amount} HP",0,23,White);
+            var group=chip.gameObject.AddComponent<CanvasGroup>();
+            for(float t=0;t<.75f;t+=Time.unscaledDeltaTime)
+            {
+                tint.color=new Color(1,.025f,.07f,.32f*Mathf.Clamp01(1-t/.26f));
+                group.alpha=Mathf.Clamp01((.75f-t)*5);
+                chip.anchoredPosition=Vector2.up*(-108+26*t);
+                yield return null;
+            }
+            Destroy(wash.gameObject);
+        }
+
         void Hurt(int damage)
         {
             if(!Active || Time.time<hurtUntil) return;
             hurtUntil=Time.time+.85f;
             if(Time.time<focusUntil) damage=Mathf.CeilToInt(damage*.5f);
-            state.hp=Mathf.Max(0,state.hp-damage);
-            Sound(.31f);
+            damage=Mathf.Min(state.hp,damage);
+            if(damage<=0)return;
+            state.hp-=damage;
+            StartCoroutine(DamagePulse(damage));
             if(state.hp>0) return;
             failed=true;
             OpenPanel(Panel.Failure);

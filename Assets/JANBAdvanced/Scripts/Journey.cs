@@ -136,7 +136,7 @@ namespace Starlight
             }
             if(level==4)
             {
-                AttachAnimation(points["king"],"Royal");
+                // Standing plush has no skeleton. Keep the hit and fall motion on Visual.
                 points["king"].hp=rules.bossHealth;
                 if(!Has("king")) state.flags.RemoveAll(id=>id=="phase3" || id=="shieldL" || id=="shieldR" || id.StartsWith("guard"));
             }

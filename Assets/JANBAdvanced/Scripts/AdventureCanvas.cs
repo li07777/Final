@@ -83,10 +83,10 @@ namespace Starlight
             t.rectTransform.anchoredPosition=new Vector2(x,y);t.text=text;
             return t;
         }
-        void Button(string label,float y,float x=0,float w=420)
+        void Button(string label,float y,float x=0,float w=490)
         {
             var b=Box(modal,label,x,y,w,48,Lilac);
-            Text(b,label,0,21,Plum);
+            Text(b,label,0,23,Plum);
             choices.Add(b);
         }
         void Welcome()
@@ -106,17 +106,19 @@ namespace Starlight
             Lock(next==Panel.Play && !transition);
             if(hud)hud.gameObject.SetActive(next==Panel.Play);
             if(next==Panel.Play)return;
-            var layer=Box(canvas.transform,"Backdrop",0,0,6000,6000,new Color(.18f,.07f,.25f,.39f),false);
+            bool cover=next==Panel.Home || next==Panel.End;
+            var layer=Box(canvas.transform,"Backdrop",0,0,6000,6000,cover?Color.clear:new Color(.18f,.07f,.25f,.39f),false);
             // Keep the overlay and its buttons under one owner.
 
-            var body=Plate(layer,"Menu",next==Panel.Home?-317:0,0,next==Panel.Lesson?888:510,600);
+            var body=Plate(layer,"Menu",cover?-290:0,0,cover?584:next==Panel.Lesson?1050:744,628);
             modal=body;
             string title=next switch {
                 Panel.Home=>"Just a Normal Baby!", Panel.Pause=>"PAUSE   /   暫停",
                 Panel.Failure=>timeUp?"TIME UP":"GAME OVER", Panel.Complete=>"LEVEL COMPLETED",
                 Panel.Settings=>"SETTINGS   /   設定", Panel.Lesson=>Missions[level],
                 Panel.End=>"夢醒時分", _=>"製作名單"};
-            Text(modal,title,244,32,Rose);
+            if(cover) StoryCover(layer,title,next==Panel.End);
+            else Text(modal,title,244,36,Rose);
             if(next==Panel.Lesson) Lesson();
             else
             {
@@ -139,17 +141,52 @@ namespace Starlight
                         Text(modal,timeUp?"時間到了！再試一次吧":"體力耗盡，注意側移避開攻擊",148,21,Plum);
                         items=new[]{"RETRY   重試","CONTROLS   操作教學","MAIN MENU   主選單"};break;
                     default:
-                        if(level==5)Text(modal,"寶寶抱著泰迪熊睡著了。玩具王國恢復了和平。",162,22,Plum);
-                        Text(modal,"JANB Team    /    Unity 6.6    /    Blender",105,20,Rose);
-                        Text(modal,"字型   Noto Sans TC    ·    場景   Industry / Walnut Gallery",62,17,Plum);
-                        if(level==5) Text(modal,$"徽章 {state.badges}/6    評分 {state.stars}/12",10,20,Plum);
+                        if(next==Panel.Credits) Credits(95);
                         items=new[]{"MAIN MENU   主選單"};break;
                 }
-                for(int i=0;i<items.Length;i++)Button(items[i],(items.Length-1)*29-i*58-(items.Length<=3?87:8));
+                for(int i=0;i<items.Length;i++)Button(items[i],next==Panel.End?-191:(items.Length-1)*29-i*58-(items.Length<=3?87:8),0,cover?490:570);
             }
-            Text(modal,Key("方向鍵選擇   Enter 確認   Esc 返回","方向鍵選擇   A 確認   B 返回","方向鍵選擇   × 確認   ○ 返回"),-259,17,Plum);
+            Text(modal,Key("方向鍵選擇   Enter 確認   Esc 返回","方向鍵選擇   A 確認   B 返回","方向鍵選擇   × 確認   ○ 返回"),-270,18,Plum);
             Highlight();
         }
+        void Credits(float y)
+        {
+            Text(modal,"JANB Team   /   Unity 6.6   /   Blender",y,21,Rose);
+            Text(modal,"字型   Noto Sans TC    ·    場景   Industry / Walnut Gallery",y-37,17,Plum);
+        }
+
+        void StoryCover(RectTransform layer,string title,bool ending)
+        {
+            view.clearFlags=CameraClearFlags.SolidColor;
+            view.backgroundColor=ending?new Color32(134,121,183,255):new Color32(181,218,249,255);
+            view.fieldOfView=54;
+            var ribbon=Box(modal,"Chapter",0,264,245,34,Lilac);
+            Text(ribbon,ending?"THE END   /   04":"STORY MODE   /   01",0,17,Plum);
+            Text(modal,title,206,ending?46:42,Rose);
+            Box(modal,"Thread",0,171,400,3,Pink,false);
+            if(ending)
+            {
+                Text(modal,"玩具王國恢復了和平。",131,25,Plum);
+                Text(modal,"寶寶抱著拉拉熊，安心地睡著了。",91,22,Plum);
+                for(int i=0;i<2;i++)
+                {
+                    var tag=Box(modal,"Result",i==0?-123:123,19,225,62,i==0?Pink:Lilac);
+                    Text(tag,i==0?$"徽章   {state.badges} / 6":$"評分   {state.stars} / 12",0,25,Plum);
+                }
+                Credits(-63);
+            }
+            // Frame the cast on the right, leaving the left page clear for controls.
+            var caption=Plate(layer,"Story caption",300,-245,444,66);
+            Text(caption,ending?"晚安，明天再一起冒險":"從一瓶牛奶開始的冒險",0,25,Rose);
+            for(int i=0;i<9;i++)
+            {
+                float x=45+i*64, y=215+55*Mathf.Sin(i*2.3f);
+                var star=Box(layer,"Sparkle",x,y,5,24,i%2==0?White:new Color32(255,223,132,255),false);
+                Box(star,"Cross",0,0,19,5,star.GetComponent<Image>().color,false);
+                star.localRotation=Quaternion.Euler(0,0,15*i);
+            }
+        }
+
         void Highlight()
         {
             for(int i=0;i<choices.Count;i++)
@@ -161,6 +198,12 @@ namespace Starlight
         }
         void PanelInput()
         {
+            if(panel==Panel.Home || panel==Panel.End)
+            {
+                float shift=5.6f*Mathf.Tan(view.fieldOfView*.5f*Mathf.Deg2Rad)*Mathf.Max(1.667f,view.aspect)*600/1200;
+                view.transform.position=new Vector3(-shift,1.42f+.045f*Mathf.Sin(Time.unscaledTime*1.6f),-5);
+                view.transform.rotation=Quaternion.Euler(3,0,0);
+            }
             if(lastDevice!=device)OpenPanel(panel,cursor);
 
             if(panel==Panel.Lesson) AnimateLesson();
